@@ -1,0 +1,27 @@
+\selectlanguage *[numerals=maghrib]{arabic}
+\contentsline {chapter}{شكر وعرفان}{ا}{section*.1}%
+\contentsline {chapter}{إهداء}{ب}{section*.2}%
+\contentsline {chapter}{ملخص}{د}{section*.3}%
+\contentsline {chapter}{مقدمة}{1}{section*.4}%
+\contentsline {chapter}{\numberline {1}ديوفنطس وكتاب صناعة الجبر" أريثميتيكا "، ترجمة قسطا بن لوقا}{3}{chapter.5}%
+\contentsline {section}{\numberline {1.1}تمهيد}{4}{section.6}%
+\contentsline {section}{\numberline {1.2}الرياضيات عند الاغريق}{5}{section.7}%
+\contentsline {section}{\numberline {1.3}ديوفنطس ومؤلفاته}{6}{section.8}%
+\contentsline {section}{\numberline {1.4}ديوفنطس في الرياضيات العربية}{13}{section.9}%
+\contentsline {section}{\numberline {1.5}أهمية كتاب صناعة الجبر لديوفنطس وتأثيره في تطور الرياضيات:}{20}{section.10}%
+\contentsline {chapter}{\numberline {2}نصوص مبرهنات المقالة الرابعة من الكتاب والكتابة المعاصرة لها}{22}{chapter.11}%
+\contentsline {section}{تمهيد}{23}{section*.12}%
+\contentsline {section}{\numberline {2.1}المقالة الرابعة للكتاب}{24}{section.13}%
+\contentsline {section}{\numberline {2.2}مبرهنات المقالة الرابعة}{26}{section.14}%
+\contentsline {chapter}{\numberline {3}تحليل بعض المبرهنات من المقالة الرابعة للكتاب}{39}{chapter.18}%
+\contentsline {section}{تمهيد}{40}{section*.19}%
+\contentsline {section}{\numberline {3.1}البرهان عند ديوفنطس}{41}{section.20}%
+\contentsline {section}{\numberline {3.2}المسائل المحددة والمسائل غير المحددة}{42}{section.21}%
+\contentsline {section}{\numberline {3.3}تحليل مبرهنات المقالة الرابعة}{44}{section.22}%
+\contentsline {chapter}{قائمة الشخصيات}{80}{section*.59}%
+\contentsline {chapter}{خاتمة}{82}{section*.60}%
+\contentsline {chapter}{مراجع}{83}{section*.60}%
+\selectlanguage *{english}
+\selectlanguage *[numerals=maghrib]{arabic}
+\contentsline {chapter}{ملخص}{}{section*.63}%
+\providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

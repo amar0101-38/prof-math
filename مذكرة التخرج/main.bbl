@@ -1,0 +1,288 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 4.0 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex-ms' package.
+% This file may safely be deleted. It will be recreated as
+% required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex-ms.sty}
+  {\@latex@error
+     {Missing 'biblatex-ms' package}
+     {The bibliography requires the 'biblatex-ms' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+\datalist[entry]{nty/global//global/global}
+  \entry{W4}{book}{}
+    \name{author}{2}{}{%
+      {{hash=BC}{%
+         family={Boyer},
+         familyi={B\bibinitperiod},
+         given={C.B.},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=MU}{%
+         family={Merzbach},
+         familyi={M\bibinitperiod},
+         given={U.C.},
+         giveni={U\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Wiley}%
+    }
+    \keyw{english}
+    \strng{namehash}{BCMU1}
+    \strng{fullhash}{BCMU1}
+    \fieldmssource{labelname}{author}{}{}
+    \fieldmssource{labeltitle}{title}{}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{title}{A History of Mathematics}
+    \verb{url}
+    \verb https://books.google.dz/books?id=bR9HAAAAQBAJ
+    \endverb
+    \field{year}{2011}
+  \endentry
+
+  \entry{arithmetica}{book}{}
+    \name{author}{2}{}{%
+      {{hash=CJ}{%
+         family={Christianidis},
+         familyi={C\bibinitperiod},
+         given={J.},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=OJ}{%
+         family={Oaks},
+         familyi={O\bibinitperiod},
+         given={J.},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Taylor \& Francis}%
+    }
+    \keyw{english}
+    \strng{namehash}{CJOJ1}
+    \strng{fullhash}{CJOJ1}
+    \fieldmssource{labelname}{author}{}{}
+    \fieldmssource{labeltitle}{title}{}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{isbn}{9781351694971}
+    \field{series}{ISSN}
+    \field{title}{The Arithmetica of Diophantus: A Complete Translation and
+  Commentary}
+    \verb{url}
+    \verb https://books.google.dz/books?id=kpGZEAAAQBAJ
+    \endverb
+    \field{year}{2022}
+  \endentry
+
+  \entry{Heath}{book}{}
+    \name{author}{1}{}{%
+      {{hash=HT}{%
+         family={Heath},
+         familyi={H\bibinitperiod},
+         given={T.L.},
+         giveni={T\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Heath Press}%
+    }
+    \keyw{english}
+    \strng{namehash}{HT1}
+    \strng{fullhash}{HT1}
+    \fieldmssource{labelname}{author}{}{}
+    \fieldmssource{labeltitle}{title}{}{}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{isbn}{9781406763140}
+    \field{title}{Diophantus of Alexandria -A Study in the History of Greek
+  Algebra}
+    \verb{url}
+    \verb https://books.google.dz/books?id=-DkYOCFqAokC
+    \endverb
+    \field{year}{2007}
+  \endentry
+
+  \entry{KNORR1993180}{article}{}
+    \name{author}{1}{}{%
+      {{hash=KWR}{%
+         family={Knorr},
+         familyi={K\bibinitperiod},
+         given={Wilbur\bibnamedelima R.},
+         giveni={W\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+    }
+    \keyw{english}
+    \strng{namehash}{KWR1}
+    \strng{fullhash}{KWR1}
+    \fieldmssource{labelname}{author}{}{}
+    \fieldmssource{labeltitle}{title}{}{}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \verb{doi}
+    \verb https://doi.org/10.1006/hmat.1993.1015
+    \endverb
+    \field{issn}{0315-0860}
+    \field{number}{2}
+    \field{pages}{180\bibrangedash 192}
+    \field{title}{Arithmêtikê stoicheiôsis: On diophantus and hero of
+  Alexandria}
+    \verb{url}
+    \verb https://www.sciencedirect.com/science/article/pii/S0315086083710153
+    \endverb
+    \field{volume}{20}
+    \field{journaltitle}{Historia Mathematica}
+    \field{year}{1993}
+  \endentry
+
+  \entry{Oaks}{article}{}
+    \name{author}{1}{}{%
+      {{hash=OJ}{%
+         family={Oaks},
+         familyi={O\bibinitperiod},
+         given={Jeff},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \keyw{english}
+    \strng{namehash}{OJ1}
+    \strng{fullhash}{OJ1}
+    \fieldmssource{labelname}{author}{}{}
+    \fieldmssource{labeltitle}{title}{}{}
+    \field{sortinit}{O}
+    \field{sortinithash}{O}
+    \verb{doi}
+    \verb 10.1484/J.ARIHS.5.101537
+    \endverb
+    \field{pages}{265\bibrangedash 298}
+    \field{title}{Equations and Equating in Arabic Mathematics}
+    \field{volume}{60}
+    \field{journaltitle}{Archives Internationales d'Histoire des Sciences}
+    \field{month}{12}
+    \field{year}{2010}
+  \endentry
+
+  \entry{DiophBio}{online}{}
+    \name{author}{2}{}{%
+      {{hash=OJJ}{%
+         family={O'Connor},
+         familyi={O\bibinitperiod},
+         given={J\bibnamedelima J},
+         giveni={J\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=REF}{%
+         family={Robertson},
+         familyi={R\bibinitperiod},
+         given={E\bibnamedelima F},
+         giveni={E\bibinitperiod\bibinitdelim F\bibinitperiod},
+      }}%
+    }
+    \keyw{english}
+    \strng{namehash}{OJJREF1}
+    \strng{fullhash}{OJJREF1}
+    \fieldmssource{labelname}{author}{}{}
+    \fieldmssource{labeltitle}{title}{}{}
+    \field{sortinit}{O}
+    \field{sortinithash}{O}
+    \field{title}{Diophantus of Alexandria}
+    \verb{url}
+    \verb https://mathshistory.st-andrews.ac.uk/Biographies/Diophantus/
+    \endverb
+    \field{month}{02}
+    \field{year}{1999}
+  \endentry
+
+  \entry{DiophanteLecture}{book}{}
+    \name{author}{2}{}{%
+      {{hash=RR}{%
+         family={Rashed},
+         familyi={R\bibinitperiod},
+         given={Roshdi},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=HC}{%
+         family={Houzel},
+         familyi={H\bibinitperiod},
+         given={Christian},
+         giveni={C\bibinitperiod},
+      }}%
+    }
+    \keyw{english}
+    \strng{namehash}{RRHC1}
+    \strng{fullhash}{RRHC1}
+    \fieldmssource{labelname}{author}{}{}
+    \fieldmssource{labeltitle}{title}{}{}
+    \field{sortinit}{R}
+    \field{sortinithash}{R}
+    \field{title}{Les Arithmétiques de Diophante: Lecture historique et
+  mathématique}
+    \field{month}{01}
+    \field{year}{2013}
+  \endentry
+
+  \entry{W1}{article}{}
+    \name{author}{1}{}{%
+      {{hash=THW}{%
+         family={TURNBULL},
+         familyi={T\bibinitperiod},
+         given={H.\bibnamedelima W.},
+         giveni={H\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+    }
+    \keyw{english}
+    \strng{namehash}{THW1}
+    \strng{fullhash}{THW1}
+    \fieldmssource{labelname}{author}{}{}
+    \fieldmssource{labeltitle}{title}{}{}
+    \field{sortinit}{T}
+    \field{sortinithash}{T}
+    \verb{doi}
+    \verb 10.1038/128739a0
+    \endverb
+    \field{issn}{1476-4687}
+    \field{number}{3235}
+    \field{title}{A Manual of Greek Mathematics}
+    \verb{url}
+    \verb https://doi.org/10.1038/128739a0
+    \endverb
+    \field{volume}{128}
+    \field{journaltitle}{Nature}
+    \field{year}{1931}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
+  \entry{Dioph}{book}{}
+    \name{author}{1}{}{%
+      {{hash=�}{%
+         family={ديوفنطس},
+         familyi={�\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {الهيئة المصرية العامة للكتاب}%
+    }
+    \keyw{arabic}
+    \strng{namehash}{�1}
+    \strng{fullhash}{�1}
+    \fieldmssource{labelname}{author}{}{}
+    \fieldmssource{labeltitle}{title}{}{}
+    \field{sortinit}{�}
+    \field{sortinithash}{�}
+    \field{title}{صناعة الجبر لديوفنطس
+  الإسكندرانى}
+    \verb{url}
+    \verb https://books.google.dz/books?id=au97QgAACAAJ
+    \endverb
+    \field{year}{1975}
+  \endentry
+\enddatalist
+\endinput

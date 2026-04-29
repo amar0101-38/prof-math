@@ -1,0 +1,6154 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[top=2cm,bottom=2cm,right=2.5cm,left=2cm,footskip=1cm,headheight=5mm]{geometry}
+\usepackage{amsmath,amsfonts,amssymb,mathrsfs,tikz,fancyhdr,ulem,float,longtable,fancybox}
+\usepackage[most]{tcolorbox}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[color links,link color=blue,cite color=blue]{hyperref}
+\usepackage[object=vectorian]{pgfornament}
+\usepackage{setspace}
+\usepackage[numbers,sort]{natbib}
+\usepackage{fourier-orns}
+\usepackage[explicit]{titlesec}
+\usepackage{shadowtext,array}
+\usepackage[arabic]{minitoc}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.2]{Amiri}
+\newfontfamily\cfont[Script=Arabic,Scale=3]{Andalus}
+%\newfontfamily\fonta[Script=Arabic,Scale=2]{Aldhabi}
+%\newfontfamily\fontb[Script=Arabic,Scale=1.2]{ae_Dimnah}
+%\newfontfamily\fontc[Script=Arabic,Scale=1.2]{UL Amjad}
+\setotherlanguage{french}
+\newfontfamily\frenchfont{Times New Roman}
+\newfontfamily\fonte[Script=Arabic,Scale=1.2]{Amiri}
+\newfontfamily\dfont[Script=Arabic,Scale=1.2]{Amiri}
+%\newfontfamily\afont[Scale=.9]{Cutive}
+%\newfontfamily\bfont[Scale=1.2]{BlackChancery}
+\colorlet{col1}{blue!80!black}
+\setcounter{minitocdepth}{2}
+\setcounter{tocdepth}{2}
+\newcommand{\fsl}{\ifcase\thechapter\or 
+الأول
+\or
+الثاني
+\or
+الثالث
+\or
+الرابع
+\or
+الخامس
+\or
+السادس
+\or
+السابع
+\or
+الثامن
+\fi}
+\titleformat{\chapter}[block]{}{}{0pt}{
+\begin{center}
+\begin{tikzpicture}[every node/.style={inner sep=0mm,outer sep=0mm}]
+\node[align=center,minimum width=\linewidth,inner ysep=1cm] (1) {%
+\textarabic{\cfont\Huge\bfseries\chaptername\ \fsl}\\[1cm]
+\textarabic{\fonte\Large\bfseries\decofourright\hskip3mm \textcolor{col1}{\Huge #1}\hskip3mm\decofourleft}
+};
+\node[text=col1,left=0mm,scale=1.4] (2)at (1.north east){\huge\decothreeleft};
+\node[text=col1,right=0mm,scale=1.4](3) at (1.north west){\huge\decothreeright};
+\node[text=col1,right=0mm,scale=1.4](4) at (1.north){\huge\floweroneleft\hskip3mm$ $};
+\node[text=col1,left=0mm,scale=1.4](5) at (1.north){\huge\hskip3mm\floweroneright};
+\draw[line width=3.5pt,col1] (3)--(5)(4)--(2);
+\node[text=col1,inner xsep=3mm,scale=1.4](6) at (1.south){\huge\decoone};
+\draw[line width=2pt,col1](1.south west)--(6)--(1.south east);
+\end{tikzpicture}
+\end{center}
+}[\minitoc\newpage]
+\titleformat{name=\chapter,numberless}[block]{}{}{0pt}{
+\begin{center}
+\huge\bfseries #1
+\end{center}
+}[]
+\titlespacing{\chapter}{0pt}{0cm}{1cm}[0pt]
+\titlespacing{name=\chapter,numberless}{0pt}{-1cm}{0cm}[0pt]
+\addto\captionsarabic{
+\renewcommand{\mtctitle}{%
+المحتويات%
+}
+\renewcommand{\chaptername}{%
+الفصل%
+}
+\renewcommand{\listfigurename}{%
+قائمة الأشكال
+}
+\renewcommand{\listtablename}{%
+قائمة الجداول
+}
+\renewcommand{\bibname}{%
+قائمة المراجع
+}
+}
+\pagestyle{fancy}
+%\lhead{\thepage}
+\rhead{\nouppercase{\upshape\bfseries\leftmark}}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptertitlename\ \fsl\hskip2mm: #1}{}}
+\usetikzlibrary{arrows,shapes,shadows.blur,backgrounds,calc,positioning}
+\newcommand{\logoo}{example-image}
+\newcommand{\logoa}{example-image-a}
+\renewcommand{\mtifont}{\large\dfont}
+\renewcommand{\mtcfont}{\small\dfont}
+\renewcommand{\mtcSfont}{\small\dfont}
+\renewcommand{\mtcSSfont}{\small\dfont}
+\renewcommand{\mtcSSSfont}{\small\dfont}
+\renewcommand{\footrulewidth}{1pt}
+\setnonlatin
+\hypersetup{colorlinks=blue,citecolor=blue,linkcolor=blue, urlcolor=blue}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\renewcommand{\thesection}{\arabic{section}}
+
+\newtheorem{thm}{نظرية}
+\newtheorem{CO}{نتيجة}
+\newtheorem{EX}{مثال}[chapter]
+\newtheorem{TE}{ترميز}
+\newtheorem{CEX}{قضية}
+\newtheorem{EXO}{تمرين}
+\newtheorem{RE}{ملاحظة}
+\newtheorem{LE}{لازمة}
+\newtheorem{DE}{برهان}[chapter]
+\newtheorem{pr}{مبرهنة}
+\newtheorem{df}{تعريف}
+\newtheorem{te}{توطئة}
+\renewcommand{\bibname}{Références}
+\addto\captionsfrench{\renewcommand{\bibname}{Références}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newtcbtheorem[  auto counter ,number within = section ]{mydf}{\textarabic{تعريف}}%
+{enhanced,
+before skip=2mm,after skip=2mm,
+colback=black!5,colframe=black!50,boxrule=0.2mm,
+attach boxed title to top right={xshift=-3cm,yshift*=1mm-\tcboxedtitleheight},
+varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcol@back!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcol@back!60!black,right color=tcbcol@back!60!black,
+middle color=tcbcol@back!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},
+fonttitle=\bfseries,
+title=\RTL تعريف~\tehtcbcounter
+{#2},#1}{th}
+
+\newtcbtheorem[ auto counter ,number within = section ]{mypro}{\textarabic{قضية}}%
+{enhanced,
+before skip=2mm,after skip=2mm,
+colback=black!5,colframe=black!50,boxrule=0.2mm,
+attach boxed title to top right={xshift=-3cm,yshift*=1mm-\tcboxedtitleheight},
+varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcol@back!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcol@back!60!black,right color=tcbcol@back!60!black,
+middle color=tcbcol@back!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},
+fonttitle=\bfseries,
+title=\RTL قضية~\tehtcbcounter
+{#2},#1}{th}
+%=========================================
+\newtcbtheorem[ auto counter ,number within = chapter]{mythe}{\textarabic{مبرهنة}}%
+{enhanced,
+before skip=2mm,after skip=2mm,
+colback=black!5,colframe=black!50,boxrule=0.2mm,
+attach boxed title to top right={xshift=-3cm,yshift*=1mm-\tcboxedtitleheight},
+varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcol@back!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcol@back!60!black,right color=tcbcol@back!60!black,
+middle color=tcbcol@back!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},
+fonttitle=\bfseries,
+title=\RTL مبرهنة~\tehtcbcounter
+{#2},#1}{th}
+%=================================
+\newtcbtheorem[auto counter ,number within = section]{mycor}{\textarabic{لازمة}}%
+{enhanced,
+before skip=2mm,after skip=2mm,
+colback=black!5,colframe=black!50,boxrule=0.2mm,
+attach boxed title to top right={xshift=-3cm,yshift*=1mm-\tcboxedtitleheight},
+varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcol@back!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcol@back!60!black,right color=tcbcol@back!60!black,
+middle color=tcbcol@back!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},
+fonttitle=\bfseries,
+title=\RTL لازمة~\tehtcbcounter
+{#2},#1}{th}
+
+%========================================
+\newtcbtheorem[ auto counter ,number within = section ]{myprop}{\textarabic{خاصية}}%
+{enhanced,
+before skip=2mm,after skip=2mm,
+colback=black!5,colframe=black!50,boxrule=0.2mm,
+attach boxed title to top right={xshift=-3cm,yshift*=1mm-\tcboxedtitleheight},
+varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcol@back!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcol@back!60!black,right color=tcbcol@back!60!black,
+middle color=tcbcol@back!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},
+fonttitle=\bfseries,
+title=\RTL خاصية~\tehtcbcounter
+{#2},#1}{th}
+%==================================
+\newtcbtheorem[ auto counter ,number within = section ]{mylem}{\textarabic{توطئة}}%
+{enhanced,
+before skip=2mm,after skip=2mm,
+colback=black!5,colframe=black!50,boxrule=0.2mm,
+attach boxed title to top right={xshift=-3cm,yshift*=1mm-\tcboxedtitleheight},
+varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcol@back!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcol@back!60!black,right color=tcbcol@back!60!black,
+middle color=tcbcol@back!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},
+fonttitle=\bfseries,
+title=\RTL توطئة~\tehtcbcounter
+{#2},#1}{th}
+
+%===================================
+\newtcbtheorem[ auto counter ,number within = section ]{myres}{\textarabic{نتيجة}}%
+{enhanced,
+before skip=2mm,after skip=2mm,
+colback=black!5,colframe=black!50,boxrule=0.2mm,
+attach boxed title to top right={xshift=-3cm,yshift*=1mm-\tcboxedtitleheight},
+varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcol@back!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcol@back!60!black,right color=tcbcol@back!60!black,
+middle color=tcbcol@back!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},
+fonttitle=\bfseries,
+title=\RTL نتيجة~\tehtcbcounter
+{#2},#1}{th}
+%tcolorbox style amsthm
+\tcolorboxenvironment{theo}{
+enhanced jigsaw,colframe=cyan,interior hidden,
+breakable,before skip=10pt,after skip=10pt }
+%===============================================
+\tcolorboxenvironment{proof}{% ’proof’ from ’amsthm’
+blanker,breakable,right=5mm,
+before skip=10pt,after skip=10pt,
+borderline east={2mm}{0pt}{lightgray}} 
+%\tcolorboxenvironment{definition}{
+%enhanced jigsaw,colframe=cyan,interior hidden,
+%breakable,before skip=10pt,after skip=10pt }
+
+
+%************************************************
+%\myboxenvironment{definition}
+\DeclareGraphicsRule{.mps}{eps}{*}{}
+
+\presetkeys{bclogo}{
+arrondi =0.3,
+noborder =true,
+couleur = backcolour,
+barre = none,
+logo=\bccrayon
+}{}
+
+%*************************************************************
+
+\renewcommand{\footrulewidth}{1pt}
+\setlength{\headsep}{45pt}% defaut 25pt
+\setlength{\itemsep}{1cm}%defaut 1cm
+\arraycolsep= 1.5pt  %1.5
+\pagestyle{fancy}
+\parindent=0pt
+\setcounter{secnumdepth}{4}
+%\renewcommand{\thefigure}{\Roman{figure}}
+%\renewcommand{\thesubfigure}{\arabic{subfigure}}
+%=================================================
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \makeatletter
+      \def\vhrulefill#1{\leavevmode\leaders\hrule\@height#1\hfill \kern\z@}
+    \makeatother
+%--------------------------------------------------------------------------------------------
+%============================================================================================
+\usepackage{showexpl}
+\usepackage{verbatim}
+\usepackage{listings}
+\usepackage{pifont}
+\usepackage{zref-perpage}
+\zmakeperpage{footnote}
+\usepackage[all]{xy}
+%\textwidthfootnoterule
+\DeclareMathOperator*{\argmax}{arg\,max}
+%---------------------------------------------------------------------------------------------
+\renewcommand{\labelenumi}{{\arabic{enumi}/}}
+\renewcommand{\labelenumii}{\alph{enumii})}
+\newcommand{\arabox}[2][r]{\textLR{\makebox[4cm][#1]{\textarabic{#2}}}}
+%\renewcommand\thefootnote{\fnsymbol{footnote}}
+\usepackage{etoolbox}
+\renewcommand{\footnoterule}
+{\raggedleft\vspace*{−3pt}\rule{2in}{0.4pt}\vspace*{2.6pt}}
+
+\def\efootnote#1{\leftfootnoterule
+\LTRfootnote{\hspace*{2pt}\LR{#1}}
+\stepcounter{footnote}}
+%===========================================================================	
+% Setting newcommands
+\renewcommand{\baselinestretch}{1.5}
+\newcommand{\HRule}{\rule{\linewidth}{0.5cm}}
+%\renewcommand*{\marginfont}{\color{slategray2}\sffamily}
+% COLORS
+\definecolor{darkgreen}{rgb}{0.4, 0.01, 0.24}
+\definecolor{royalazure}{rgb}{0.0, 0.22, 0.66}
+\definecolor{brown}{rgb}{0.4, 0.01, 0.24}
+\definecolor{babyblueeyes}{rgb}{0.63, 0.79, 0.95}
+\definecolor{unitednationsblue}{rgb}{0.36, 0.57, 0.9}
+\definecolor{blue(rgb)}{rgb}{0.01, 0.28, 1.0}
+\definecolor{darkblue}{rgb}{0.0, 0.0, 0.55}
+\definecolor{screamingreen}{rgb}{0.46, 1.0, 0.44}
+\definecolor{limegreen}{rgb}{0.2, 0.8, 0.2}
+\definecolor{islamicgreen}{rgb}{0.0, 0.56, 0.0}
+\definecolor{upforestgreen}{rgb}{0.0, 0.27, 0.13}
+\definecolor{icterine}{rgb}{0.99, 0.97, 0.37}
+\definecolor{orange(colorwheel)}{rgb}{1.0, 0.5, 0.0}
+\definecolor{orange-red}{rgb}{1.0, 0.27, 0.0}
+\definecolor{oucrimsonred}{rgb}{0.6, 0.0, 0.0}
+\definecolor{cottoncandy}{rgb}{1.0, 0.74, 0.85}
+\definecolor{orchid}{rgb}{0.85, 0.44, 0.84}
+\definecolor{vividcerise}{rgb}{0.85, 0.11, 0.51}
+\definecolor{patriarch}{rgb}{0.5, 0.0, 0.5}
+\definecolor{lightbrown}{HTML}{BF6830}
+\definecolor{gray}{HTML}{616D7E}
+\definecolor{slategray2}{HTML}{B4CFEC}
+\definecolor{slategray2Dark}{HTML}{3B6999}
+\definecolor{slategray2Light}{HTML}{CADFF6}
+\definecolor{slategray2VeryLight}{HTML}{D5E5F6}
+\definecolor{slategray2Gray}{HTML}{92A1B1}
+
+\definecolor{light-gray}{gray}{0.92}
+\definecolor{myblueiii}{RGB}{199,234,253}
+\definecolor{mainColor}{RGB}{211, 47, 47} % some dark red
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\definecolor{mybluei}{RGB}{0,173,239}
+\definecolor{myblueiii}{RGB}{199,234,253}
+
+\usepackage{fourier-orns}
+\usetikzlibrary{shapes.multipart}
+%=====================
+
+
+%==============
+%\pgfplotsset{width=7cm,compat=1.12}
+\makeindex
+\renewcommand{\baselinestretch}{1.5}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\chead{\includegraphics[width=1.3cm,height=1.3cm]{logo.jpg}}
+
+%\includegraphics[scale=1]{log.jpg} 
+\usepackage[pages=some]{background}
+\backgroundsetup{
+scale=1,
+color=black,
+opacity=1,
+angle=0,
+contents={%
+  \includegraphics[width=\paperwidth,height=\paperheight]{images/frame1.jpg}
+  }%
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\usepackage{arabtex}
+
+\usepackage{theoremref}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\rhead{ \textbf{الفصل} \thechapter}
+
+\lhead{\nouppercase{\upshape\bfseries\leftmark}}
+\renewcommand{\chaptermark}[1]{\markboth{\hskip2mm #1}{}}
+
+
+
+\begin{document}
+
+%\addcontentsline{toc}{chapter}{شكر }
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+      \coordinate (SI) at ($(current page.north west) + (0.3cm,-0.3cm)$);
+      \coordinate (SD) at ($(current page.north east) + (-0.4cm,-0.3cm)$);
+      \coordinate (ID) at ($(current page.south east) + (-0.3cm,0.3cm)$);
+      \coordinate (II) at ($(current page.south west) + (0.4cm,0.3cm)$);
+      \coordinate[below right = 1mm of SI] (RSI);
+      \coordinate[below left = 1mm of SD] (RSD);
+      \coordinate[above right = 1mm of II] (RII);
+      \coordinate[above left = 1mm of ID] (RID);
+%  \filldraw[Verde,line width=2pt,double,rounded corners=3pt] (SI) rectangle (ID);
+%\filldraw[fondpaille!60,line width=1pt,rounded corners=1.5pt] (RSD) rectangle (RII);
+ \node[anchor=north,,rotate=90] at ($(current page.east) + (-1.49cm,0.1mm)$){%
+      \pgfornament[width=1.191\textwidth,color =black, opacity=5]{88}};   
+ \node[anchor=north,rotate=270] at ($(current page.west) + (1.49cm,-0.03mm)$){%
+      \pgfornament[width=1.191\textwidth,color = black, opacity=5]{88}}; 
+      \node[anchor=north west] at ($(current page.north west) + (0.5cm,-0.515cm)$){%
+      \pgfornament[width = 3cm,color = purple,opacity=1]{63}};
+      \node[anchor=north east] at ($(current page.north east) + (-0.5cm,-0.515cm)$){%
+      \pgfornament[width=3cm,symmetry=v,color = purple,opacity=5]{63}};
+      \node[anchor=south west] at ($(current page.south west) + (0.5cm,0.515cm)$){%
+      \pgfornament[width=3cm,symmetry=h,color = purple ,opacity=5]{63}};
+      \node[anchor=south east] at ($(current page.south east) + (-0.5cm,0.515cm)$){%
+      \pgfornament[width=3cm,symmetry=c,color = purple, opacity=5]{63}};
+      \node[anchor=south,rotate=180] at ($(current page.south) + (0cm,1.355cm)$){%
+      \pgfornament[width=0.66\textwidth,color =purple, opacity=5]{83}};
+     \node[anchor=north] at ($(current page.north) + (0cm,-0.485cm)$){%
+      \pgfornament[width=0.7\textwidth,color = purple, opacity=2]{83}};
+        \node[anchor=south,] at ($(current page.south west) + (4.36cm,0.215cm)$){%
+      \pgfornament[width=2cm,color = purple, opacity=5]{14}};
+              \node[anchor=south,] at ($(current page.south east) + (-4.36cm,0.215cm)$){%
+      \pgfornament[width=2cm,color = purple, opacity=5]{11}};
+      
+                  \node[anchor=south,] at ($(current page.north east) + (-4.36cm,-1.65cm)$){%
+      \pgfornament[width=2cm,color = purple, opacity=5]{11}};
+                  \node[anchor=south,] at ($(current page.north west) + (4.36cm,-1.65cm)$){%
+      \pgfornament[width=2cm,color = purple, opacity=5]{14}};      
+    
+   \end{tikzpicture}
+   %
+  % \RTL
+\vspace{-1.5cm}
+%\begin{center}
+\begin{center}
+\textbf{الجمهــوريـــــة الجـزائــريــــة الـديـمـقـراطيـــــة الـشــعـبــيـــة}\\
+\LR{\textbf{\emph{{  Populaire et Démocratique Algérienne République }}}}
+\end{center}
+\begin{center}
+\textbf{وزارة التعليم العالي والبحث العلمي}\\
+\LR{\emph{\textbf{Supérieur l'Enseignement de Ministère}}}\\
+\LR{\emph{{\textbf{Scientifique Recherche la de et}}}}\\
+\end{center}
+\begin{center}
+\textbf{المدرسة العليا للأساتذة بالأغواط }\\
+\LR{\textit{{\textbf{\textrm{  Laghouat de Supérieure Normale Ecole }}}}
+}
+\end{center}
+
+\begin{center}
+\includegraphics[scale=0.12]{logo.jpg} 
+\end{center}
+\vspace{-0.25 cm}
+\begin{center}
+\textbf{قســم الـريـاضـيـــات}
+\hfill
+\LR{{\small\textbf { Mathématiques de Département}}}
+\end{center}
+
+
+\begin{center}
+\begin{LARGE}
+
+مُذكـّرة تخَـرج لنيَـل شهَـادة أُستَـاذ التَّـعلِيم الثَّانَوي
+\end{LARGE}
+\end{center}
+\hrule
+ \begin{LARGE}
+\begin{center}
+\textcolor{black}{
+تجبيرُ البراهين الهندسيّة الواردة في الجزء الثاني من كتاب الأصول لإقليدس (القرن 3 ق.م)
+ } 
+\end{center}
+\end{LARGE}
+\hrule
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\vspace{0.5cm}
+
+
+\begin{center}
+\begin{minipage}{7cm}
+{\large   من إعداد الطالبين:}
+
+ $\textcolor{red!90!black}{\bigstar}$
+ساهد أبوبكر
+
+$\textcolor{red!90!black}{\bigstar}$
+تامن عبد العزيز
+\end{minipage}
+%\hspace{2cm}
+\begin{minipage}{7 cm}
+%\vspace{-1.6cm}
+{\large  تحت إشراف الأستاذ: }
+
+$\textcolor{red!90!black}{\bigstar}$
+ذويب المداني
+\end{minipage}
+\end{center}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\vspace{8pt}
+\begin{center}
+\vspace{-0.9 cm}
+\textbf{\emph{نوقشت من طرف اللّجنة:}}
+\\
+\end{center}
+%\n
+
+$\textcolor{red}{\bigstar}$  
+الأستاذ شتيح علي.....................
+ أستاذ بالمدرسة العليا للأساتذة-
+  .......... 
+ رئيسا.
+ \\
+$\textcolor{red}{\bigstar}$
+ الأستاذ عيدي محمد....................
+ أستاذ بالمدرسة العليا للأساتذة-
+ ..........
+ مناقشا.
+ \\
+$\textcolor{red}{\bigstar}$
+ الأستاذ ذويب المداني....................
+ أستاذ بالمدرسة العليا للأساتذة-
+ ..........
+مشرفا.
+
+\begin{center}
+السنة الجامعية : $2023/2022$ \\
+\end{center}
+
+\restoregeometry
+\renewcommand{\thepage}{\roman{page}}
+\thispagestyle{empty}
+
+%\chapter*{شكر }
+\thispagestyle{empty}
+\newgeometry{margin=3cm}
+\thispagestyle{empty}
+\begin{center}
+\begin{tikzpicture}[remember picture,overlay]
+\coordinate (1) at ([shift={(-135:1)}]current page.north east);
+\coordinate (2) at ([shift={(-45:1)}]current page.north west);
+\coordinate (3) at ([shift={(45:1)}]current page.south west);
+\coordinate (4) at ([shift={(135:1)}]current page.south east);
+\node[anchor=north east] (5) at (1) {\pgfornament[color=red,width=2cm]{64}};
+\node[anchor=north west] (6) at (2) {\pgfornament[color=red,width=2cm]{63}};
+\node[anchor=south west] (7) at (3) {\pgfornament[color=red,width=2cm,symmetry=h]{63}};
+\node[anchor=south east] (8) at (4) {\pgfornament[color=red,width=2cm,symmetry=h]{64}};
+\path[](5.north west)--node[yscale=.5,below,xscale=.9]{\pgfornament[color=red,symmetry=h]{46}}(6.north east);
+\path[](6.south west)--node[rotate=90,yscale=.5,xscale=1.4,below]{\pgfornament[color=red,symmetry=c]{46}}(7.north west);
+\path[](8.south west)--node[yscale=.5,above,xscale=.9]{\pgfornament[color=red]{46}}(7.south east);
+\path[](8.north east)--node[rotate=90,yscale=.5,xscale=1.4,above]{\pgfornament[color=red,symmetry=v]{46}}(5.south east);
+\end{tikzpicture}
+\vglue\fill
+\begin{tikzpicture}
+\node[font=\huge\bfseries,minimum width=20cm,inner sep=3mm](1){\text{
+ شكر 
+}};
+\path(1.north east)--node[above,yscale=.5]{\pgfornament[color=red,width=5cm,symmetry=h]{75}}(1.north west);
+\path(1.south east)--node[below,yscale=.5]{\pgfornament[color=red,width=5cm]{75}}(1.south west);
+\end{tikzpicture}
+
+\hspace{1cm}  \\
+
+\hspace{1cm}  \\
+\begin{otherlanguage}{arabic}
+
+
+
+\end{otherlanguage}
+\vspace*{\fill}
+\hspace{5cm}
+\hspace{1cm}  \\
+\hspace{1cm}  \\
+\hspace{1cm}  \\
+\hspace{1cm}  \\
+\hspace{1cm}  \\
+\restoregeometry
+\end{center}
+
+
+%\chapter*{إهداء}
+\newpage
+\thispagestyle{empty}
+%\thispagestyle{empty}
+\newgeometry{margin=3cm}
+\thispagestyle{empty}
+\begin{center}
+\begin{tikzpicture}[remember picture,overlay]
+\coordinate (1) at ([shift={(-135:1)}]current page.north east);
+\coordinate (2) at ([shift={(-45:1)}]current page.north west);
+\coordinate (3) at ([shift={(45:1)}]current page.south west);
+\coordinate (4) at ([shift={(135:1)}]current page.south east);
+\node[anchor=north east] (5) at (1) {\pgfornament[color=red,width=2cm]{64}};
+\node[anchor=north west] (6) at (2) {\pgfornament[color=red,width=2cm]{63}};
+\node[anchor=south west] (7) at (3) {\pgfornament[color=red,width=2cm,symmetry=h]{63}};
+\node[anchor=south east] (8) at (4) {\pgfornament[color=red,width=2cm,symmetry=h]{64}};
+\path[](5.north west)--node[yscale=.5,below,xscale=.9]{\pgfornament[color=red,symmetry=h]{46}}(6.north east);
+\path[](6.south west)--node[rotate=90,yscale=.5,xscale=1.4,below]{\pgfornament[color=red,symmetry=c]{46}}(7.north west);
+\path[](8.south west)--node[yscale=.5,above,xscale=.9]{\pgfornament[color=red]{46}}(7.south east);
+\path[](8.north east)--node[rotate=90,yscale=.5,xscale=1.4,above]{\pgfornament[color=red,symmetry=v]{46}}(5.south east);
+\end{tikzpicture}
+\vglue\fill
+\begin{tikzpicture}
+\node[font=\huge\bfseries,minimum width=20cm,inner sep=3mm](1){\text{
+إهداء
+}};
+\path(1.north east)--node[above,yscale=.5]{\pgfornament[color=red,width=5cm,symmetry=h]{75}}(1.north west);
+\path(1.south east)--node[below,yscale=.5]{\pgfornament[color=red,width=5cm]{75}}(1.south west);
+\end{tikzpicture}
+
+\hspace{1cm}  \\
+
+\hspace{1cm}  \\
+\begin{otherlanguage}{arabic}
+............................................................................
+
+\begin{flushleft}
+...............
+\end{flushleft}
+\hspace{1cm}  \\
+
+\end{otherlanguage}
+\vspace*{\fill}
+\hspace{5cm}
+\hspace{1cm}  \\
+\hspace{1cm}  \\
+\hspace{1cm}  \\
+\hspace{1cm}  \\
+\hspace{1cm}  \\
+\restoregeometry
+\end{center}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\dominitoc
+\tableofcontents
+
+
+\renewcommand{\thepage}{\arabic{page}}
+\adjustmtc[0]
+\chapter*{مقدمة }
+\addcontentsline{toc}{chapter}{مقدمة
+}
+
+في اليونان القديمة، بعد فترة من زمن أفلاطون وقبل أرخميدس، ألّف عالم رياضيات يُدعى إقليدس كتابًا اسمه ’’الأصول‘‘ أو ’’العناصر‘‘ وهو عمل رياضيّ أصيل أُنتج في وقت باكر  احتوى على ثلاثة عشر مجلدًا في صرح واحد اُعتبر من أعظم الأعمال الرياضياتية في كلّ  العصور، حظى مؤلِّفُه بالاحترام الكبير لقائه.
+\\
+قدّم إقليدس أساسيات الهندسة في كتابه، الذي تضمّن كلٌّ جزءٍ منه عددًا من التعريفات والافتراضات متبوعة بالنظريات المبرهن عليها معتمدًا على الطريقة البديهية المبنية على المسلمات وعلى التفكير المنطقيّ البحت. كانت هذه الكتب الثلاثة عشر الرائدة للهندسة آنذاك وشيّدت الدرب لما عُرف بالهندسة الإقليدية.
+\\
+تكمن أهمية مقالات الأصول التي كتبها إقليدس في أنّها الأطروحة الكلاسيكيّة في الهندسة 
+فمنذ نشرها حتى أواخر القرن التاسع عشر، اُستخدمت ككتابٍ مدرسيّ في أوروبا الغربية واُعتمدت ترجماتها العربية في نهاية القرن الثامن لدى تأسيس الرياضيات الخاصّة بها
+إذ أصبح الكتاب واحدًا من أهم الأعمال في تاريخ الرياضيات  فهو بمثابة الكتاب  الأساسي لتعليم الرياضيات طوال الزمن.
+\\
+\\
+في عملنا هذا، نأخذ أصول إقليدس كنقطة انطلاق لدراسة الهندسة من منظور رياضيّ حديث عن طريق تجبير الجزء الثاني منه. والسبب في اكتفاءنا بهذا الجزء هو حجم الكتاب وغزارة البراهين التي جاءت فيه.
+\\
+  نتطرق من خلال ما يلي من فصولٍ إلى ثلاثة محاور أساسية هي:
+
+\textbf{أولًا،}
+ إقليدس وكتاب الأصول: نبحث في سيرة مؤلف الأصول الشخصيّة والعلميّة بجانب دراسة ما في المؤلَف من موضوعات الرياضيات التي جمعتها ثناياه.
+ 
+\textbf{ثانيًا،} 
+ الجزء الثاني من كتاب الأصول: نعرض براهين الجزء الثاني البالغ عددها أربعة عشر مثلما وردت في كتاب مترجِمٍ للأصول للمستشرق الأمريكي كرينيليوس فانديك.
+ 
+\textbf{ثالثًا،}  
+ قراءة جبرية في براهين الجزء الثاني: ندرس مضمون البراهين الهندسيّة الواردة في الجزء الثاني بالجبر مع الترميز الرياضياتيّ المعروف حاليًا.
+
+\chapter{إقليدس وكتاب الأصول}
+ 
+\section*{تمهيد}
+كان عالم الرياضيات إقليدس محترفًا على الرغم  من عدم إحاطتنا بسيرته كاملةً إلاّ أنه استمر في تقديم مساهمات كبيرة في الرياضيات. فقد أدى التطور المتزايد للعلوم والرياضيات في القرنين الثامن عشر والتاسع عشر إلى حصوله على إقليدس على مكانة حاسمة في مناهج المدارس والجامعات في جميع أنحاء العالم الغربي.
+
+معرفتنا عنه حياته وأعماله قليلة بسبب ندرة المصادر التي تناولهما برغم شهرته الكبيرة، فكل ما نعرفه أنه رجل إغريقي عمل في الرياضيات بالأخص في الهندسة وفقًا لمجموعة صغيرة ممن يعرفون آثار نظرياته وأفكاره.
+
+"أبُ الهندسة" لقبٌ أصبح معروفا به نظيرعمله الكبير في الهندسة "الأصول" الذي ضمّ بين ثناياه مبادئ ما يعرف اليوم باسم الهندسة الإقليدية فابتكر نظرياته وتعريفاته وبديهياته باستخدام النهج التركيبي ونظم العديد من الأفكار الرياضية داخل هذا الكتاب.
+\\
+\\
+منذ وقت كتابته مارس الأصول تأثيرًا مستمرًا وكبيرًا في المعرفة الرياضية حتى غدا المصدر الأساسي للتفكير الهندسي والنظريات إلى أن ظهرت الهندسات غير الإقليدية في القرن التاسع عشر لكنها لم تنهِ أبدًا دور الأصول فبقي واحدًا من أكثر الكتب المنتجة في العالم بما يزيد عن 1000 طبعة بعد اختراع الطابعات خلا الترجمات العديدة له.
+
+بدون المبالغة في تقدير تأثيره على الرياضيات والعلوم الحديثة، كان قدّم الشرارة التي ألهمت الكثير من العلماء للشروع في تفكيرهم العلمي، فقد ألهم الأصول: الإغريق القدامى مثل أرخميدس، الفرس مثل عمر الخيام، حتى عصر النهضة مثل كوبنرنيكوس وغاليلي  ونيوتن.
+ربما لا يتفق البعض فيزعم أن الكتاب لم يعد مؤثرًا في الرياضيات اليوم غير أنه من أشهر الكتب في العالم فأصول الهندسة من أعظم النصوص في تاريخ الرياضيات.
+\\
+\\
+خُصص هذا الفصل من أجل تناول سيرة إقليدس الشخصية والعلمية مع التركيز على مصنفه الأعظم "الأصول". لكنه يحتوي على جزء أضفناه من تحريرينا دون الاستناد إلى مرجع وهو في الرد على الانتقادات التي طالت كتاب الأصول لعلها تكون الجواب على بعض تساؤلات القارئ التي تثيرها تلك الاعتراضات.
+\newpage
+
+\section{حياة إقليدس ومؤلفاته}
+\section*{حياته:}
+حياة إقليدس غير معروفة في الغالب لمحدودية المصادر التي ذكرته وأعماله. في الواقع المصادر الأساسية عنه كانت بعد قرون من زمنه، مؤلفها هما
+ بروكلس
+(410 م - 485 م) 
+Proclus  
+
+ 
+في كتاب
+ "التعقيب على العناصر"
+ و
+"ملخص لعلماء الرياضيات اليونانيين القدامى"
+.
+ 
+  وبابوس
+  (290 م - 350 م) 
+Alexandria of Pappus  
+.  
+ 
+إقليدس،
+بالإنجليزية
+"Euclid"
+يعني اسمه بالعربية "المجد الحسن" 
+،
+ واحد من أكثر علماء الرياضيات شهرة بفضل عمله في مجال الهندسة.
+ 
+ وُلد حوالي سنة 300 ق.م في الإسكندرية بمصر، المدينة الجديدة العظيمة للتجارة والأوساط الأكاديمية التي شيدت بأمر من الإسكندر الأكبر.
+ 
+ وفقًا لبروكلس، كان إقليدس يُدرّس في الإسكندرية  في عهد الملك بطليموس الأول
+ 
+(367 ق.م - 283 ق.م) 
+i Ptomlemy  
+.
+
+ 
+ أي خلال الفترة الهلنستية، حيث كان أستاذًا لمدرسته الخاصة في الإسكندرية والتي كانت الأهم في العالم اليوناني إذ وصل فيها إلى أعلى تقدير كمدرس (بروفسيور).
+ 
+كما يُعتقد أن تعليمه كان بأكاديمية بلانتا في أثينا، اليونان في مدرسة أفلاطون فاكتسب هناك المعرفة الأساسية في الهندسة ثم في وقت لاحق أسس مدرسته بالإسكندرية. 
+ 
+ أطلق عليه لقب "أبو الهندسة" بعد إخراجه لألمع كتبه "الأصول" درس فيه الهندسة التي تهتم بالأشكال وتخضع لمجموعة من المسلمات وضعها إقليدس، لا تستعمل سوى المسطرة والمدور لإنشاء الأشكال، قام بجمع وتنظيم وإثبات الأفكار الهندسية فيه وتم استخدامها بالفعل كنظريات تطبيقية . كما أنشئ بعض المصنفات أيضًا في حقول عديدة كالمنظور، القطوع المخروطية، الهندسة الكروية وغيرها.
+ 
+ غالبا ما يخلط المترجمون والمحررون من العصور الوسطى بينه وبين الفيلسوف إقليدس ميجارا
+ (435  ق.م - 365 ق.م) 
+Megara of  Eukleides  
+وهو معاصر لأفلاطون قبل حوالي
+ قرن
+ 
+  من 
+ زمن إقليدس الإسكندري ممّا تسبب في مراجعة سيرته الذاتية بشكل كبير.
+\\
+\\
+يجمع المؤرخون على أنه أقدم من أرخميدس 
+(211  ق.م - 290 ق.م) 
+Archimedes  
+.
+\\
+\\
+\\
+تجدر الإشارة إلى معلومتان غير موثوقتان حول إقليدس:
+\\
+\\
+الأولى، التي قدمها المؤلفون العرب الذين ذكروا أن إقليدس هو ابن نوقطرس وأنه ولد في صور وتعلم في دمشق. يعتقد المؤرخون أن هذا غير صحيح.
+\\
+الثانية، أنه ولد في ميجارا. صحيح أن هناك إقليدس ميجارا لكنه ليس صاحب الأصول، فهذا خطأ من المؤلفين بالخلط بينهما، فليس من قبيل المصادفة أن يكون رجلان متعلمان يدعيان "إقليدس".
+\\
+\\
+رغم اعتيادهم على صنع تماثيل لأشهر أعلامهم فإنه لا يوجد أي وصف كتابي أو مجسم يصف إقليدس فيزيائيًا.
+هذا الرسم الفني تجسيد لصورة إقليدس كما تصورها الناقلون عنه.
+
+\begin{center}
+\includegraphics[width=7cm, height=9cm]{euclid.jpeg} 
+\begin{center}
+\caption{ وثيقة1.1: إقليدس} 
+\end{center}
+\end{center}
+\\
+لم يتم توثيق حياة إقليدس الشخصية بشكل جيّد، على الرغم من أن المؤرخين يقدرون أنه توفي عام 260 ق.م.
+\newpage
+\section*{مؤلفاته:}
+اشتملت كتابات إقليدس على مجموعتين؛ الرياضيات العامة والهندسة الأولية. ·
+
+تضمنت هاته الكتب الكثير من النظريات أو الأفكار التي نُسبت إلى إقليدس نذكر منها:
+
+\textbf{·}
+مبرهنة لانهائية مجموعة الأعداد الأولية.
+
+\textbf{·}
+النظرية الأساسية في الحساب في وحدانية التحليل إلى جداء عوامل أوليّة.
+
+\textbf{·}
+خوارزمية إيجاد القاسم المشترك الأكبر لعددين صحيحين.
+\\
+\\
+ضاع حوالي نصف أعمال إقليدس، نحن نعلم بوجودها فقط لأنّ الكُتاب القدامى أشاروا إليها. تمّ وصف أربعة أعمال مفقودة في الهندسة وأخرى في المصادر اليونانية بعضها:
+\\
+\\
+\textbf{المخروطات
+"Conics" 
+:}
+
+في أربعة كتب، تم استبداله بكتاب أكثر شمولا عن المقاطع المخروطية بنفس العنوان نشره 
+أبولونيوس البرغاوي
+(240 ق.م - 190 ق.م)
+Perga of Apollunuis    
+. 
+\\
+\\
+\textbf{المغالطات
+"Pseudaria"
+:}
+
+كان الغرض منه حسب بروكلس هو تمكين المبتدأين من تمييز المغالطات وتحذيرهم من تللك التي قد يكونون عرضة لها في تفكيرهم الرياضي.
+\\
+\\
+\textbf{القضايا
+"Porisms"
+ :}
+
+احتوى هذا الكتاب وفقًا لبابوس الإسكندري 
+(ت 350)
+Alexanderia of Pappus    
+على 171 قضية 
+ في افتراضات تنتمي إلى النظرية الحديثة للقواطع العرضية والهندسة
+الإسقاطية.
+\\
+\\ 
+كتب أخرى ترجمات عنوانيها بالإنجليزية:
+
+ Loci Surface  
+،
+Light The and Heavy The On       
+.
+\\
+\\
+ كما تمّ وصف عددٍ من الأعمال الكتابية الموجودة هي:
+\\
+\textbf{
+ الأصول
+"Elements"
+:
+}
+
+هو عمل هائل جُمعت النظريات الهندسية الموجودة في زمن الحضارة اليونانية بين دفتيه مع تقديم البراهين عليها. لذا اُعتبر المصنف العلميّ الرائع الذي كرّس فيه إقليدس اهتمامه لدراسة 
+الهندسة.
+
+وضعت كتبه الثلاثة عشر الأساس لجميع المعارف الهندسية فأصبحت في نهاية المطاف الكتب الأكثر اعتمادا في هذا المجال. ذلك يعود لخاصيتين في هذا الكتاب:
+
+\textbf{·}
+جماله الذي يتعاون في تطوير المنطق الهندسي وفروع المنطق الأخرى.
+
+\textbf{·}
+الفعالية التي تنبثق من العمل والتي تحدد قيمته العالمية في تميزه عن باقي الأعمال.
+\\
+\\
+\textbf{البيانات 
+"Data" 
+:}
+
+في الرياضيات العامة، مجموعة متباينة من 94 قضية هندسية يُبرهن فيها على أنه إذا أُعطيت عناصر معينة في شكل هندسي، فإنّ العناصر الأخرى تكون محددةً تلقائيًا.
+\\
+\\
+\textbf{البصريات
+"Optics"
+:}
+
+هي أول أطروحة يونانية تنشر معلومات في نظرية المنظور، تمّ فيه شرح سلوك الضوء باستخدام المبادئ الهندسيّة بالإضافة إلى شرحٍ لكيفية حدوث الرؤية.
+\\
+\\
+\textbf{الظواهر
+"Phaenomena"
+:}
+
+هو مقدمة أولية لعلم الفلك الرياضي ضمن مجموعة أعمال تعرف باسم '"علم الفلك الصغير".
+ أعطى نتائجًا عن الأوقات التي ترتفع فيها 
+النجوم. 
+تكلم عن علم الفلك الكروي وهو يشبه كتاب الكرة المتحركة    
+للرياضي اليوناني أوتوليوكوس  
+ (360 ق.م - 290 ق.م)
+Pitane of Autolycus    
+. 
+\\
+كذلك لإقليدس الفضل في كتابة العديد من الأعمال المتعلقة بالميكانيكا بالإضافة إ لى هذه.
+
+\section*{شخصيته:}
+بشكل عام، تم تصوير إقليدس في التاريخ على أنه شخص هادئ ولطيف ومتواضع. يقال أيضًا أن إقليدس يفهم القيمة الهائلة للرياضيات، وأنه كان مقتنعًا بأن المعرفة بحد ذاتها لا تقدر بثمن.
+
+توجد قصتان تكشفان عن شيء من شخصيته:
+ 
+ الأولى، على ما يبدو، خلال فصل لإقليدس الذي عولج فيه موضوع الهندسة، سأله الطالب عن الفائدة التي سيجدها من خلال الحصول على تلك المعرفة. أجابه إقليدس بحزم، موضحا أن المعرفة في حد ذاتها هي العنصر الأكثر قيمة الموجود.
+نظرًا لأن الطالب لم يفهم أو يشترك على ما يبدو في كلمات معلمه، فقد أمر إقليدس بمنحه بعض العملات الذهبية، مشددًا على أن الاستفادة من الهندسة كانت أكثر تساميًا وعمقًا من مكافأة نقدية.
+
+بالإضافة إلى ذلك ، أشار عالم الرياضيات إلى أنه ليس من الضروري تحقيق ربح من كل المعرفة المكتسبة في الحياة ؛ حقيقة اكتساب المعرفة  هي بحد ذاتها أكبر مكسب. كانت هذه رؤية إقليدس فيما يتعلق بالرياضيات، وعلى وجه التحديد الهندسة.
+\\
+\\
+  الثانية، فعلى أي حال، من المعروف أن إقليدس كان يدرس في مدينة الإسكندرية عندما كان في عهد الملك بطليموس الأول سوتر، 
+ تشير بعض السجلات عن أرخميدس إلى أن هذا الملك طلب من إقليدس أن يعلمه طريقة سريعة ومختصرة لفهم الهندسة، فأجابه إقليدس بأنه لا يوجد طريق ملكي للهندسة وأُرسل من أجل الدراسة.
+
+بالنظر إلى هذا، أوضح إقليدس أنه لا توجد طرق حقيقية للحصول على هذه المعرفة. كانت نية إقليدس بهذا المعنى المزدوج هي الإشارة إلى الملك بأن قوته وامتيازه لا يسعفانه كي يفهم الرياضيات والهندسة.
+
+بعضٌ من أقواله:
+
+\textbf{·}
+المبدأ الذي قاله بلسانه: "ما يقبل بلا دليل، يمكن رفضه بلا دليل".
+
+\textbf{·}
+قوانين الطبيعة ليست سوى الأفكار الرياضية.
+
+\textbf{·}
+خط اليد هو تصميم روحي على الرغم من أنه يظهر عن طريق أداة مادية.
+\section{كتاب الأصول لإقليدس}
+يعتقد علماء تاريخ الرياضيات أن إقليدس جمع في أصوله البراهين الرياضياتية من 
+ فيثاغورس
+(570 ق.م - 490 ق.م)
+Pythagoras 
+،
+إيودوكسوس
+(408 ق.م - 355 ق.م)
+Eudoxus 
+،
+ثايتوس
+(417 ق.م - 369 ق.م)
+Theaetetus  
+ وغيرهم من علماء الرياضيات اليونانيين القدامى. إذ من الممكن أن تكون الفصول الهندسية في هذا الكتاب هي، من حيث المبدأ، إعادةٌ لتنظيم أبحاث سابقيه من الرياضياتيين.
+ 
+لكنه عزّز فيه الصرامة المنطقية وأضاف براهينًا خاصة به وأنتج عملاً ذا قوة فكرية مذهلة. 
+ \\
+\\
+لا يقدر علماء التاريخ  على الترجيح 
+أمام الاحتمالات الثلاثة:
+
+1. 
+كان إقليدس شخصية تاريخية كتب العناصر والأعمال الأخرى
+المنسوبة إليه. 
+
+2.
+ كان إقليدس قائد فريق من علماء الرياضيات العاملين في الإسكندرية. 
+لقد ساهموا جميعًا في كتابة "الأعمال الكاملة لإقليدس ، حتى أنهم استمروا
+في كتابة الكتب تحت اسمه إبعد وفاته. 
+\\
+\\
+3.
+ لم يكن إقليدس شخصية تاريخية. تمت كتابة "الأعمال الكاملة 
+لإقليدس" من قبل فريق من علماء الرياضيات في الإسكندرية الذين أخذوا 
+اسم إقليدس من الشخصية التاريخية إقليدس ميجارا الذي عاش قبل حوالي 
+100 عام.
+\section*{محتواه:}
+عبر التاريخ، احتل الكتاب موقعا استراتجيا في الطباعة منذ البداية، فكان واحدا من أقدم الأعمال الرياضياتية التي تمت طباعتها والأكثر انتشارا على الإطلاق. كما تم نقله إلى لغات أخرى عن طريق الترجمة منها العربية، اللاتينية، الإنجليزية وغيرها.
+\\
+\\
+قد يذهب قُرّاء الأصول إلى أن الكتاب متعلق بالهندسة فقط. هذا لأنهم لم يقرأوا ما يزيد عن الجزء الرابع منه. لكن الكتاب يغطي بصفة عامة ثلاثة محاور: الهندسة المستوية، نظرية الأعداد والهندسة الفضائية.
+\\
+\\
+\textbf{الجزء الأول:}
+أدرك إقليدس أن بناء هندسة منطقية ورياضيات منهجية يعتمد على الأساس. وهو الذي بدأ بإقامته في الكتاب الأول. تضمن 23 تعريفًا، 5 مسلمات، 9 بديهيات و 48  مبرهنة.
+يثبت فيه النظريات البديهية حول المثلثات ومتوازيات الأضلاع مثل نظرية التوازي ومبرهنة فيثاغورس.
+\\
+\\
+المسلمات الخمس هي:
+
+1.
+يمكن توصيل خط مستقيم واحد فقط بين أي نقطتين مختلفتين.
+
+2.
+يمكن مد القطعة المستقيمة من كلتا طرفيها إلى ما لانهاية.
+
+3.
+ترسم الدائرة إذا علم مركزها و نصف قطرها.
+
+4.
+تتساوى جميع الزوايا القائمة.
+
+5.
+في حال قطع مستقيمين مستقيم ثالث بحيث يكون مجموع الزوايا الداخلية على نفس الجانب أقل من 180 درجة، فإن المستقيمان يلتقيان عند نقطة معينة في حال تم مدهما.
+\\
+\\
+المسلمة الخامسة تعرف بمسلمة التوازي وهي تكافئ: من نقطة خارج مستقيم لا يمكن رسم سوى مستقيم واحد يوازيه.
+أثارت جدلاً كبيرا لأنه لم يكن ممكنا إثباتها، حيث كانت المسلمة غير كاملة وتسببت في إحداث تساؤلات كثيرة عن صحتها في الهندسات غير الإقليدية.
+\\
+\\
+بديهياته المشهورة:
+
+1.
+الأشياء المتماثلة متساوية.
+
+2.
+المقادير المساوية لغيرها متساوية في ما بينها.
+
+3.
+إذا أضيف مقادير متساوية لأخرى متساوية فإن الناتج يكون متساوي.
+
+4.
+إذا طرحت مقادير متساوية من أخرى متساوية يكون الناتج متساوي.
+
+5.
+الكل أكبر من الجزء.
+\\
+\\
+بعض التعريفات:
+
+1.
+النقطة لا تجزء.
+
+2.
+الخط هو عبارة عن طول لا عرض له.
+
+3.
+المربع هو شكل رباعي الأضلاع، أضلاعه متساوية و جميع زواياه قائمة.
+
+4.
+الدائرة: هي شكل مستوي حدها خط بحيث تكون المسافة بين نقطة ما داخل الدائرة وأي نقطة على الحد متساوية.
+\\
+\\
+\textbf{الجزء الثاني:}
+به تعريفان و 14 مبرهنة. يبحث في كيفية التعامل الصحيح مع الجبر الهندسي، وفي سياقه وردت العديد من المعادلات الجبرية البسيطة إضافة إلى تعميم مبرهنة فيثاغورس على المثلثات غير القائمة.
+\\
+\\
+\textbf{الجزء الثالث:}
+به 11 تعريفا و 37 مبرهنة. يتناول الدوائر وخصائصها مثل العثور على مركزها والزوايا المحيطة بالدائرة ومماساتها وقوة نقطة ما ونظرية طالس.
+\\
+\\
+\textbf{الجزء الرابع:}
+به 7 تعريفات و16 مبرهنة. يحتوي على هندسة دوائر المثلث الداخلية والدائرة المحيطة به المضلعات المنتظم .
+\\
+\\
+\textbf{الجزء الخامس:}
+به 18 تعريفا و 15 مبرهنة. تناسب المقادير، وفيه نظرية التناسب الهامة التي يعتقد أن واضعها هو إيودوكسوس، وفيه يبرهن خواصها مثل "التبادل".
+\\
+\\
+\textbf{الجزء السادس:}
+به 4 تعريفات و 33 مبرهنة. تناسب الهندسة المستوية خاصةً في رسم الأشكال المماثلة والتعرف عليها.
+\\
+\\
+\textbf{الجزء السابع:}
+به 22 تعريفا و 39 مبرهنة. عن نظرية الأعداد الأولية: القاسم ، الأعداد الأولية وعلاقتها بالأعداد المركبة ، خوارزمية إقليدس لإيجاد قاسم مشترك أكبر ، إيجاد مضاعف مشترك أصغر.
+\\
+\\
+\textbf{الجزء الثامن:}
+به  27 مبرهنة. عن وجود متتالية هندسية للأعداد الصحيحة.
+\\
+\\
+\textbf{الجزء التاسع:}
+به 36 مبرهنة. يستخدم نتائج الكتابين السابقين عليه للبرهنة على لانهائية الأعداد الأولية وإنشاء كل الأعداد المثالية الزوجية.
+\\
+\\
+\textbf{الجزء العاشر:}
+به 16 تعريفا و 115 مبرهنة. وفيه برهان على أصمية الجذور التربيعية للأرقام غير المربعة مثل 
+$ \sqrt{2} $
+  وفيه تصنيف للجذور التربيعية للخطوط الغير قابلة للمقارنة إلى 13 تصنيفا مميزا. وفيه قدم إقليدس مصطلح "غير نسبي"، والذي كان يختلف معناه عن المفهوم الحديث للأعداد غير النسبية، وفيه أيضا طريقة لإنشاء ثلاثيات فيثاغورس.
+\\
+\\
+\textbf{الجزء الحادي عشر:}
+ به 28 تعريفا و 39 مبرهنة. يعمم نتائج الكتاب السادس على الأشكال الصلبة: التعامد، التوازي، الأحجام، والتشابه بين متوازيات الأسطح.
+\\
+\\
+\textbf{الجزء الثاني عشر:}
+به 18 مبرهنة. يدرس فيه بالتفصيل أحجام المخروطات، والأهرامات، والأسطوانات باستخدام طريقة الاستنفاد، وهي التي مهدت فيما بعد للتكامل، على سبيل المثال يوضح في الكتاب أن حجم المخروط هو ثلث حجم اسطوانة مشابهة له. وينهي الكتاب بتوضيح أن حجم الكرة متناسب مع مكعب نصف قطرها (باستخدام لغة معاصرة) عن طريق تقريب حجمها باستخدام أهرامات كثيرة وتجميع أحجامهم.
+\\
+\\
+\textbf{الجزء الثالث عشر:}
+به 18 مبرهنة. عن المجسمات الأفلاطونية الخمسة ومقارنتها في جسم كروى ي وحساب نسبة حوافها بنصف قطر الكرة.
+
+\section*{ترجماته:}
+تمت ترجمة الأصول في البداية إلى  العربية واللاتينية، فكان بذلك واحدا من  الأعمال الناجية 
+يظهر التأثير الهائل للعناصر على الرياضيات من خلال الترجمات منذ القرن التاسع وما بعده.
+
+ تلك العربية منها: اثنتان منهما للحجاج بن يوسف بن مطر (ت 833) والثالثة لإسحاق بن حنين (ت 910) ثم نقحها ثابت بن قرة (ت 901) ومرة أخرى على يد نصير الدين الطوسي 
+ 
+ (1201 - 1274).
+
+أصبح إقليدس معروفا لأول مرة في أوربا اللاتنية بفضل هذه الإصدارات. أول ترجمة لاتينية موجود للأصول عام 1120 من قبل أديلار الباثي
+Bath of Adelard  
+الذي حصل على نسخة منه في إسبانيا.
+
+لكن لا جدل أن أفضل ترجمة من العربية إلى اللاتينية للكتاب وضعها جيراردو الكريموني
+ (1114 - 1187)
+Cremon of Gerard  
+نقلها من نسخ إسحاق بن حنين وثابت بن قرة. 
+
+تم إصدار أول نسخة مطبوعة من الأصول في البندقية عام 1482.
+
+أول ترجمة مباشرة من اليونانية بدون وسيط عربي إلى اللاتينية قام بها 
+Zamberti Bartolmeo
+(1473 - 1539)  
+نشرت في فيينا عام 1505.
+
+تم تحرير النص اليوناني في بازل سنة 1533 م عن طريق سيمون جرينايوس
+(1541 - 1493)
+Simon Grynaeus
+.
+\\
+\\
+قد يعطي التفاوت في العديد من الكتب والمستويات الرياضية المتنوعة 
+انطبا ًعا بأن إقليدس لم يكن سوى محرر أطروحات كتبها علماء رياضيات 
+آخرون .هذا صحيح بالتأكيد إلى حد ما ، على الرغم من أنه ربما يكون من
+المستحيل معرفة الأجزاء الخاصة به وأيها كانت تعديلات من أسلافه. 
+\\
+\\
+اعتبر
+معاصرو إقليدس أن عمله نهائي وموثوق ؛ إذا قيل المزيد ، يجب أن يكون
+كتعليقات على الأصول.
+
+\section*{منهجية إقليدس في عرض المبرهنات:}
+
+\textbf{·}
+إعطاء نص المبرهنة.
+
+\textbf{·}
+إعطاء قانون خاص، يتمثل بشكل محدد بخروف أبجدية، ونص يبين أن الشكل يطابق ما في نص المبرهنة، نبينا المعطيات والمطلوب.
+
+\textbf{·}
+إعطاء البرهان عن طريق الإنشاء الهندسي بواسطة المسطرة والمدور فقط.
+
+\textbf{·}
+نص يبين أن المبرهنة قد تحققت، ويعقب ذلك بعبارة "وهذا هو المطلوب".
+\\
+\\
+وبهذا نجد أن إقليدس يعرض البرهان دون أن يذكر كيف حصل عليه، معتمدا على الطريقة التركيبية، إلاّ أنه في بعض البراهين يعتمد على الطريقة التحليلية بالبرهان بالخلف وهذا ما نجده في المبرهنة الأولى من المقالة السابعة.
+\section*{اعتراضات حول الكتاب:}
+رغم كلّ ما حققه الكتاب من شهرة إلاّ أنه لم يسلم من الاعتراض والانتقاد.
+فكان بروكلس من أوائل المنتقدين إذ يقول: "إنّ إقليدس ألّف بين القضايا، فنظّم كثيرًا ممّا وضعه  إيودوكسوس على غير نظام  وهذّب كثيرًا ممّا كتبه ثايتوس وعرض في بناء بارع لا مثيل له كثيرًا 
+من أفكار كانت عائمة أمام أنظار من سبقوه".
+
+وممّا قيل أيضًا أنّ الجزئين الرابع عشر والخامس عشر زادا من الشك حول أنّ واضع كتاب الأصول ليس شخصًا واحدًا.
+\\
+\\
+إلّا أنّ أهم اعتراضين هما في: 
+
+المسلمة الرابعة، إذ أسقطها بعض الرياضياتيين من مجموعة المسلمات وأضافوها إلى البديهيات.
+
+المسلمة الخامسة،إذ كم يجب أن نمد الخطين حتى نتأكد أنهما يلتقيان أولا؟ هذا ما دفع بكثير من الرياضيين
+إلى أن يبحثوا في نص هذه المسألة. فاتخذوا لذلك مسلكين:
+\\
+\\
+الأول، يتمثل في إعطاء تعريف آخر للتوازي، ومن هؤلاء فيلوبونوس
+Philoponus 
+
+‎ وبوسيدونيوس
+Posidonius
+
+الثاني، اعتبار المسلمة مبرهنة يجب إثباتها وهذا بافتراض مسلمات أخرى مكافئة لها ومن هؤلاء
+  بطليموس،  بروكلس، عمر الخيام، الطوسي 
+ وساتشيري.
+
+ومما يذكر أن إقليدس اعتبر هذه المسلمة نوعا جديدا من المسلمات، فبعد أن وضع ثمان
+وعشرين قضية في المقالة الأولى بدأ العمل بهذه المسلمة فسميت هذه المبرهنات بالهندسة المطلقة.
+\\
+\\
+يمكننا الردُّ على هاته الاعتراضات (رغم قلتها) كما يلي بالنقاط التالية:
+
+\textbf{·}
+هناك أنواع قليلة من الأخطاء التي يمكن أن تكون في الكتب، بدرجات متفاوتة من الأهمية.  حتى أنّا نندهش إذا لم يكن البعض موجودًا، والبعض الآخر موجود، ولكن ربما لم يتم اعتبارها أخطاء في ذلك الوقت، والبعض الآخر لا نعتقد أنه ارتكبها.
+
+\textbf{·}
+نظرًا لأن العناصر تم نسخها يدويًا لما يقرب من 2000 عام قبل أن تصبح الطباعة ممكنة، فمن المحتمل تمامًا أن أخطاء مثل هذه قد تم ارتكابها أو نسخها أو تصحيحها عدة 
+مرات على مرّ القرون.  هذه الأخطاء أيضا لن تنجو من عملية الترجمة.
+
+\textbf{·}
+مثل هذه الأخطاء المحتملة (المسلمة الخامسة) هي التي دفعت عالم الرياضيات في القرن التاسع عشر / العشرين ديفيد هيلبرت وألفريد تارسكي، بشكل منفصل، إلى ابتكار البديهيات الخاصة بهما للهندسة الإقليدية.  ما يجب أن يكون ممكنًا،  هو إعادة صياغة جميع عناصر إقليدس.
+
+فعلى العكس، أدّى ذلك إلى ظهور الهندسة غير الإقليدية. وهي نقطة تحسب لصالح الكتاب ومؤلفه.
+
+\textbf{·}
+سعى عالم الرياضيات الإيطالي  جيوفاني جيرولامو ساتشيري
+(1773-1667)
+Saccheri  Girolomo Giovanni  
+ لسنوات 
+إلى تجاوز أعمال إقليدس، لكن جهوده للقيام بذلك فشلت لأنه لم يكن 
+قادرًا على تحديد أدنى خطأ في نظريات إقليدس .
+
+استسلم أخيرًا، وأصدر
+كتاب
+إقليدس مسحًا من كل عيب
+Flaw Every of Freed Euclid
+.    
+\section*{أهميته:}
+ منذ وقت كتابته حتى الوقت الحاضر تقريبًا، مارس
+الأصول تأثيرا مستمرا وكبيرا على الشؤون الإنسانية. كان المصدر
+الأساسي للتفكير الهندسي والنظريات والطرق على الأقل حتى ظهور 
+الهندسة غير الإقليدية في القرن التاسع عشر.
+\\
+\\
+أثار كتاب الأصول اهتمام العالم الغربي وعلماء الرياضيات حول 
+العالم لأكثر من 2000 عام.
+كما قدم  هذاالعمل 
+أسا ًسا منطقيًا للرياضيات ومفهوم الإثبات الذي يبدو أنه لم يكن موجودا في 
+الرياضيات قبل زمن إقليدس.
+\\
+\\
+لا يمكن المبالغة في تأثير 
+هذا النشاط على الرياضيات الأوروبية ؛ كانت أفكار وأساليب يوهانس 
+كيبلر 
+Kepler Johannes 
+،
+بيير
+دي فيرمات 
+Fermat de Pierre    
+،
+ورينيه ديكارت 
+Descartes René 
+وإسحاق
+نيوتن 
+Newton Issac 
+متجذرة بعمق في أصول إقليدس
+ولا يمكن تصورها بدونه.
+\\
+\\
+\\
+\\
+يعتبر الكتاب رائعا من حيث الوضوح الذي يتم من خلال ذكر النظرية
+وإثباتها. كان من معيار الدقة إلى أن أصبح هدفا لمخترعي حساب
+التفاضل والتكامل بعد قرون.
+\\
+\\
+يبدو أن الكتاب العاشر، الذي
+يشتمل على ربع الأصول تقريبًا 
+قد ألهم لدى
+دراسته 
+كيبلر
+في بحثه عن نموذج كوني.
+كما صاغ الفيلسوف 
+الهولندي باروخ سبينوزا
+Spinoza Baruch 
+ الذي عاش في القرن السابع عشر نموجا
+لكتابه''الأخلاق'' من الاصول، مستخدًما نفس تنسيق التعاريف 
+والمسلمات والبديهيات والبراهين.
+\\
+\\
+ترك إقليدس إرثا ضخما وراءه،
+استخدمه علماء الرياضيات والفلاسفة العظماء مثل إسحاق نيوتن 
+،
+رينيه ديكارت 
+Descartes René 
+،
+جورج هيغل
+Hegel Georg 
+.
+لقد قاموا بنفس الانتقال مثل إقليدس
+من المبادئ المباشرة إلى الأفكار المعقدة
+.
+\\
+\\
+هذا الكتاب الرائع ، بكل عيوبه، والتي هي في الواقع طفيفة بما فيه الكفاية،
+عند أخذ تاريخ ظهوره في الاعتبار، هو بلا شك سيظل أعظم كتاب
+رياضيات في كل العصور.
+\chapter{ الجزء الثاني من كتاب الأصول}
+\section*{تمهيد}
+يتضمن هذا الفصل نصَ الجزء الثاني (أو الكتاب الثاني) لأصول إقليدس كاملاً، وهو منقولٌ عن «كتابٌ في الأصول الهندسيَّة وهو مشتمل على كتب إقليدس الستَّة» ترجمة كرينليوس فانديك.
+
+تجدر الإشادة إلى أنّه لم يتِمَّ تحقيق أيُّ جزءٍ من الأصول باللغة العربية، لذا استعنّا بالكتاب الذي ذكرنا آنفًا واخترنا منهجًا للعمل على هذه النسخة، فارتأينا أن نُعرّج بالطريقة المُتّبعة في الاجتزاء من هذا الكتاب
+مع توضيحاتٍ تخصُّ كيفية طرح محتواه.
+
+نظرًا لقِدَمِ مخطوطات الكتاب، فقد تواجه القارئ صعوبةٌ في التعرف على الكلمات لأنّها مُسحت فصارت غير واضحة وأَبهَمت النص مثلما كان في المبرهنة الثانية من الكتاب، لهذا تمَّ تعويض الكلمات حسب شكلها واجتهادنا لدى فهم هاته النصوص.
+
+كما لم يخلُ الكتاب من مختلف الأخطاء لغةً، إملاءً وشكلاً. لكن تمَّ تصحيحها وإبدال كلماتٍ محلّها مثل:
+"القائم الزاويا" غُيّرت بقائم الزوايا لتعريفه بالإضافة، إسقاط التعريف عن "الغير"، وإضافة نقط أو حذفها عن الحروف فأُبدلت "ع" بالحرف "غ" و"ج"  بالحرف"ح" وغيرها الكثير، إضافةً إلى تغيير الأرقام ٣،٢،١،...
+بالأرقام 3،2،1،... إلاّ أنّا أبقينا على أكبر قدرٍ من نظمها بما في ذلك علامات الوقف.
+
+لتسهيل قراءَةِ لغة المقالة الثانية من الأصول وفهم ما اشتملت عليه، تمّ إلحاق تعريفين سابقين للبراهين التي وردت في الفصل وذلك لتوظيفهما كثيرًا. 
+وإن صادفَ، أي القارئ، بعضًا من المبرهنات المُرقمة بين قوسين مثل: (مبرهنة 47)، فهي قد اُستعملت في إثبات مبرهنات الجزء الثاني للأصول وكلُّها من الجزء الأول. لهذا تمَّت إضافتها قبل أن يتعرض للبراهين التي نقدم في هذا الفصل.
+
+سوى أنّ ما يجده قارئ في براهين إقليدس من خلال الكتاب هو دقةٌ في التعبير، ربط منطقيّ ولغة رياضياتٍ لم يألفها في الكتب الحالية
+فهي لغةٌ نستطيع القول أنّ  من يفهمها يتمتع بحسّ وتفكير رياضياتيّ عميق.
+
+\newpage
+\section{مبرهناتٌ من الجزء الأول}
+ \textbf{مبرهنة 3:}
+  علينا أن نقطع من أطول خطَّين مستقيمين مفروضين جزءً يعدل أقصرهما.
+
+\textbf{مبرهنة 5:}
+ في كل مثلث متساوي الساقين الزاويتان عند القاعدة متساويتان. وإذا أُخرج الضلعان المتساويان فالزاويتان الحادثتان على الجانب الآخر من القاعدة متساويتان أيضًا.
+
+\textbf{مبرهنة 6:}
+ إذا كانت زاويتان من مثلثٍ متساويتان فالضلعان اللذان يقابلانهما هما متساويان أيضًا.
+
+\textbf{مبرهنة 10:}
+ علينا أن ننصّف خطًّا مستقيمًا محدودًا مفروضًا أي نقسمه إلى قسمين متساويين.
+
+\textbf{مبرهنة 11:}
+ علينا أن نرسم من نقطة مفروضة في خط مستقيم مفروض خطًّا مستقيمًا  يُحدِث مع الأول زاويتين قائمتين.
+
+\textbf{مبرهنة 12:}
+ علينا أن نرسم خطًّا عموديًا على خط مستقيم مفروض غير محدود وذلك من نقطة مفروضة خارج ذلك الخط.
+
+\textbf{مبرهنة 15:}
+ إذا تقاطع خطَّان مستقيمان فالزاويا المتقابلة متساوية.
+
+\textbf{مبرهنة 16:}
+ إذا أُخرِجَ ضلعٌ من مثلث فالزاوية الخارجة الحادثة من ذلك هي أكبر من إحدى الداخلتين المتقابلتين.
+
+\textbf{مبرهنة 21:}
+ إذا رُسِمَ من طرفَي ضلع مثلثٍ خطان مستقيمان إلى نقطة داخل المثلث فهما أقصر من ضلعَي المثلث الآخرَين ولكن يحيطان بزاوية أكبر من التي بين الآخرين.
+
+\textbf{مبرهنة 26:}
+ إذا عدلت زاويتان من مثلثٍ زاويتين من مثلثٍ آخر أي كل واحدة عدلت نظيرَها وضلعٌ من الواحد عدل ضلعًا من الآخر إن كانا المتواليين للزوايا المتساوية أو المتقابلَين لها فالضلعان الآخران من الواحد يعدلان الآخرين من الآخر والزاوية الثالثة من الواحد تعدل الثالثة من الآخر.
+
+\textbf{مبرهنة 29:}
+ إذا وقع خطٌ مستقيم على خطَّين مستقيمين متوازيين فالزاويتان المتبادلتان الحادثتان متساويتان والزاوية الخارجة تعدل الداخلة المتقابلة على جانب واحد والداخلتان على جانب واحد تعدلان قائمتين.
+
+\textbf{مبرهنة 31:}
+ علينا أن نرسم خطًّا مستقيمًا يمرّ في نقطة مفروضة ويوازي خطًّا مستقيمًا مفروضًا.
+
+\textbf{مبرهنة 32:}
+ إذا أُخرج ضلعٌ من أضلاع مثلثٍ فالزاوية الخارجة تعدل الداخلتين المتقابلتين والزوايا الثلاث 
+الداخلة من كل مثلث تعدل قائمتين.
+
+\textbf{مبرهنة 34:}
+ في شكل ذي أضلاعٍ متوازيةٍ الأضلاعُ المتقابلة والزوايا المتقابلة هي متساوية والقطر ينصفهُ أي يقسمهُ إلى جزءَين متساويين.
+
+\textbf{مبرهنة 36:}
+ أشكالٌ ذات أضلاع متوازية على قواعد متساوية وبين خطَّين متوازيين هي متساوية.
+
+\textbf{مبرهنة 43:}
+ الأجزاءُ المتمَّة لأشكالٍ متوازية الأضلاع واقعةٍ على جانبي قطر شكلٍ متوازي الأضلاع هي متساوية.
+
+القضية 45: علينا أن نرسم شكلاً متوازي الأضلاع حتى يعدل شكلاً مفروضًا ذا أضلاع مستقيمة وزاوية من زواياه تعدل زاوية بسيطة مفروضة.
+
+\textbf{مبرهنة 46:}
+ علينا أن نرسم مربعًا على خط مستقيم مفروض.
+
+\textbf{مبرهنة 47:}
+ في كل مثلثٍ ذي قائمة مربَّعُ الوتر يعدل مربَّعَي الساقين.
+\vspace{0.5 cm}
+\section{تعريفا الجزء الثاني}
+\textbf{قائم الزاوايا:}
+كل شكل متوازي الأضلاع قائم الزوايا يُعبَّر عنه بالضلعين المحيطَين بإحدى قائمتيه. فالشكل
+\textbf{أ س} 
+متوازي الأضلاع قائم الزوايا يسمى قائم الزوايا الذي يحيط بهِ
+\textbf{أ د}
+و
+\textbf{د س}
+  أو 
+\textbf{أ د}
+   أو 
+\textbf{أ ب}
+   وهكذا إلى آخرهِ ولأجل الاختصار يقال قائم الزوايا 
+  \textbf{أ د}
+  في
+ \textbf{د س} 
+     أو
+   \textbf{أ د × د س}  
+      
+    أو   
+    \textbf{ أ د . د س}
+    
+حاصل خطَّين أو مسطَّحهما في اصطلاح الهندسة هو قائم الزوايا المصطنع منهما مع ما يوازيهما. وقد تستعمل هذه العبارة أيضًا في علم الحساب وعلم الجبر والمقابلة حيث يدلُّ على حاصل كميتين غير متماثلتين. وإذا كانتا كميتين متماثلتين فمسطحهما مربعٌ أي كمية في ذاتها. فمربعات الأعداد 1، 2، 3 إلى آخره هي 1، 4، 9 (بهذا الترتيب) والمربع المرسوم على مضاعف خط هو أربعة أمثال المرسوم على الخطّ ذاته.
+\\
+\\
+\textbf{عَلَمُ شكل:}
+شكلٌ من الأشكال الواقعة على جانبي القطر في كل شكل متوازي الأضلاع مع المتمَّين يسمى عَلَمٌ فالشكل 
+\textbf{ح ع}
+ مع المتمَّين
+ \textbf{أ ق}   
+  و
+  \textbf{ق س} 
+   هو علم الشكل
+\textbf{أ س}   
+وكذلك 
+\textbf{ي ك}
+مع 
+\textbf{أ ق}
+و
+\textbf{ق س }.
+ 
+ ولأجل الاختصار يسمى الأول العلم 
+ \textbf{أ ع ك}  
+أو
+\textbf{ي ح س}.
+
+\begin{center}
+\includegraphics[width=6cm, height=6cm]{2.0.jpeg} 
+\begin{center}
+\caption{الشكل 2.0}
+\end{center}
+\end{center}
+
+\section{مبرهناتُ الجزء الثاني}
+
+\begin{mythe}{}
+أ
+إذا فُرِض خطَّان مستيقيمان وانقسم أحدهما إلى أقسام متعددة، فقائم الزوايا مسطحهما يعدل مجتمع قائمات 
+الزوايا مسطحات الخط غير المقسوم في أقسام المقسوم.
+\end{mythe}
+
+\begin{EX}.
+ليكن 
+\textbf{ب} 
+\textbf{س} 
+خطًّا مستقيمًا و أ خطًّا آخر مستقيمًا وليُقسَم
+ \textbf{ب} 
+ \textbf{س} 
+ إلى أقسام في 
+ \textbf{د} 
+ و
+  \textbf{ي}، 
+فقائم الزوايا
+$ \textbf{أ}
+\times
+\textbf{ب س} $
+  يعدل قائمات الزوايا 
+  $ \textbf{ب د}
+\times
+\textbf{أ}
+ $
+   مع 
+   $ \textbf{د ي }
+\times
+ \textbf{أ}$
+   مع 
+   $ \textbf{ي س}
+\times
+ \textbf{أ} $.
+\end{EX}
+
+\begin{DE}: 
+من النقطة 
+\textbf{ب}
+ ارسم الخط 
+ \textbf{ب ف }
+ عمودا على  
+\textbf{ ب س }
+(مبرهنة 11 ) 
+  واقطع منهُ
+\textbf{ب ع}
+  حتى يعدل 
+ \textbf{أ} 
+ (مبرهنة 3)
+   ومن
+   \textbf{ع}
+     ارسم
+\textbf{ع ح} 
+حتى يوازي 
+\textbf{ب س}
+(مبرهنة 31) 
+ ومن النقط الثلاث 
+\textbf{ د }
+ ،
+ \textbf{ ي}
+   ،
+   \textbf{ س }
+    ارسم
+الخطوط 
+\textbf{د ك}
+ ، 
+\textbf{ ي ل }
+ ، 
+ \textbf{س ح }
+ حتى توازي
+ \textbf{ ب ع}
+    فالأشكال
+  \textbf{ ب ح}
+    ،
+    \textbf{ ب ك}
+      ، 
+     \textbf{ د ل}  
+      و 
+      \textbf{ي ح}
+       هي    
+قائمات زوايا 
+و
+ \textbf{ب ح =ب ك +د ل +ي ح} 
+ولكن 
+\textbf{ب ح= ب ع}
+$\times $
+\textbf{ب س= أ}
+$\times $
+\textbf{ب س} 
+لأن \textbf{ب ع = أ}.
+
+ و
+ \textbf{ب ك=ب ع}
+  $ \times $
+\textbf{ب د= أ}
+$ \times $
+\textbf{ب د }
+  لأن  
+\textbf{ب ع= أ }.
+
+و 
+\textbf{د ل= د ك}
+ $ \times $
+\textbf{د ي= أ}
+ $ \times $
+\textbf{دي }
+لأن 
+\textbf{د ك= ب ع= أ} 
+(مبرهنة 34).
+
+ وهكذا أيضا  
+\textbf{ي ح= أ}
+$ \times $
+\textbf{ي س}
+فإذا:
+\textbf{أ}
+  $ \times $
+ \textbf{ب س=أ}
+ $ \times $
+\textbf{ب د+أ}
+  $ \times $
+\textbf{د ي +أ}
+ $ \times $
+ \textbf{ي س}
+أي قائم الزوايا أو المسطح
+\textbf{أ}
+ $ \times $
+\textbf{ب س} 
+يعدل مجتمع قائمات الزوايا 
+\textbf{أ}
+ $ \times $
+\textbf{ب د+أ}
+ $ \times $
+\textbf{د ي+أ}
+ $ \times $
+\textbf{ي س}.
+\end{DE}
+
+
+\begin{center}
+\includegraphics[width=7cm, height=6cm]{2.1.jpeg} 
+\begin{center}
+\caption{الشكل 2.1}
+\end{center}
+\end{center}
+
+
+\begin{mythe}{}
+م
+إذا انقسم خطٌ
+مستقيم إلى قسمين، فقائما الزوايا مسطحا كل الخط في كل واحد من قسميه يعدلان معا مربع كل الخط
+.
+\end{mythe}
+
+
+\begin{EX}
+لينقسم الخط المستقيم 
+\textbf{أ ب} 
+إلى قسمين في
+ \textbf{س}، 
+ فقائم الزوايا
+  \textbf{أ ب}
+  $ \times $
+ \textbf{ ب س} 
+  مع قائم الزوايا 
+ \textbf{ أ ب}
+  $ \times $
+  \textbf{أ س}
+يعدلان مربع 
+\textbf{أ ب}.
+أي:
+\textbf{أ ب}
+$ \times $
+\textbf{ب س+أ ب}
+$ \times $
+\textbf{أ س= أ ب}.
+\end{EX}
+
+
+
+
+\begin{DE}
+ارسم على 
+\textbf{أ ب}
+ المربع 
+\textbf{ أ د ي ب} 
+(مبرهنة 46)
+ ومن
+  \textbf{س}
+   ارسم
+   \textbf{ س ف}
+     حتى يوازي
+    \textbf{  أ د }
+      أو 
+     \textbf{ ب ي}
+     (مبرهنة31)
+       فلنا:
+\textbf{أ ف+س ي= أ ي }.
+
+ولكن
+\textbf{أ ف= أ د}
+$ \times $
+\textbf{أ س= أ ب}
+$ \times $
+\textbf{أ س}
+لأنّ:
+\textbf{ أ د= أ ب }.
+
+ والشكل 
+\textbf{س ي= ب ي}
+$ \times $
+\textbf{ب س= أ ب}
+$ \times $
+\textbf{ب س}
+ و  
+ \textbf{أ ي= أب}
+ $ ^{2} $.
+ 
+  فإذا:
+  \textbf{أ ب}
+  $ \times $
+ \textbf{ أ س+أ ب}
+  $ \times $
+ \textbf{ ب س= أ ب}
+ $ ^{2} $.
+ 
+\vspace{-0.25 cm}
+
+\begin{center}
+\includegraphics[width=5.5 cm, height=5.5 cm]{2.2.jpeg} 
+\begin{center}
+\caption{الشكل 2.2}
+\end{center}
+\end{center}
+\end{DE}  
+
+\begin{mythe}{}
+م
+إذا انقسم خطٌ مستقيم إلى قسمين، فقائم الزوايا مسطح كل الخط في أحد قسميهِ يعدل قائم الزوايا
+مسطح القسمين مع مربع القسم المذكور.
+\end{mythe}
+
+
+\begin{EX}
+ليقسم الخط المستقيم 
+\textbf{أ ب}
+ إلى قسمين في
+ \textbf{ س}،
+   فقائم الزوايا
+   \textbf{ أ ب}
+    $ \times $
+   \textbf{ ب س }
+    يعدل قائم الزوايا
+ \textbf{أ س}
+ $ \times $
+\textbf{ ب س }
+ مع مربع 
+\textbf{ ب س}
+.
+\end{EX}
+
+\begin{DE}
+ارسم على
+ \textbf{ب س }
+ المربع
+  \textbf{س د ي ب}
+  (مبرهنة 46)
+   وأخرج
+  \textbf{  ي د }
+    إلى 
+   \textbf{ ف} 
+    ومن
+    \textbf{ أ }
+     ارسم
+     \textbf{ أ ف} 
+      حتى يوازي
+      \textbf{ س د }
+       أو 
+      \textbf{ ب ي}  
+     (مبرهنة 31).     
+
+         فالشكل
+         \textbf{ أ ي=أ د+س ي} 
+          ولكن:
+         \textbf{أي=أ ب}
+$ \times $          
+         \textbf{ب ي=أ ب}
+  $ \times $        
+          \textbf{ب س }.
+          
+لأنّ :
+\textbf{ب ي= ب س }
+و 
+\textbf{أ د= أ س}
+$ \times $ 
+\textbf{س د= أ س}
+$ \times $ 
+\textbf{س ب }
+و 
+\textbf{س ي=ب س}
+$ ^{2} $.
+
+ فإذا:
+ \textbf{أ ب}
+$ \times $ 
+ \textbf{ب س= أ س}
+$ \times $ 
+ \textbf{س ب+ب س}
+ $ ^{2} $. 
+
+
+\begin{center}
+\includegraphics[width=6cm, height=6cm]{2.3.jpeg} 
+\begin{center}
+\caption{الشكل 2.3}
+\end{center}
+\end{center}
+\end{DE}
+
+
+\begin{mythe}{}
+م
+إذا انقسم خط مستقيم إلى قسمين، فمربع الخط كله يعدل مربعي القسمين مع مضاعف قائم الزوايا مسطح القسمين.
+\end{mythe}
+
+
+\begin{EX}
+ليقسم الخط المستقيم 
+\textbf{أ ب}
+ إلى قسمين في 
+\textbf{ س }،
+ فمربع
+  \textbf{ أ ب }
+   يعدل مربع
+   \textbf{ أ س}
+     مع مربع
+   \textbf{س ب }
+      مع مضاعف قائم الزوايا 
+     \textbf{ أ س}
+      في
+      \textbf{ س ب }.
+      
+           أي:       
+       \textbf{ أ ب}
+$ ^{2} $        
+      \textbf{ = أ س}
+        $ ^{2} $
+         \textbf{+س ب}
+       $ ^{2} $
+       \textbf{+ 2 أ س}
+   $ \times $    
+      \textbf{ س ب}.
+
+\end{EX}
+
+
+
+
+\begin{DE}
+ارسم على 
+\textbf{أ ب }
+المربع 
+\textbf{أ د ي ب }
+(مبرهنة 46)، 
+وارسم 
+\textbf{ب د}، 
+ومن
+\textbf{ س }
+ ارسم
+ 
+\textbf{ س غ ف }
+  حتى يوازي
+  \textbf{ أ د} 
+   أو 
+   \textbf{ ب ي}
+    (مبرهنة 31). 
+     ومن
+    \textbf{  غ} 
+      ارسم 
+      \textbf{ح ك}
+      حتى يوازي 
+      
+       \textbf{أ ب} 
+       أو 
+      \textbf{ د ي}
+فمن حيث أن 
+\textbf{س ف }
+يوازي 
+\textbf{أ د }
+ويلاقيهما
+ \textbf{ب د }،
+ فالزاوية الخارجة
+ 
+ \textbf{ ب غ س }
+  تعدل الداخلة المتقابلة  
+\textbf{أ د ب}
+(مبرهنة 29) 
+ ولكن 
+ \textbf{أ د ب=أ ب د}
+ (مبرهنة 5)
+  
+   لأنّ  
+    \textbf{ب أ= أ د}
+     لأنهما ضلعا مربع.
+فالزاوية
+\textbf{ س ع ب= س ب غ }
+ و
+ \textbf{ ب س= س غ}
+ 
+  (مبرهنة 46).
+   ولكن
+   \textbf{ س ب=غ ك }
+   (مبرهنة 34)
+     و 
+\textbf{س غ= ب ك}
+ فالشكل 
+ \textbf{ب س غ ك}
+  متساوي الأضلاع 
+  وهو متساوي الزوايا أيضا
+  لأنّ
+ \textbf{ س ب ك }
+   قائمة فتكون بقية زوايا الشكل
+   \textbf{س غ ك ب} 
+    قائمات 
+   (مبرهنة 46).
+     فهو مربع
+     على الضلع 
+    \textbf{س ب}  
+وهكذا أيضا يبرهن أن 
+\textbf{ح ف}
+مربعٌ وهو على الضلع 
+\textbf{غ ح} 
+الذي يعدل 
+\textbf{أ س  }
+فالشكلان  
+\textbf{ح ف}
+، 
+\textbf{س ك} 
+هما مربعا
+
+\textbf{ أ س}
+ و
+ \textbf{ س ب }.
+ 
+  ولأنّ المتمَّ
+   \textbf{أ غ} 
+   يعدل   
+   المتمَّ
+    \textbf{غ ي} 
+   (مبرهنة 43) 
+و 
+\textbf{أغ=أ س}
+$ \times $
+\textbf{س غ=أ س}
+$ \times $
+\textbf{س ب}،
+ فلذلك 
+ 
+ أيضا
+  \textbf{غ ي=أ س}
+ $ \times $
+ \textbf{ س ب }
+  و 
+\textbf{أ غ+غ ي= 2 أ س}
+ $ \times $
+\textbf{س ب}.
+ولكن 
+\textbf{ح ف=أ س}
+$ ^{2} $
+ 
+و
+ \textbf{س ك= س ب}
+ $ ^{2} $
+ فإذا
+\textbf{ح ف+س ك+أ غ+غ ي=أ س}
+$ ^{2} $
+\textbf{+س ب}
+$ ^{2} $
+\textbf{+ 2 أ س}
+$ \times $
+\textbf{س ب}.
+
+ولكن:
+\textbf{ح ف+س ك+أ غ+غ ي=}
+الشكل 
+\textbf{أي} 
+أو 
+\textbf{أ ب}
+$ ^{2} $.
+
+فإذا:
+\textbf{ أ ب}
+ $ ^{2} $
+ =\textbf{أ س}
+ $ ^{2} $
+ \textbf{+س ب}
+ $ ^{2} $
+ \textbf{+2 أ س}
+ $ \times $
+ \textbf{س ب}.
+
+
+\begin{center}
+\includegraphics[width=6cm, height=6cm]{2.4.jpeg} 
+\begin{center}
+\caption{الشكل 2.4}
+\end{center}
+\end{center}
+\end{DE}
+
+\begin{mythe}{}
+م
+إذا انقسم خطٌ مستقيم إلى قسمين متماثلَين وأيضًا إلى قسمين غير متماثلَين، فقائم الزوايا مسطح القسمين غير 
+المتماثلين مع مربع القسم الواقع بين نقطتي الانقسام يعدل مربع نصف الخط
+.
+\end{mythe}
+
+
+\begin{EX}
+ليُقسَم الخط المستقيم 
+\textbf{أ ب} 
+إلى قسمين متماثلَين في
+\textbf{ س }
+ وغير متماثلَين في
+  \textbf{د}،
+   فقائم الزوايا
+  \textbf{أ د}
+  $ \times $
+  \textbf{د ب}
+مع مربع
+\textbf{س د} 
+ يعدل مربع
+ \textbf{س ب}.
+
+ أي: 
+ \textbf{أ د}
+   $ \times $
+  \textbf{د ب+س د}
+   $ ^{2} $
+   \textbf{=س ب}
+   $ ^{2} $
+.
+\end{EX}
+
+
+\begin{DE}
+ارسم على 
+\textbf{س ب}
+ المربع
+ \textbf{ س ي ف ب}
+    (مبرهنة46)
+    وارسم القطر
+    \textbf{ ب ي }، 
+     ومن 
+     \textbf{د }
+     ارسم
+    \textbf{  د ح غ}
+         (مبرهنة 31)
+        حتى يوازي
+        \textbf{ س ي} 
+         أو
+         \textbf{ ب ف}،  
+          ومن
+          \textbf{ ح }
+           ارسم
+          \textbf{  ك ل م }
+            حتى يوازي
+             \textbf{س ب }
+             أو
+             \textbf{ ي ف}،  
+              ومن 
+              \textbf{أ }
+              ارسم
+               \textbf{أ ك} 
+               حتى يوازي 
+               \textbf{س ل }
+               أو
+              \textbf{  ب م}
+ فمن حيث أن 
+\textbf{ س ح=ح ف }، 
+ فإذا أضيف إلى كل واحد منهما 
+\textbf{ د م}
+  لنا
+  \textbf{ س م= د ف }
+   ولكن 
+   
+   \textbf{أ ل= س م }
+   (مبرهنة 36)
+ فإذا: 
+ \textbf{أ ل= د ف}.
+أضِف إلى كل واحد منهما 
+\textbf{س ح}
+
+ فلنا: 
+ \textbf{أ ح=}
+ العلم 
+ \textbf{س م غ=أ د}
+$ \times $
+ \textbf{د ب}.
+أضف إلى كل منهما
+\textbf{ل غ= س د}
+ $ ^{2} $.
+  
+ فالعلم
+ \textbf{س م غ+ل غ=أ د}
+  $ \times $
+ \textbf{د ب+س د}
+  $ ^{2} $. 
+  ولكن
+   \textbf{س م غ+ل غ=ب س}
+   $ ^{2} $.
+   
+فإذا:
+ \textbf{أ د}
+ $ \times $
+ \textbf{ د ب+س د}
+ $ ^{2} $
+   \textbf{= ب س}
+   $ ^{2} $
+.
+\end{DE}
+
+\begin{center}
+\includegraphics[width=8.4cm, height=7cm]{2.5.jpeg} 
+\begin{center}
+\caption{الشكل 2.5}
+\end{center}
+\end{center}
+
+
+\begin{mythe}{}
+م
+إذا تنصَّف خطٌّ مستقيم ثم أُخرج على استقامتهِ إلى نقطةٍ ما، فقائم الزوايا مسطح الخط كلهِ بعد إخراجهِ في  
+الجزء الذي قد زيد عليهِ مع مربع نصف الخط الذي قد تنصف يعدل مربع الخط المركب من النصف والجزء
+المزيد.
+\end{mythe}
+
+
+\begin{EX}
+ليُقسَم الخط المستقيم 
+\textbf{أ ب}
+ إلى قسمين متماثلين في
+ \textbf{ س}
+   ثم ليُخرج إلى
+   \textbf{ د}، 
+    فقائم الزوايا
+    \textbf{ أ د}
+     $ \times $
+     \textbf{د ب}
+      مع مربع
+      \textbf{ س ب}
+        يعدل مربع
+        \textbf{ س د}
+.
+\end{EX}
+
+
+
+
+\begin{DE}
+ارسم على 
+\textbf{س د}
+ المربع
+ \textbf{ س ي ف د}
+   (مبرهنة 46)
+    وارسم القطر
+    \textbf{ د ي }
+     ومن
+     \textbf{ ب} 
+      ارسم
+      \textbf{ ب ح غ}
+       (القضية 31)
+         حتى يوازي 
+        \textbf{ د ف} 
+         أو 
+\textbf{س ي}. 
+ومن 
+\textbf{ح }
+ارسم
+ \textbf{ك ل م }
+ 
+ حتى يوازي
+  \textbf{أ د} 
+  أو 
+ \textbf{ي ف}
+  ومن
+  \textbf{أ}
+   ارسم
+    \textbf{أ ك}
+     حتى يوازي
+    \textbf{س ل}
+      أو
+      \textbf{د م}
+فمن حيث أن 
+
+\textbf{أ س= س ب }
+فقائم الزوايا
+ \textbf{أ ل=}
+  قائم الزوايا
+  \textbf{س ح}
+   (مبرهنة 36)
+     ولكن 
+    \textbf{س ح= ح ف}
+     (مبرهنة 43) 
+     فإذًا: 
+\textbf{أل= ح ف}
+أَضِف إلى كل واحد منهما 
+\textbf{س م}
+ فالكل
+  \textbf{أ م=}
+   العلم
+   \textbf{ س م غ}
+   
+     و   
+     \textbf{أ م=أ د}
+     $ \times $
+   \textbf{د م=أ د}
+     $ \times $
+    \textbf{د ب}
+      لأنّ:
+      \textbf{د م= د ب} 
+       فالعلم 
+\textbf{س م غ=}
+ قائم الزوايا
+ \textbf{أ د}
+  $ \times $
+ \textbf{د ب }
+ 
+  و  
+\textbf{س م غ+ل غ=أ د}
+   $ \times $
+  \textbf{د ب+س ب}
+   $ ^{2} $ 
+   
+   و 
+   \textbf{س م غ+ل غ= س ف= س د}
+    $ ^{2} $.
+
+فإذًا :
+\textbf{أ د}
+$ \times $
+\textbf{د ب+س ب}
+$ ^{2} $ 
+\textbf{=س د}
+$ ^{2} $.
+\end{DE}
+
+\begin{center}
+\includegraphics[width=8cm, height=7cm]{2.6.jpeg} 
+\begin{center}
+\caption{الشكل 2.6}
+\end{center}
+\end{center}
+
+
+\begin{mythe}{}
+م
+إذا انقسم خطٌ مستقيم إلى قسمين، فمربع كل الخط مع مربع أحد القسمين يعدل مضاعف قائم الزوايا مسطح الخط كله في ذلك القسم مع مربع القسم الآخر
+.
+\end{mythe}
+
+
+\begin{EX}
+ليُقسَم الخط المستقيم
+\textbf{ أ ب}
+  إلى قسمين في
+  \textbf{ س }،
+   فمربع
+   \textbf{ أ ب }
+    مع مربع
+    \textbf{ ب س}
+      يعدل مضاعف قائم الزوايا 
+\textbf{أ ب}
+ $ \times $
+\textbf{ب س }
+مع مربع 
+\textbf{أ س}.
+ 
+أي:
+ \textbf{أ ب}
+ $ ^{2} $
+ \textbf{+ب س}
+ $ ^{2} $
+\textbf{= 2 أ ب}
+  $ \times $
+ \textbf{ب س+ أ س}
+  $ ^{2} $
+.
+\end{EX}
+
+
+\begin{DE}
+ ارسم على
+  \textbf{أ ب} 
+  المربع
+  \textbf{أ د ي ب}
+   (مبرهنة 46) 
+   وتمِّم الشكل كما في القضايا السابقة.
+فمن حيث أن 
+\textbf{أ غ=غ ي }،
+فالكل
+ \textbf{أ غ+س ك=غ ي+س ك}
+  أي:
+  \textbf{ أ ك= س ي }
+  
+   و
+   \textbf{ أ ك+س ي=2 أ ك}
+و
+\textbf{ أ ك+س ي=}
+ \textbf{ العلم}
+   \textbf{أ ك ف+س ك}
+   
+    فإذًا:
+   \textbf{أ ك ف= س ك= 2 أ ك=2 أ ب}
+    $ \times $
+   \textbf{ب ك=2 أ ب}
+     $ \times $
+   \textbf{ب س}
+لأنّ
+\textbf{ب ك= ب س}
+
+  (مبرهنة 2.4) 
+   فمن حيث أن 
+ \textbf{أ ك ف+س ك= 2 أ ب}
+   $ \times $
+  \textbf{ب س}
+
+فالكل
+ \textbf{أ ك ف+س ك+ح ف= 2 أ ب}
+ $ \times $
+ \textbf{ب س+ح ف }.
+ 
+ و
+ \textbf{أ ك ف+ح ف=أ ي=أ ب}
+ $ ^{2} $
+فإذًا: 
+\textbf{أ ب}
+$ ^{2} $
+\textbf{+س ك= 2 أ ب}
+$ \times $
+\textbf{ب س+ح ف }
+أي 
+(حيث أن
+\textbf{س ك= ب س}
+ $ ^{2} $ 
+ و
+ \textbf{ح ف= أ س}
+  $ ^{2} $
+  )
+\textbf{أ ب}
+$ ^{2} $
+\textbf{+س ب}
+$ ^{2} $
+\textbf{= 2 أ ب}
+$ \times $
+\textbf{ب س+أ س}
+$ ^{2} $.
+\end{DE}
+
+\begin{center}
+\includegraphics[width=6cm, height=6cm]{2.7.jpeg}
+\begin{center} 
+\caption{الشكل 2.7}
+\end{center}
+\end{center}
+
+\newpage
+
+\begin{mythe}{}
+م
+إذا انقسم خطٌّ مستقيم إلى قسمين، فأربعة أمثال قائم الزوايا مسطح كل الخط في أحد القسمين مع مربع القسم الآخر يعدل مربع الخط المركب من الكل مع القسم الأول
+.
+\end{mythe}
+
+
+\begin{EX}
+ليُقسَم الخط المستقيم 
+\textbf{أ ج }
+إلى قسمين في
+\textbf{ س }،
+ فأربعة أمثال قائم الزوايا 
+ 
+\textbf{ أ ج}
+ $ \times $
+ \textbf{ج س }
+ مع مربع
+\textbf{ أ س}
+  يعدل مربع الخط المركب من
+   \textbf{أ ج} 
+   مع 
+   \textbf{ج س}
+.
+\end{EX}
+
+
+
+
+\begin{DE}
+أخرج 
+\textbf{أ ج }
+إلى 
+\textbf{ذ }
+واجعل 
+\textbf{ج ذ}
+ يعدل
+  ج س 
+  وعلى
+  \textbf{ أ ذ }
+   ارسم المربع
+   \textbf{ أ ت ف ذ }
+    وارسم شكلين مثل ما في القضية السالفة
+    .
+    
+فمن حيث أن 
+\textbf{ب ي= س ج}
+ (مبرهنة 34) 
+ و
+ \textbf{ س ج= ج ذ }
+  و
+  \textbf{ ج ذ= ن ي}
+
+   فلذلك
+   \textbf{ ب ي= ن ي}
+     ولهذا السبب أيضًا 
+\textbf{ق د= د ر} 
+ولأنّ 
+\textbf{س ج= ج ذ}
+
+ و
+\textbf{  ب ي= ي ن }
+فقائما الزوايا
+ \textbf{س ي} 
+ و
+ \textbf{ ج ن}
+  متساويان وكذلك أيضًا
+\textbf{ب د= ي ر }.
+
+ولكن 
+\textbf{س ي= ي ر }
+(القضية 43) 
+لأنهما متمَّا الشكل
+\textbf{ س ر}
+  فإذًا 
+ \textbf{ ج ن= ب د}
+   وقائمات الزوايا الأربع
+\textbf{س ي}
+،
+ \textbf{ج ن}
+ ،
+  \textbf{ي ر}
+  ، 
+ \textbf{ ب د}
+   متساوية وهي معًا
+  \textbf{ = 4 س ي }.
+  
+   وأيضًا لأنّ:
+  \textbf{ س ج= ج ذ }
+   و
+    \textbf{ج ذ= ج ي }
+   أو 
+  \textbf{ س ب}
+(مبرهنة 2.4).
+ 
+ولأنّ :
+\textbf{س ج= ب ي }
+أو
+\textbf{ ب ق}
+  فلذلك 
+ \textbf{ س ب= ب ق }
+  ولأنّ 
+ \textbf{ س ب= ب ق }
+
+  و
+  \textbf{ ق د= د ر}
+    فقائم الزوايا 
+\textbf{أ ب= م ق} 
+و
+ \textbf{ق ل= د ف }
+ ولكن
+\textbf{م ق= ق ل}
+   (مبرهنة 43) 
+    لأنهما متمَّا
+    \textbf{م ل} 
+     فإذًا 
+    \textbf{أ ب= د ف}
+     فالأربع 
+\textbf{أ ب}
+،
+ \textbf{م ق}
+ ،
+ \textbf{ ق ل}
+  ،
+   \textbf{د ف}
+    متساوية وهي معًا تعدل
+   \textbf{  4 أ ب }
+     وقد تبرهن أن
+      \textbf{س ي}
+      ،
+      \textbf{ب د}
+       ،
+       \textbf{ج ن}
+        ،
+         \textbf{ي ر}
+معًا
+\textbf{= 4 س ي}
+ فبإضافة أشياء متساوية إلى أشياء متساوية يكون الكل العلم
+\textbf{أ ر ح= 4 أ ي}.
+
+ و
+ \textbf{أ ي= أ ج}
+  $ \times $
+ \textbf{ج ي=أج}
+   $ \times $
+\textbf{ ج س }
+  و
+  \textbf{4 أ ي= 4 أ ج}
+    $ \times $
+  \textbf{ج س }
+
+فالعلم
+ \textbf{أ ر ح= 4 أ ج}
+  $ \times $
+\textbf{ ج س}
+أضف إلى الجانبين
+ \textbf{ك ح }
+ أو 
+ \textbf{أ س}
+ $ ^{2} $
+ (مبرهنة 2.4)
+   
+  فالعلم
+  \textbf{أ ر ح= 4 أ ج}
+    $ \times $
+  \textbf{ج س+أ س}
+   $ ^{2} $
+ولكن
+ \textbf{أ ر ح+ك ح= أ ف= أ ذ}
+ $ ^{2} $.
+  
+  فإذًا: 
+ \textbf{ أذ}
+  $ ^{2} $
+ \textbf{= 4 أ ج}
+    $ \times $
+  \textbf{ ج س+أ س}
+   $ ^{2} $
+.
+\end{DE}
+
+\begin{center}
+\includegraphics[width=7cm, height=7cm]{2.8.jpeg} 
+\begin{center}
+\caption{الشكل 2.8}
+\end{center}
+\end{center}
+
+\begin{mythe}{}
+.
+إذا انقسم خطٌّ مستقيم إلى قسمين متماثلين وأيضًا إلى قسمين غير متماثلين، فمربَّعا القسمين غير المثماثلين معًا يعدلان مضاعف مربع نصف الخط مع مضاعف مربع الجزءِ الواقع بين نقطتي الانقسام
+.
+\end{mythe}
+
+
+\begin{EX}
+ليُقسَم الخط المستقبم 
+\textbf{أ ب} 
+إلى قسمين متماثلين في
+ \textbf{س}
+  وغير متماثلين في
+  \textbf{ د }،
+   فمربعا
+    
+   \textbf{أ د}
+   ،
+   \textbf{ د ب }
+    معًا يعدلان مضاعف مربَّعَي 
+    \textbf{أ س}
+    ،
+     \textbf{س د}
+.
+\end{EX}
+
+\begin{DE}
+من 
+\textbf{س}
+ ارسم
+ \textbf{ س ي}
+   (مبرهنة 11) 
+   عمودا 
+   على 
+   \textbf{أ ب }
+   واجعل
+   \textbf{ س ي}
+     يعدل
+      \textbf{أ س} 
+      أو
+      \textbf{ س ب}
+ارسم 
+\textbf{أ ي }
+و
+ \textbf{ي ب}
+  ومن 
+ \textbf{ د }
+  ارسم
+  \textbf{ د ق}
+    (مبرهنة 21)
+     حتى يوازي 
+    \textbf{ س ي}
+ومن
+ \textbf{ق}
+  ارسم
+  \textbf{ ق غ }
+   حتى يوازي 
+   \textbf{أ ب }
+   وارسم
+    \textbf{أ ق}.
+فمن حيث أن 
+\textbf{أ س }
+يعدل
+ \textbf{س ي}، 
+ فالزاوية
+  
+ \textbf{ي أ س }
+ تعدل الزاوية
+ \textbf{ أ ي س}
+  (مبرهنة 5)
+    وهما معًا قائمة لأن
+    \textbf{ أ س ي}
+      قائمة 
+      (مبرهنة 43) 
+      ولهذا السبب أيضًا كل واحدة من الزاويتين 
+     \textbf{ س ي ب}
+      ، 
+    \textbf{  س ب ي }
+      نصف قائمة،
+ فالكل 
+ 
+\textbf{ أ ي ب }
+ قائمة
+ومن حيث أن 
+\textbf{غ ي ق}
+ نصف قائمة و
+ \textbf{ ي غ }ق
+   قائمة لأنها تعدل الداخلة المتقابلة 
+ \textbf{  ي س ب}
+     (مبرهنة 26) 
+    فالباقية 
+   \textbf{ ي ق غ}
+     تعدل نصف قائمة
+فالزاوية
+\textbf{ غ ي ق }
+ تعدل
+ \textbf{ ي ق غ}
+   والضلع
+   \textbf{ ي غ} 
+    يعدل الضلع
+    \textbf{ غ ق}
+      (مبرهنة 6)
+       وأيضًا لأنّ الزاوية عند
+        \textbf{ب}
+         هي نصف قائمة و
+         \textbf{ ق د ب} 
+          قائمة لأنها تعدل الداخلة المتقابلة
+          \textbf{ ي س ب}
+            (مبرهنة 29)
+             فالباقية
+              \textbf{د ق ب}
+               هي نصف قائمة
+فالزاوية عند
+\textbf{ ب}
+  تعدل الزاوية
+  \textbf{ د ق ب }
+   والضلع
+    ق د 
+    يعدل الضلع
+   \textbf{  د ب}
+      (مبرهنة 6).
+      
+      
+       ولأنّ :
+       \textbf{أ س= س ي أ س²= س ي²}
+و 
+\textbf{أ س²+س ي²= 2 أ س²} 
+ولكن
+ 
+\textbf{أ ي²= أ س²+س ي²}
+  (مبرهنة 47)
+  فإذًا:
+  \textbf{ أ ي²= 2 أ س²}
+وأيضًا لأنّ 
+\textbf{ي غ= غ ق }
+
+\textbf{ ي غ²= غ ق² 
+} و
+ \textbf{ ي غ²+غ ق²= 2 غ ق²} 
+  ولكن 
+ \textbf{ ي ق²=ي غ²+غ ق²} 
+ 
+  فإذًا:
+\textbf{ي ق²= 2 غ ق²= 2 س د²}
+ لأن
+ \textbf{ س د= غ ق}
+   (مبرهنة 34).
+    وقد تبرهن أن 
+    
+   \textbf{ أ ي²= 2 أ س²} 
+    فإذًا:
+\textbf{أ ي²+ي ق²= 2 أ س²+2 س د²} 
+ولكن 
+\textbf{أ ق²= أ ي²+ي ق²}
+ 
+ (مبرهنة 47) 
+و
+\textbf{ أ د²+د ق²= أ ق²}
+أي
+ \textbf{أ د²+د ب²= أ ق²} .
+
+ فإذًا:
+\textbf{ أ د²+د ب²= 2 أ س²+2 س د²}
+.
+\end{DE}
+
+\begin{center}
+\includegraphics[width=6cm, height=6cm]{2.9.jpeg} 
+\begin{center}
+\caption{الشكل 2.9}
+\end{center}
+\end{center}
+
+\begin{mythe}{}
+.
+
+إذا تنصَّف خطّ ٌ مستقيم ثم أُخرِج إلى نقطةٍ ما، فمربع كل الخط بعد إخراجهِ ومربع الجزءِ الذي قد زيد إليهِ ما معًا مضاعف مربع نصف الخط الذي قد تنصَّف مع مربع الخط المركب من النصف والجزءِ المزيد
+.
+\end{mythe}
+
+
+\begin{EX}
+ليتنصف الخط المستقيم 
+\textbf{أ ب}
+ في
+ \textbf{ س }
+  وليخرج إلى النقطة
+  \textbf{ د }،
+   فمربعا
+   \textbf{ أ د}
+    ،
+     \textbf{د ب}
+      هما معًا مضاعف مربعي 
+\textbf{أ س}
+،
+\textbf{ س د}
+.
+\end{EX}
+\begin{DE}
+من 
+\textbf{س}
+ ارسم 
+ \textbf{س ي} 
+ عمودًا على
+ \textbf{ أ ب} 
+  (مبرهنة 11)
+  واجعل
+  \textbf{ س ي }
+   يعدل
+    \textbf{أ س }
+    أو 
+   \textbf{ س ب}
+     ارسم
+     \textbf{ أ ي }
+      و
+       \textbf{ي ب }
+       ومن
+       \textbf{ ي}
+         ارسم 
+\textbf{ي ف }
+ (مبرهنة 31)
+ حتى يوازي
+  \textbf{أ ب}
+  ومن
+   \textbf{د}
+    ارسم
+     \textbf{د ف}
+      حتى يوازي
+       \textbf{ي س}.
+\newpage       
+فلأنّ
+\textbf{ ي ف }
+ يلاقي المتوازيين
+ \textbf{ س ي}
+  ،
+  \textbf{ ف د}
+    فالزاويتان
+    \textbf{ س ي ف}
+     ،
+     \textbf{ ي ف د}
+       هما معًا قائمتان
+        (مبرهنة 29)
+        فتكون 
+\textbf{ ب ي}
+ ،
+  \textbf{ف ي}
+  ،
+   \textbf{ف د}
+    معًا أقل من قائمتين ولا بد من التقاء
+    \textbf{ ي ب }
+     و
+      \textbf{ف د} 
+      إذا أُخرِجا
+        (مبرهنة 29) 
+       لنفرض التقاءهما في
+        \textbf{غ}
+فلأنّ 
+\textbf{أ س= س ي} 
+فالزاوية
+ \textbf{س ي أ= ي أ س}
+ (مبرهنة 5)
+   و
+    \textbf{أ س ي}
+     قائمة فكل واحدة من
+     \textbf{ س أ ي}
+      ،
+       \textbf{س ي أ} 
+       هي نصف 
+قائمة 
+(مبرهنة 32) 
+ولهذا السبب كل واحدة من 
+\textbf{س ي ب}
+،
+ \textbf{س ب ي}
+  أيضًا نصف قائمة فتكون
+  \textbf{ أ ي ب}
+    قائمة
+ومن حيث أن 
+\textbf{ي ب س}
+ نصف قائمة فالزاوية
+ \textbf{ د ب غ}
+   أيضًا نصف قائمة
+   (مبرهنة 15) 
+    لأنهما متقابلتان 
+    و
+    \textbf{ ب د غ}
+     قائمة لأنها تعدل المتبادلة
+    \textbf{  د س ي}
+    
+      (مبرهنة 29) 
+       فالباقية
+       \textbf{ د غ ب}
+         نصف قائمة وتعدل
+          \textbf{د ب غ} 
+          فالضلع 
+        \textbf{ب د}
+           يعدل الضلع
+            \textbf{د غ}
+            
+            (مبرهنة 6) 
+             ومن حيث أن
+              \textbf{ي غ ف} 
+              نصف قائمة والزاوية عند 
+              \textbf{ف}
+               قائمة لأنها تعدل المتقابلة 
+               
+               \textbf{ي س د}
+               (مبرهنة 34)
+                فالباقية 
+\textbf{ف ي غ}
+ نصف قائمة والزاوية عند
+ \textbf{ ف}
+   قائمة وتعدل
+   
+  \textbf{  ي غ ف }.  
+    فالضلع 
+    \textbf{ف ي }
+    يعدل الضلع
+    \textbf{ ف غ}
+     (مبرهنة 6) 
+      ولأن
+       \textbf{ي س}
+يعدل
+
+ \textbf{س أ} 
+ \textbf{ي س²= س أ²} 
+   و
+   \textbf{ي س²+س أ²= 2 س أ² }
+    و
+    \textbf{أ ي²=أ س²+س ي²}
+     (مبرهنة 47)
+     
+       فإذًا:
+      \textbf{أ ي²= 2 أ س²} 
+ولأن: 
+\textbf{ي ف=ف غ  ي ف²=ف غ²} 
+
+و
+ \textbf{ي ف²+ف غ²=2 ي ف²=ي غ²} 
+   (مبرهنة 47).
+   
+ و
+  \textbf{ي ف= س د }
+  فإذًا:
+\textbf{ي غ²=2 س د²}.
+وقد تبرهن أن 
+\textbf{أ ي²=2 أ س²}.
+ 
+فإذًا:
+\textbf{أ ي²+ي غ²=2 أ س²+2 س د²}
+و
+ \textbf{أ غ²=أي²+ي غ²} 
+  (مبرهنة 47).
+    
+  فإذًا:
+  \textbf{أ غ²= 2 أ س²+2 س د²}.   
+   و
+   \textbf{أ غ²= أ د²+د غ²=أ د²+د ب²}
+   (مبرهنة 47).
+  
+فإذًا:
+ \textbf{أ د²+د ب²= 2 أس²+2 س د²}
+.
+\end{DE}
+
+\begin{center}
+\includegraphics[width=7cm, height=7cm]{2.10.jpeg} 
+\begin{center}
+\caption{الشكل 2.10}
+\end{center}
+\end{center}
+
+\begin{mythe}{}
+.
+
+علينا أن نقسم خطًّا مستقيمًا مفروضًا إلى قسمين حتى يعدل قائمُ الزوايا مسطحُ الكل في أحد القسمين مربعَ
+القسم الآخر
+.
+\end{mythe}
+
+
+\begin{EX}
+ليكن
+ \textbf{أ ب }
+ الخط المستقيم المفروض. فعلينا أن نقسمهُ إلى قسمين حتى يعدل قائمُ الزوايا مسطحُ 
+ \textbf{أ ب}
+  في أحد قسميهِ مربعَ القسم الآخر
+ارسم على
+\textbf{ أ ب}
+  المربع
+   \textbf{أب د س}
+   
+   (مبرهنة 46)
+     ونَصِّفْ 
+    \textbf{ أ س }
+     في
+      \textbf{ي} 
+     (مبرهنة 10) 
+      ارسم
+       \textbf{ب ي}
+        وأخرج 
+        \textbf{س أ} 
+        إلى
+         \textbf{ف }
+         واجعل
+         
+         \textbf{ ي ف}
+حتى يعدل 
+\textbf{ب ي}
+ (مبرهنة 3) 
+ وعلى 
+ \textbf{أ ف}
+  ارسم المربع
+   \textbf{ف غ ح أ}
+   (مبرهنة 46)
+    
+    فقد انقسم
+     \textbf{أ ب }
+     في 
+    \textbf{ ح}
+      حتى يعدل قائمُ الزوايا
+\textbf{أ ب×ب ح} 
+مربعَ 
+\textbf{أ ح}
+.
+\end{EX}
+
+\begin{DE}
+أَخرج 
+\textbf{غ ح}
+ إلى
+ \textbf{ ك}.
+ 
+فمن حيث أن 
+\textbf{أ س }
+قد تنصف في
+ \textbf{ي }
+ ثم أُخرج إلى
+  \textbf{ف }،
+  فقائمُ الزوايا
+  \textbf{ س ف×ف أ }
+   مع مربع
+   \textbf{ أ ي} 
+    يعدل مربع
+     \textbf{ي ف}
+(مبرهنة 2.6)
+ولكن 
+\textbf{ي ف} 
+يعدل 
+\textbf{ي ب }
+فقائم الزوايا
+ \textbf{س ف×ف أ }
+ 
+ مع مربع
+  \textbf{أ ي }
+  يعدل مربع
+   \textbf{ي ب}
+    ولكن مربع
+     \textbf{ي ب} 
+     يعدل مربع 
+\textbf{ب أ }
+مع مربع
+ \textbf{أ ي}
+ 
+  (مبرهنة 47)
+   لأنّ 
+   \textbf{ب أ ي}
+    قائمة فقائم الزوايا
+     \textbf{س ف×ف أ }
+     مع مربع
+      \textbf{أ ي }  
+      يعدل    
+       مربع
+       
+      \textbf{ ب أ }
+       مع مربع 
+\textbf{أ ي}.
+
+اطرح المشترك مربع 
+\textbf{أ ي}
+فالباقي قائم الزوايا
+ \textbf{س ف×ف أ}
+ يعدل مربع 
+ \textbf{أ ب}
+  و
+  \textbf{س ف×ف أ} 
+ يعدل الشكل
+ \textbf{ف ك}
+لأنّ
+ \textbf{ف أ= ف غ }
+ و
+ \textbf{ أ د} 
+  يعدل مربع
+  \textbf{ أ ب }.
+   فالشكل
+   \textbf{ ف ك }
+    يعدل
+     \textbf{أ د }
+     اطرح الجزءَ المشترك 
+     \textbf{أ ك}، 
+     فالباقي 
+     \textbf{ف ح}
+      يعدل
+الباقي
+ \textbf{ح د}
+  ولكن
+  \textbf{ ح د= أ ب×ب ح }
+   لأنّ
+   
+    \textbf{أ ب= ب د }
+    و
+    \textbf{ف ح} 
+     هو مربع
+      \textbf{أ ح}،
+      فقائم الزوايا
+       \textbf{أ ب×ب ح} 
+       يعدل مربع
+\textbf{أح}، 
+فقد انقسم
+
+\textbf{أ ب}
+ إلى قسمين في
+  \textbf{ح}
+   وقائم الزوايا
+    \textbf{أ ب×ب ح }
+    يعدل مربع
+    \textbf{ أح}
+.
+\end{DE}
+
+\begin{center}
+\includegraphics[width=7.5cm, height=7.5cm]{2.11.jpeg} 
+\begin{center}
+\caption{الشكل 2.11}
+\end{center}
+\end{center}
+
+\begin{mythe}{}
+.
+في كل مثلثٍ ذي زاوية منفرجة إذا رُسِم عمودٌ من إحدى الحادَّتين على الضلع المقابل بعد إخراجهِ ، فمربع الضلع الذي يقابل المنفرجة هو أكبر من مربعَي المحيطَين بالمنفرجة بمضاعف قائم الزوايا مسطَّح الضلع
+الذي وقع عليه العمود في الجزءِ المزيد أي الواقع بين المنفرجة والعمود
+.
+\end{mythe}
+
+
+\begin{EX}
+ليكن
+ \textbf{أ ب س }
+ مثلثًا ذا زاوية منفرجة
+  \textbf{أ س ب }
+  وليقع عمود من
+   \textbf{أ }
+   أي
+   \textbf{ أ د} 
+    على
+   \textbf{  ب س }
+     بعد إخراجهِ إلى
+     \textbf{ د}
+       (مبرهنة 12)،
+فمربع 
+\textbf{أ ب} 
+هو أكبر من مربعَي 
+\textbf{أ س} 
+و
+ \textbf{س ب }
+ بمضاعف قائم الزوايا
+ \textbf{ ب س×س د}
+.
+\end{EX}
+
+
+
+
+\begin{DE}
+فمن حيث أن 
+\textbf{ب د}
+ قد انقسم إلى قسمين في 
+ \textbf{س}،
+  فلنا:
+  
+  \textbf{ ب د²= ب س²+س د²+2 ب س×س د}
+(مبرهنة 2.4).
+
+أضف 
+\textbf{أ د²}
+ إلى الجانبين فلنا: 
+ \textbf{ ب د²+أ د²= ب س²+س د²+أ د²+2 ب س×س 
+ د}.
+  
+ولكن 
+\textbf{أ ب²= ب د²+أ د² }
+  (مبرهنة 47)
+و
+\textbf{ أ س²= س د²+أ د² }.
+
+فإذًا: 
+ \textbf{
+2 أ ب²= ب س²+أ س²+2 ب س×س د} 
+أي 
+\textbf{أ ب² }
+هو أكبر من 
+\textbf{ب س²+أ س²} 
+
+بمسطح
+ \textbf{ب س×س د}
+.
+\end{DE}
+
+\begin{center}
+\includegraphics[width=7cm, height=7cm]{2.12.jpeg} 
+\begin{center} 
+\caption{الشكل 2.12}
+\end{center}
+\end{center}
+
+\begin{mythe}{}
+.
+في كل مثلثٍ مربعُ الضلع المقابل لإحدى الزوايا الحادَّة هو أصغر من مربعي الضلعين المحيطين بها 
+بمضاعف قائم الزوايا مسطح أحد هذَين الضلعين في الجزءِ منهُ الواقع بين الزاوية الحادَّة وعمودٍ عليهِ
+من الزاوية المقابلة
+.
+\end{mythe}
+
+
+\begin{EX}
+ليكن
+ \textbf{أ ب س }
+ مثلثًا ولتكن الزاوية عند
+  \textbf{ب} 
+  إحدى زواياهُ الحادَّة وليقع على الضلع
+  \textbf{ ب س} 
+   منهُ عمودٌ 
+  \textbf{ أ د}
+    من الزاوية المقابلة
+    (مبرهنة 12)، 
+     فمربع الضلع
+      \textbf{أ س }
+      الذي يقابل الزاوية عند
+      \textbf{ ب}
+        هو أصغر من مربعي
+         \textbf{س ب}
+         ،
+        \textbf{ب أ}
+بمضاعف قائم الزوايا
+\textbf{ س ب×ب د}
+.
+\end{EX}
+
+
+
+
+\begin{DE}
+أولاً ، ليقع العمود 
+\textbf{أ د }
+داخل المثلث
+ \textbf{أ ب س} 
+ فلأنّ الخط المستقيم
+ \textbf{ س ب }
+ 
+  قد 
+  انقسم في 
+ \textbf{ د}
+\textbf{ب س²+ب د²= 2 ب س×ب د+س د²}
+(مبرهنة 2.7).
+
+أضف إلى الجانبين 
+\textbf{أ د²} 
+فلنا
+\textbf{ب س²+ب د²+أ د²= 2 ب س×ب د+ س د²+أ د
+²}.
+
+ولكن 
+\textbf{ب د²+أ د²= أ ب²} 
+و
+ \textbf{س د²+د أ²= أ س²} 
+(مبرهنة 47).
+
+ فإذًا: 
+\textbf{ ب س²+أ ب²= 2 ب س×ب د+أ س²}
+أي 
+\textbf{أ س}² 
+هو أصغر من
+ \textbf{ب س²+أ ب²}
+  
+ بمسطح
+ \textbf{ 2 ب س×ب د}. 
+  
+ثانيًا، ليقع العمود
+ \textbf{أ د} 
+ خارج المثلث
+  \textbf{أ ب س} 
+  (الشكل 2.12)
+  فمن حيث أن الزاوية عند
+  \textbf{د}
+  
+   هي قائمة،  
+  فالزاوية 
+  \textbf{ أ س ب} 
+   هي أكبر من قائمة
+    (مبرهنة 16).
+     
+    و
+     \textbf{أ ب²= أ س²+ب س²+2 ب س×س د} 
+(مبرهنة 2.12).
+
+أضف إلى الجانبين 
+\textbf{ب س²} 
+فلنا:
+\textbf{ أ ب²+ب س²= أ س²+2 ب س²+2 ب س×س د}.
+
+ومن حيث أن الخط
+\textbf{ ب د}
+  قد انقسم في 
+ \textbf{ س}
+   فلنا:
+   \textbf{ ب س²+ب س×س د= ب س×ب د}.
+
+(مبرهنة 2.3)
+و
+ 2\textbf{ ب س²+2 ب س×س د= 2 ب س×ب د}.
+ 
+  فإذًا:  
+\textbf{  أ ب²+ب س²= أ س²+2 ب س×ب د}
+و
+\textbf{ أ س²} 
+ هو أصغر من
+ \textbf{ أ ب²+ب س²} 
+ 
+  بمسطح
+  \textbf{ 2 ب د×ب س}.
+
+\begin{center}
+\includegraphics[width=7cm, height=7cm]{2.13.1.jpeg}
+\begin{center}
+\caption{الشكل 2.13.1}
+\end{center}
+\end{center}
+
+
+ثالثًا، ليكن الضلع 
+\textbf{أ س }
+عمودًا على
+\textbf{ ب س }،
+ فيكون
+ \textbf{ ب س }
+  الجزءَ بين العمود فالزاوية 
+  
+  الحادَّة عند
+  \textbf{ ب} 
+   والأمر واضح أن
+   (مبرهنة 47) 
+
+    \textbf{أ ب²+ب س²= أ س²+2 ب س²=أ س²+2 ب س×ب س}.
+
+\begin{center}
+\includegraphics[width=5cm, height=5cm]{2.13.2.jpeg}
+\begin{center}
+\caption{الشكل 2.13.1}
+\end{center}   
+\newpage    
+\end{DE}
+\newpage
+\begin{mythe}{}
+.
+علينا أن نرسم مربَّعًا يعدل شكلًا مفروضًا ذا أضلاعٍ مستقيمة
+.
+\end{mythe}
+
+\begin{EX}
+ليكن أ الشكل المفروض.
+
+علينا أن نرسم مربعًا يعدل الشكل أ
+.
+\end{EX}
+
+\begin{DE}
+ارسم شكلًا ذا زوايا قائمة 
+\textbf{ب ي س د} 
+واجعلهُ يعدل
+\textbf{ أ }
+ (مبرهنة 45) 
+ فإن كان ضلعاهُ 
+ \textbf{ب ي}
+ ،
+ \textbf{ ي د}
+   متساويين فهو المربع المطلوب وإلّا فأخرج
+   \textbf{ ب ي }
+    إلى 
+   \textbf{ ف }
+    واجعل
+    \textbf{ ي ف}
+      يعدل 
+      \textbf{ي د} 
+      ونَصِّفْ 
+     \textbf{ ب ف} 
+      في 
+      \textbf{غ و}
+      من المركز 
+      \textbf{غ} 
+      وعلى البعد
+\textbf{غ ف} 
+أو 
+\textbf{غ ب }
+ارسم دائرة
+\textbf{ ب ح ف }
+ وأخرج 
+ \textbf{د ي }
+ إلى 
+ \textbf{ح} 
+ وارسم
+ \textbf{ ح غ} 
+  فلأنّ الخط المستقيم
+   \textbf{ب ف} 
+   قد انقسم إلى قسمين متساويين في
+    \textbf{غ }
+    وغير متساويين في
+    \textbf{ ي }
+     فقائم الزوايا
+    \textbf{  ب ي×ي ف }
+      مع مربع 
+      
+     \textbf{ ي غ }
+      يعدل مربع
+       \textbf{غ ف}
+(مبرهنة 2.5).
+
+و 
+\textbf{غ ف} 
+يعدل
+\textbf{غ ح}، 
+ فقائم الزوايا
+ \textbf{ب ي×ي ف }
+  مع مربع 
+ \textbf{ي غ}
+  يعدل مربع 
+  \textbf{غ ح} 
+  ومربع
+  
+   \textbf{غ ح} 
+   يعدل مربع
+    \textbf{ح ي}
+مع مربع
+ \textbf{ي غ} 
+ (مبرهنة 47) 
+ فقائم الزوايا
+ \textbf{ ب ي×ي ف} 
+  مع مربع 
+  
+  \textbf{غ ي} 
+  يعدل مربع
+   \textbf{ح ي} 
+   مع مربع
+    \textbf{ي غ }.
+    اطرح المشترك مربع
+     \textbf{ي غ }،
+     فالباقي قائم الزوايا
+     
+      \textbf{ب ي×ي ف} 
+      يعدل مربع 
+     \textbf{ ح ي} 
+      و
+     \textbf{  ب د} 
+       يعدل
+        \textbf{ب ي×ي ف }
+        لأن 
+\textbf{ي د= ي ف} 
+فالشكل 
+\textbf{ب د }
+يعدل مربع
+ \textbf{ح ي} 
+ و
+ \textbf{ ب د} 
+  يعدل الشكل
+   \textbf{أ}. 
+فمربع
+\textbf{ ح ي}
+  يعدل الشكل
+   \textbf{أ} 
+   فإذا رُسم على
+  
+    \textbf{ح ي} 
+    مربعٌ فهو يعدل الشكل المفروض
+.
+\end{DE}
+
+\begin{center}
+\includegraphics[width=10.5cm, height=7cm]{2.14.jpeg}
+\begin{center}
+\caption{الشكل 2.14}
+\end{center}
+\end{center}
+
+\chapter{قراءة جبرية في براهين الجزء الثاني}
+\section*{تمهيد}
+نبحثُ من خلال ”قراءة جبرية“ عمّا ورد في الجزء الثاني من كتاب الأصول من براهين متعلقة بالجبر ضمن ما أسميناه تجبيرًا للمبرهنات التي عملنا عليها بالفصل السابق.
+\\
+\\
+يقوم مبدأ التجبير على لغة الرياضيات المعاصرة إذ أنّ شكل نصوص المبرهنات مع براهينها يختلف عن شكلها الذي رأيناه في الكتاب الأصلي 
+بالإضافة إلى استنتاج ما تضمنته من نظريات أو قضايا معروفة عند دارسي العلوم الرياضياتية الحديثة.
+
+كأمثلة عن ذلك:
+فهمنا لتسميات الأشكال الهندسية عن طريق وصفها "خط مستقيم هو قطعة مستقيمة" ، "قائم زوايا أضلاعه متساوية هو مربع". أيضاً، فهمنا للانتقال بين أجزاء البرهان واستخلاص النتائج ( قد لا تكون النتيجة واحدة من المبرهنة) سيجدها القارئ لدى انتهائه من العمل في البرهان. كذلك زيادة على معرفة الاستدلالات المنطقية، فهمنا لما جاء وراء البرهان الإقليدي مضيفين إلى النتيجة عدة شروحات اعتقدنا بأنّها ضرورية عند قراءة هذا الفصل.
+\\
+\\
+بعد إتمام الدراسة الجبرية، يمكننا تقسيم مبرهنات الجزء الثاني للأصول إلى أربع مجموعات:
+
+الأولى، في توزيعية عملية الضرب على الجمع.
+
+من الثانية إلى العاشرة، علاقات مبرهن عليها في علم الجبر بينها المتطابقات الشهيرة مع أخرى مستنتجة منها.
+
+الحادية عشر والرابعة عشر، إعطاء طريقتين في الإنشاء الهندسي مع برهانهما  .
+
+الثانية عشر والثالثة عشر، مبرهنتين خاصة وعامة في حساب المثلثات،
+تنسب الأخيرة منها إلى غياث الدين الكاشي.
+\\
+\\
+لكن لم يتمّ عملنا بجبر المبرهنات بنسبة تامة حيث كانت كل واحدة من المبرهنات الأربع عشرة تقضي دراسةً خاصةً إذ وجدنا ما احتوته أيٌّ منها كثيرَ المفاهيم والعلاقات التي لا نقدر على ضمّها كلها في فصل واحد.
+
+\section{تجبيرُ مبرهناتٍ من الجزء الأول }
+نُقدّم هنا تحليلاً للمبرهنات التي وردت في الجزء الأول وتمّ توظيفُها في براهين الجزء الثاني من منظور رياضياتيّ وهندسيّ جبريّ. كما نوضّح طبيعة كلّ مبرهنة قبل كتابة نصِّها إمّا في البرهان أو الإنشاء الهندسيين.
+
+\textbf{مبرهنة 3:}
+إنشاء قطعة مستقيمة على أخرى طولها يساوي طول القطعة الأولى وهو أصغر من طول القطعة الثانية.
+
+\textbf{مبرهنة 5:}
+في مثلث متساوي الساقين، الزاويتان عند قاعدته متقايستان وكذلك الزاويتان الخارجيتان من مدِّ الضلعين المتقايسين على جانب قاعدة المثلث هما متقايستان.
+
+\textbf{مبرهنة 6:}
+إذا تساوت زاويتان قيسًا في مثلث فإنّ الضلعين اللذين يقبلانهما متساويان طولاً.
+
+\textbf{مبرهنة 10:}
+إنشاء نقطة منتصف قطعة مستقيم التي تقسمها إلى قطعتين متساويتي الطول.
+
+\textbf{مبرهنة 11:}
+في إنشاء قطعةٍ مستقيمةٍ تكون عمودية على القطعة الأولى في نقطة أي تشكلان عندها زاويتين قائمتين.
+
+\textbf{مبرهنة 12:}
+: في إنشاء قطعةٍ مستقيمةٍ تكون عمودية على هذه القطعة  وتشمل نقطة ليست من القطعة الأولى.
+
+\textbf{مبرهنة 15:}
+إذا تقاطع مستقيمان في نقطة، فالزاويتان المتقابلتان بالرأس متقايستان.
+
+\textbf{مبرهنة 16:}
+إذا مُدَّ ضلع من مثلث، تكون الزاوية الخارجية من ذلك أكبر قيسًا من إحدى الزاويتين الحادتين.
+
+\textbf{مبرهنة 21:}
+إذا رُسمت من نقطتي مثلث قطعان إلى نقطة داخله، يكون طولا هذين الضلعين أصغر من طولي ضلعا المثلث ويحيطان بزاوية أكبر من التس بين ضلعي المثلث.
+
+\textbf{مبرهنة 26:}
+في تقايس مثلثين. إذا تقايست زاويتان من مثلث زاويتين من مثلث آخر مع تساوي طولي الضلعين اللذين بينهما ، فإنّ المثلثان متقايسان أي أضلاعهما وزواياهما متقايسة.
+
+\textbf{مبرهنة 29:}
+إذا تقاطع مستقيم مع مستقيمين آخرين متوازيين، فإنّ الزاويتين المتبادلتين داخليًا متقايستان والزاوية الداخلية متقايسة مع الخارجية من المستقيم الواحد. والزاويتان الداخليان من المستقيم نفسه معًا زاوية مستقيمة.
+
+\textbf{مبرهنة 31:}
+إنشاء مستقيم يشمل نقطة ويوازي مستقيما آخر لا يضُمُّ تلك النقطة.
+\newpage
+\textbf{مبرهنة 32:}
+إذا مُدَّ ضلع مثلث، فقيس الزاوية الخارجية يساوي قيس الزاويتين الدخليتين المتقابلتين .
+مجموع أقياس زوايا مثلث يساوي قيس زاوية مستقيمة.
+
+\textbf{مبرهنة 34:}
+في متوازي الأضلاع، الأضلاع المتقابلة متساويةٌ في الطول، والزاويا المتقابلة متساوية في القيس. قطره يقسمه إلى جزءين مساحتهما متساويتين.
+
+\textbf{مبرهنة 36:}
+إذا كان لمتوازيي أضلاع قاعدتين متساويتين وكانا بين مستقيمين متوازيين، فهما متساويان (أي في أطوال أضلاعهما وأقياس زواياهما).
+
+\textbf{مبرهنة 43:}
+مساحة متوازيي الأضلاع المُتمَّين لمتوازي أضلاع (أي تلك الواقعة على جانب واحد من قطره) لهما المساحة نفسها.
+
+\textbf{مبرهنة 43:}
+في إنشاء متوازي أضلاعٍ مساحته تساوي مساحة رباعيّ ذي أضلاع مستقيمة وقيس زاوية من زاوياه  يساوي قيس زاوية مفروضة.
+
+\textbf{مبرهنة 45:}
+في إنشاء مربع على قطعة مستقيمة ما.
+
+\textbf{مبرهنة 47}
+(المبرهنة المنسوبة لفيثاغورس كذلك): في مثلثٍ قائم، مربع طول الوتر يساوي مجموع مربّعي الضلعين القائمين.
+\section{تجبيرُ تعريفي الجزء الثاني }
+
+\textbf{المستطيل:}
+
+هو كلّ شكلٍ (رباعي) متوازيِّ الأضلاع زواياه قائمة(أي متوازي أضلاع خاص.
+
+ يُعرَّف بضلعين محيطين بإحدى زواياه القائمة، فنقول عن شكل أو رباعي إنّه مستطيل إذا كانت 
+ 
+ أضلاعه متوازية وزواياه قائمة (تكفي زاوية قائمة واحدة). 
+
+نسمي الضلعين المحيطين بالزاوية القائمة بطول وعرض هذا المستطيل .
+
+اُستعمل  في الكتاب للتعبير عن المستطيل
+$ ABCD $
+أحد القطرين
+$ [AC] $
+أو
+$ [BD] $.
+
+كما تمّ تعريف وحساب مساحة مستطيل بضرب طولي القطعتين اللتين تُشكّلانه
+
+ أي 
+جداء العددين الموجبين 
+$ AB $
+ و
+$ BC $
+أو 
+$ AB\times BC $
+أو
+$ AB.BC $
+\\
+إذ أن إنشاء مستطيل هندسيًا يتطلب تشكيل قطعتين مستقيمتين متعامدتين مع القطعتين الموازيتين لهما والمساويتين لطولهما.
+\\
+كذلك اُستعمل التعبير
+$ AB.BC $
+في الحساب لناتج المساحة لأنّ الضرب عملية حسابيّة.
+
+وفي الجبر جداء العنصرين (أو العددين)
+$ a $
+و
+$ b $
+أي
+$ ab $
+إذا وُضع: 
+$ AB=a $
+و
+$ BC=b $.
+ 
+إذ أنّها عملية جبريّة، حيث يكون الحاصل عددًا هو الآخر.
+\newpage
+لكن هذا من أجل 
+$ a\neq b $ 
+لرسم المستطيل المطلوب.
+
+فإن كان: 
+$ a=b $
+،
+يكون الشكل الناتج مربعًا وهو مستطيل خاص طول ضلعه 
+$ a $
+
+مساحته
+$ a^{2} $
+ويتم حسابها بضرب العدد في نفسه.
+
+مثال ذلك: مربعات 1، 2، 3، هي 1، 4، 9 على الترتيبب.
+
+فرسم مربعٍ على قطعة طول ضلعها
+$ na $
+ معلوم ينشئ مربعًا مساحته
+ $ n^{2}\times a^{2} $.
+ 
+ وهي تساوي 
+ $ n^{2} $
+ مرةً من مساحة المربع الذي طول ضلعه
+ $ a $.
+\\
+\\
+\textbf{العَلَمُ:} 
+ 
+   عَلَمُ مستطيلٍ هو مجموع مساحات المستطيلات الثلاث التي على جانب واحد من القطر.
+   
+		إلّا أن هاتين المساحتين متساويتان إذا كان مربعًا  فيكونالعَلَمُ   مساحة المربع مع ضعف
+		
+		 مساحة واحد منهما.
+		
+يوضّح الشكل التالي عَلَمَ المستطيل 
+$ ABCD $
+فهو مجموع مساحات الأشكال 
+$ BFIG $
+،
+$ AEIG $
+
+و
+$ IHCF $.
+ولنسميه 
+$ S_{0} $
+أي:
+\begin{center}
+$ S_{0}=S_{BFIG}+S_{AEIG}+S_{IHCF} $.
+\end{center}
+
+وتوظيفه عند البرهان يكون في هذه العلاقة:
+\begin{center}
+$ S_{ABCD}=S_{DEIH}+S_{0} $
+\end{center}
+\\
+\\
+\begin{center}
+\includegraphics[width=8cm, height=7cm]{3.0.jpeg} 
+\begin{center}
+\caption{الشكل 3.0}
+\end{center}
+\end{center}
+
+\newpage
+\section{تجبيرُ مبرهنات الجزء الثاني}
+
+\begin{mythe}{}
+.
+نفرض  قطعتين مستقيمتين ونُجزّأ إحداهما إلى قطعٍ مستقيمة. مساحة المستطيل المُشكَّل
+
+من
+ القطعتين تساوي مجموع مساحات المستطيلات المُشكَّلة من إحدى القطعتين وأجزاء 
+ 
+ القطعة الثانية.
+\end{mythe}
+
+
+\begin{EX}
+لتكن
+$ [AB] $ 
+ و
+  $ [CD] $
+  قطعتين مستقيمتين، ولنضع
+   $ a $
+    طول 
+     $ [CD] $.
+نعتبر
+$ E $ 
+و 
+  $ F $
+   نقطتين 
+   
+   متمايزتين
+\textcolor{blue}{$ ^{(1)} $}     
+    من
+    $ [AB] $
+،    
+   فتكون قد قُسِّمت إلى القطع المستقيمة
+    $ [AE] $
+      ،
+     $ [EF ] $
+      و
+      $ [FB] $.
+
+ إذن لدينا:
+\vspace{-0.5 cm}
+$$ a.AB= a.AE+a.EF+a.FB $$
+\end{EX}
+
+\begin{DE}
+ننشئ المستقيم 
+ $ (AI) $
+ الذي يعامد
+  $ (AB) $
+  ويشمل النقطة
+  $ A $
+  بشرط:
+     $ AI>a $.
+\textcolor{blue}{$ ^{(2)} $}
+           
+نضع النقطة 
+$ A' $
+ على القطعة
+  $ [AI] $
+  بحيث:
+   $ AA'=a $.
+نرسم 
+$ (A'B') $
+موازيًا للمستقيم 
+ $ (AB) $
+ مع
+ 
+  تحقق:
+  $ A'B'=AB $.
+نتمم إنشاء النقط
+$ E' $ 
+و
+$ F' $
+   حتى تكون القطع 
+$ [AA'] $
+، 
+$ [BB'] $
+، 
+$ [EE'] $
+
+و
+$ [FF'] $
+كلّها متوازية. 
+\textcolor{blue}{$ ^{(3)} $}
+فنجدُ أنّ طبيعة الأشكال التي أقطارُها: 
+$ [AE'] $
+، 
+$ [EF'] $
+و
+$ [FB'] $
+
+هي 
+مستطيلات
+وأنّ: 
+$
+S_{ABB'A'}=S_{AEE'A'}+S_{EFF'E'}+S_{FBB'F'} $.
+\textcolor{blue}{$ ^{(4)} $}
+
+لكن: 
+$ S_{ABB'A'}=AA'\times AB=a.AB $.
+،
+$ S_{AEE'A'}=AA'\times AE=a.AE $.
+
+$ S_{EFF'E'}=AA'\times EF=a.EF $.
+و 
+$ S_{FBB'F'}=AA'\times FB=a.FB $.
+\textcolor{blue}{$ ^{(5)} $}
+
+إذن لدينا: 
+$ a.AB=a.AE+a.EF+a.FB $ 
+\textcolor{blue}{$ ^{(6)} $}
+\end{DE}
+
+\begin{center}
+\includegraphics[width=8cm, height=7cm]{3.1.jpeg} 
+\begin{center}
+\caption{الشكل 3.1}
+\end{center}
+\end{center}
+
+\begin{CO}
+إذا وضعنا: 
+$ AB=b $
+،
+$ AE=b_{1} $
+،
+$ EF=b_{2} $
+و
+$ FB=b_{3} $
+،
+   فيصبح  لدينا
+   
+     ممّا سبق:    
+ $ ab=ab_{1}+ab_{2}+ab_{3} $
+ وأيضًا: 
+$ ab=a(b_{1}+b_{2}+b_{3}) $. 
+
+بالتالي:
+\vspace{-0.5 cm}
+$$ a\sum_{i=1}^3 b_{i}=ab=a(b_{1}+b_{2}+b_{3})= ab_{1}+ab_{2}+ab_{3}= \sum_{i=1}^3 a b_{i} $$
+ إنّ  المساواة الأخيرة هي توزيعُ عملية الضرب على الجمع.
+\textcolor{blue}{$ ^{(7)} $}
+
+تعميم : إذا ما وضعنا على
+$ [AB] $
+،
+$ n $
+ نقطةً متمايزة أي تجزئتها إلى
+  $ n+1 $
+  قطعةً مستقيمةً
+في إنشاء إقليدس الهندسي،
+فيؤدي ذلك إلى:
+\textcolor{blue}{$ ^{(8)} $}
+\vspace{-0.6 cm}
+$$ a \sum_{i=1}^n b_{i} = \sum_{i=1}^n a b_{i} $$ 
+\end{CO}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{mythe}{}
+.
+ إذا قُسمت قطعة مستقيم إلى قطعتين أُخريتين، فمجموع مساحتي المستطيلين المُشكلّين من هاتين القطعيتين الجزءيتين والقطعة المستقيمة تساوي مساحة المربع المُنشإ من هذه القطعة.
+\end{mythe}
+\begin{EX}
+
+لتكن
+$ [AB] $
+  قطعة من مستقيم ولتجزّأ إلى قطعتين بتعليم النقطة 
+  $ E $
+   عليها.
+\textcolor{blue}{$ ^{(9)} $}
+       
+    فنحصل على :
+\vspace{-0.6 cm}
+$$ AB.AE+AB.BE=AB^{2} $$     
+
+\end{EX}
+
+\begin{DE}
+نـُتمِم رسم المربع
+$ ABCD $
+  الذي طول ضلعه
+  $ AB $
+   و القطعة
+  $ [EF] $
+    موازيةً للقطعة
+     $ [AB] $
+    بطولٍ 
+      $ AB $.      
+فلدينا :
+$ S_{AEFD}+S_{EBCF}=S_{ABCD} $ .
+
+ إذن:
+$ AB.AE+AB.BE=AB^{2} $ 
+
+\end{DE}
+
+\begin{center}
+\includegraphics[width=6 cm, height=6 cm]{3.2.jpeg} 
+\begin{center}
+\caption{الشكل 3.2}
+\end{center}
+\end{center}
+
+\begin{CO}
+بأخذ:
+$ AB=a $
+، 
+$ AE=b $
+يكون:
+$ BE=a-b $.
+
+نعلم أنّ : 
+\hspace{2.4 cm}
+$ S_{AEFD}=ab $
+
+\hspace{3 cm}
+$ S_{BEFC}=a(a-b) $
+
+\hspace{4.1 cm}
+$ S_{ABCD}=a^{2} $
+
+هكذا نجد:
+\vspace{-0.5cm}
+$$ a^{2}=ab+a(a-b) $$ 
+في هذه المساواة توزيع الضرب وجمع الحدود التي من الدرجة نفسها.
+\textcolor{blue}{$ ^{(10)} $}
+\end{CO}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{mythe}{}
+.
+قطعة مستقيمة مجزّأة إلى قطعتين. مساحة المستطيل المُشكلّ منها والقطعة الأولى تساوي
+مجموع مساحة المستطيل المُشكلّ من القطعتين الأولى والثانية مع مساحة المربّع المشكلّ من 
+القطعة الثانية.
+\end{mythe}
+\begin{EX}
+$ [AB] $
+قطعة مستقيم مُجزّأة  في 
+$ E $
+ إلى قطعتين.
+ 
+ إذن لدينا :
+\vspace{-0.5 cm} 
+$$
+AB.BE=AE.BE+BE^{2} 
+$$
+\end{EX}
+\begin{DE}
+نُنشئ على الضلع 
+$ BE $
+ المربع
+  $ BEFC $
+ ونمُدُّ 
+القطعة
+$ [FC] $
+ إلى النقطة
+ $ D $
+  بالتوازي مع
+ $ [AB] $
+ثم نرسم
+ $ [AD] $
+ لإتمام الشكل أدناه
+مع كون 
+$ [AD] $
+ موازيةً
+للقطعة
+$ [BC] $
+  أو
+  $ [EF] $ .
+ 
+فمنه:
+\vspace{-0.5cm}
+$$
+\begin{array}{rl}
+S_{ABCD} &= AB\times BC=AB.BE \\
+S_{AEFD} &= AE\times EF=AE.EB \\
+S_{EBCF} &= BE^{2}
+\end{array}
+$$ 
+بالتالي :
+$ AB.BE=AE.BE+BE^{2} $ 
+\textcolor{blue}{$ ^{(11)} $} 
+
+\begin{center}
+\includegraphics[width=7cm, height=5cm]{3.3.jpeg} 
+\begin{center}
+\caption{الشكل 3.3}
+\end{center}
+\end{center}
+
+\end{DE}
+
+\begin{CO}
+ نضع:
+$ AE=a $
+و
+$ BE=b $
+لنجد:
+$ AB=a+b $. 
+
+فعندئذٍ:
+\vspace{-0.5cm}
+\hspace{2 cm}
+$$ (a+b)b=ab+b^{2} $$
+  كما نستنتج أن العلاقة مُثبتةٌ بالجبر.
+\end{CO}
+\\
+\\
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{mythe}{}
+.
+تنقسمُ قطعة مستقيم إلى قطعتين مستقيمتين، فمُربّع طول القطعة يساوي مجموعَ مُربَّعي القطعتين الأولى والثانية وضعف جداء طولي القطعتين الجزءيتين
+.
+\end{mythe}
+\begin{EX}\\
+$ [AB] $
+ قطعة مستقيمة مجزّأة في 
+ $ E $
+ إلى قطعتين.
+ 
+ إذن لدينا:
+ \vspace{-0.5 cm}
+$$AB^{2}=AE^{2}+BE^{2}+2 AE.BE $$
+ 
+\end{EX}
+\begin{DE}
+نُنجز الشكل  بإنشاء المربع 
+$ ABCD $
+على  القطعة 
+ $ [AB] $
+ ونرسم القطر 
+$ [BD] $.
+  
+من 
+ $ E $
+ نُكمل القطعة 
+ $ [EF ] $
+  حتى توازي 
+   $ [AB] $
+  أو
+ $ [BC] $
+  بحيث:  
+$ F \in [CD] $.
+  ولتكن النقطة
+ $ I $
+ 
+ المُعرّفة
+ كالآتي:
+$ I=[EF] \cap [BD] $.  
+من 
+$ I $
+نرسم 
+$ [GH] $
+موازيةً  للقطعة 
+ $ [AB] $
+ أو
+$ [CD] $
+بحيث:
+
+  $ G \in [AD] $
+و 
+ $ H \in [BC] $.
+ \textcolor{blue}{$ ^{(12)} $} 
+ فلمّا  كان المستقيمان 
+ $ (EF) $
+و
+ $ (AD) $
+  متوازيان مع  كون
+ $ (BD) $ 
+ 
+  قاطعٌ  لهما
+،
+ فالزاوية الخارجية
+ $ \widehat {BIE} $
+  تساوي الداخلية 
+ $ \widehat{ADB} $.
+\textcolor{blue}{$ ^{(13)} $}
+ لكن:
+$ \widehat{ADB}$ = $\widehat{ABD} $
+
+لأن:
+$ AB=AD $
+ إذ هما ضلعان لمربع.
+  كذلك :
+$ BE= EI $
+ و
+$ \widehat {EIB} $=$ \widehat {EBI}  $.  
+
+ كما لدينا: 
+$ EI=BH=EB=IH $ 
+،
+  فالرباعي 
+  $ BEIH $ 
+ هو  مربع  لأنّ
+ $ \widehat{IEB} $
+ قائمة.
+ 
+  أيضًا الرباعي الذي  قطره 
+$ [GF] $
+ هو  مربع على الضلع 
+ $ GI $
+ الذي  يساوي طوله
+$ AE $. 
+
+ إذن مساحة الشكلين اللذين قطراهما 
+ $ [EH] $
+ و 
+ $ [GF] $
+ هي
+ $ BE^{2} $  
+  و 
+ $ AE^{2} $
+ على الترتيب.
+\textcolor{blue}{$ ^{(14)} $}
+ 
+ ولأن :
+ $ S_{AEIG}=AE\times EI=AE\times BE $
+  يصبح لدينا:
+ $ S_{IHCF}=AE\times BE $ 
+
+ أيضا:
+ $ S_{AEIG}+S_{IHCF}=2AE.BE $.
+مع العلم أن:
+$ S_{DFIG}=AE^{2} $
+،  
+$ S_{BEIH}=BE^{2} $
+
+ينتج :
+\vspace{-0.5 cm}
+$$
+S_{DFIG}+S_{BEIH}+S_{AEIG}+S_{IHCF}=AE^{2}+BE^{2}+2 AE.BE
+$$.
+لكن:
+$ S_{DFIG}+S_{EBHI}+S_{AEIG}+S_{IHCF}=S_{ABCD}=AB^{2} $. 
+
+فبالتالي:
+\vspace{-0.5 cm} 
+$$ AB^{2}=AE^{2}+BE^{2}+2 AE.BE $$ 
+\end{DE}
+
+\begin{center}
+\includegraphics[width=7cm, height=7cm]{3.4.jpeg} 
+\begin{center}
+\caption{الشكل 3.4}
+\end{center}
+\end{center}
+
+\begin{CO}\\
+ حسب ما سبق وبوضع:
+$ AE=a $
+، 
+$ BE=b $
+ فمربع مجموع العددين 
+$ a $
+و
+ $ b $
+ هو :
+\vspace{-0.5 cm} 
+ $$
+(a+b)^{2}=a^{2}+b^{2}+2ab
+$$
+هذه العلاقة شهيرةٌ في علم الجبر وهي متطابقةٌ مبرهن ٌ عليها.
+\textcolor{blue}{$ ^{(15)} $}
+\end{CO}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
+
+\begin{mythe}{}
+.
+إذا انقسمت قطعةٌ مستقيمةٌ إلى قطعتين متساويتين (من حيث الطول) في نقطة وإلى قطعتين غير متساويتين في أخرى، فمجموع مساحة المستطيل المنشإ من القطعين غير المتساويتين ومربع طول القطعة بين نقطتي الانقسام يساوي مربع نصف طول القطعة.
+
+\end{mythe}
+
+\begin{EX}\\
+لتكن 
+$ [AB] $
+قطعةً مستقيمةً و
+$ E $
+في منتصفها 
+. $ F $ 
+نقطة على 
+$ [AB] $ 
+تختلف عن 
+$ E $.
+
+فنحصل على:
+\vspace{-0.5 cm}
+$$ AF.BF+EF^{2}=AE^{2} $$
+\end{EX}
+
+\begin{DE}\\
+نُنشئ على الضلع 
+$ BE $
+ المربع 
+$ BCDE $
+  ونُتمم القطر
+$ [BD] $.
+    ومن
+$ F $
+    نرسم
+$ [FG] $
+
+     بحيث :
+$ G \in [CD] $
+،
+$ FG=BC $
+\textcolor{blue}{$ ^{(16)} $}
+ ولنسمي نقطة التقاطع 
+$ J= [FG] \cap [BD] $ .
+ من
+$ J $
+
+نرسم
+$ (HK) $
+موازيًا للمستقيم 
+$ (AB) $
+ مع تعريف النقاط :
+$ H \in [BC] $
+،
+$ AK=BH $
+
+و
+$ I=[DE] \cap [HK] $ .
+\textcolor{blue}{$ ^{(17)} $}
+ إذ لدينا
+: $ S_{EFJI}=S_{JHCG} $
+  نُضيف  إلى كلّ  طرفٍ  
+$ S_{BFJH} $
+  
+   يصبح لدينا :
+$ S_{BEIH}=S_{BCGF} $.
+ لكن:
+$ S_{AEIK}=S_{BEIH} $
+إذن:
+$ S_{AEIK}=S_{BCGF} $.
+
+فبإضافة
+$ S_{EFJI} $
+  إلى الطرفين نجد:
+  $ S_{AFJK}=S_{BEIH}+S_{JHCG} $.
+\textcolor{blue}{$ ^{(18)} $}
+
+لكن:
+  $ S_{AFJK}=AF\times FJ=AF\times BF $.
+
+  بالتالي:
+$ S_{EBHI}+S_{JHCG}=AF.BF $.
+
+  نُضيف إليهما:
+  $ S_{IJGD}=EF^{2} $
+فنحصل على:
+$ S_{BEIH}+S_{JHCG}+S_{IJGD}=AF.BF+EF^{2} $.
+
+  لكنّا  نعلم أنّ 
+:
+$ S_{BEIH}+S_{JHCG}+S_{IJGD}=S_{BCDE}=BE^{2}=AE^{2} $.
+
+ وفي الأخير:
+\vspace{-0.6 cm} 
+$$ AF.BF+EF^{2}=AE^{2} $$ 
+\end{DE}
+
+\begin{center}
+\includegraphics[width=9cm, height=7cm]{3.5.jpeg} 
+\begin{center}
+\caption{الشكل 3.5}
+\end{center}
+\end{center}
+
+\begin{CO}\\
+بالجبر نضع:
+$ EF=b $
+، 
+$ AE=a $
+ فنكتبُ  الطولين:
+ $ AF=a+b $
+  و 
+  $ BF=a-b $.
+  
+فلدينا ممّا  سبق:
+\vspace{-0.5 cm}
+$$ (a+b)(a-b)+b^{2}=a^{2} $$
+ المساواة التي تعني أنّ :
+\vspace{-0.5 cm}
+$$ a^{2}-b^{2}=(a+b)(a-b) $$
+تُعرف هذه المتطابقة في الجبر بطرح مربعي عنصرين من مجموعة الأعداد الناطقة.
+\end{CO}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
+
+\begin{mythe}{}
+.
+ قطعة مستقيمة تُنصّفُ وتُمدُّ نهايتها إلى نقطة ما.
+مساحة المستطيل المُشكّل  على هذه القطعة بعد مدِّها  مع الجزء الذي تمّ مدُّه إلى النقطة ومربع نصف طولها تساوي مربع مجموع طول القطعة والجزء الذي قد مُدَّ
+.
+\end{mythe}
+
+\begin{EX}\\
+تُنصّفُ القطعة 
+$ [AB] $
+في 
+$ E $
+ وتُمدُّ  من
+  $ B $
+   إلى النقطة
+$ F $.
+
+ إذن لدينا:
+\vspace{-0.5 cm}  
+ $$ AF.BF+BE^{2}=EF^{2} $$
+\end{EX}
+
+\begin{DE}\\
+نُنشئ على الضلع 
+$ EF $
+ المربع 
+ $ EFCD $
+  القطر ونرسم 
+  $ [DF] $ .
+من 
+$ B $
+ نرسم القطعة
+  
+ $ [BG] $
+ التي تقطع 
+ $ [DF] $
+  في 
+  $ J $
+   حتى توازي
+   $ [ED] $ 
+    مع: 
+    $ G \in [CD] $.
+و من 
+$ J $
+ نُكمل رسم  
+ المستقيم
+ 
+ $ (HIK) $
+  الموازي للمستقيم 
+  $ (AB) $
+   بحيث:
+$ AK=BJ $
+،
+$ H \in [CF] $
+و
+$ I=[DE] \cap [HK] $.
+
+لدينا:
+$ AE=BE $
+ و منه:
+$ S_{BEIJ}=S_{AEIK} $.
+
+ لكن: 
+ $ S_{EBJI}=S_{JHCG} $
+فبالتالي:
+$ S_{AEIK}=S_{JHCG} $.
+
+ نزيد إلى الطرفين 
+ $ S_{EFHI} $
+إذن:
+$ S_{AFHK}=S_{EFHI}+S_{JHCG} $.
+
+كذلك:
+$ S_{AFHK}=AF\times FH=AF\times BF $
+ينتج عندئذٍ :
+$ S_{EFHI}+S_{JHCG}=AF.BF $.
+
+وأيضًا:
+$ S_{EFHI}+S_{JHCG}+S_{IJGD}=AF.BF+BE^{2} $.
+
+إلاّ  أنّ :
+$ S_{EFHI}+S_{JHCG}+S_{IJGD}=S_{EFCD}=EF^{2} $.
+
+ما يؤدي إلى المساواة:
+\vspace{-0.5 cm}
+$$ AF.BF+BE^{2}=EF^{2} $$
+\begin{center}
+\includegraphics[width=9cm, height=7cm]{3.6.jpeg} 
+\begin{center}
+\caption{الشكل 3.6}
+\end{center}
+\end{center}
+
+\end{DE}
+\begin{CO}\\
+بوضع:
+$ EF=a $
+ و 
+ $ BE=b $
+ ، نجد:
+ $ BF=a-b $
+ و
+ $ AF=a+b $.
+ 
+إذن حسب المساواة الماضية نحصل على:
+\vspace{-0.6 cm}
+$$ (a+b)(a-b)+b^{2}=a^{2} $$
+\vspace{-0.2 cm}
+ ما يكافئ:
+\vspace{-0.6 cm}
+$$ a^{2}-b^{2}=(a+b)(a-b) $$
+ فهذه طريقة هندسيّة أخرى لإثبات المتطابقة التي في النتيجة الماضية.
+\end{CO}
+  
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
+  
+\begin{mythe}{}
+.
+قطعةٌ مستقيمةٌ تنقسم إلى قطعتين مستقيمين.
+مجموع مربع طول القطعة  ومربع طول القطعة الأولى يساوي ضعف مساحة المستطيل
+المُشكّل من القطعة المستقيمة والقطعة الأولى مع مربع طول القطعة الثانية.
+\end{mythe}
+\begin{EX}\\
+لتُقسم القطعة المستقيمة
+$ [AB] $
+ في 
+ $ E $
+  إلى القطعتين 
+  $ [AE] $
+   و 
+   $ [BE] $.
+
+فيكون عندئذٍ :
+\vspace{-0.5 cm}
+$$ AB^{2}+BE^{2}=2AB.BE+AE^{2} $$
+\end{EX}
+\begin{DE}\\
+نرسم على الضلع 
+AB
+ المربع
+ $ ABCD $
+  ونُتمم  الشكل كما في (مبرهنة 3.4).
+
+فلدينا: 
+$ S_{AEIG}=S_{IHCF} $
+و منه:
+ $ S_{AEIG}+S_{BEIH}=S_{IHCF}+S_{BEIH} $.
+
+أي أنّ :
+ $ S_{ABHG}=S_{BCFE} $
+أيضًا :
+$ S_{ABHG}+S_{BCFE}=2S_{ABHG} $.
+
+كما لدينا:
+$ S_{ABHG}+S_{BCFE}=S_{AEIG}+S_{IHCF}+2S_{BEIH} $.
+
+نجد ممّا  سبق:
+$ S_{AEIG}+S_{IHCF}+2S_{BEIH}=2S_{BEIH} $.
+
+بزيادة 
+$ S_{IFDG} $
+ إلى الطرفين نحصل على:
+
+\hspace{1.5 cm}
+$ S_{AEIG}+S_{IHCF}+2S_{BEIH}+S_{IFDG}=2S_{ABHG}+S_{IFDG} $.
+
+وهذا يعني أنّ :
+$ S_{ABCD}+S_{BEIH}=2S_{ABHG}+S_{IFDG} $.
+
+لكن:
+$ S_{ABCD}=AB^{2} $
+،
+$ S_{IFDG}=AE^{2} $
+،
+$ S_{BEIH}=BE^{2} $
+و
+$ S_{ABHG}=AB.BE $.
+
+ما يؤدي إلى:
+\vspace{-0.6 cm}
+$$ AB^{2}+BE^{2}=2AB.BE+AE^{2} $$
+\end{DE} 
+
+\begin{center}
+\includegraphics[width=7cm, height=7cm]{3.7.jpeg} 
+\begin{center}
+\caption{الشكل 3.7}
+\end{center}
+\end{center}
+
+\begin{CO}\\
+لنضع:
+$ AB=a $
+و 
+$ BE=b $
+، فعليه:
+$ AE=a-b $.
+
+نجد حسب المساواة السابقة:
+\vspace{-0.75 cm}
+$$ a^{2}+b^{2}=2ab+(a-b)^{2} $$
+إذ هي مستنتجةٌ من متطابقة النتيجة السابقة بإضاقة
+$ 2ab $   
+إلى طرفيها
+ وهي متكافئة مع:
+\vspace{-0.5 cm}
+$$ (a-b)^{2}=a^{2}+b^{2}-2ab $$
+\end{CO}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{mythe}{}
+.
+إذا انقسمت قطعة مستقيمة إلى قطعتين، فضعفا مساحة المستطيل المُنشإِ من القطعة المستقيمة
+والقطعة الأولى مع مربع طول القطعة الثانية تساوي مربع مجموع طول القطعة المستقيمة
+والقطعة الأولى.
+\end{mythe}
+\begin{EX}\\
+$ [AE] $
+قطعةُ  مستقيمٍ  تنقسم إلى قطعتين أخريتين في
+$ F $.
+
+إذن لدينا:
+\vspace{-0.6 cm}
+$$ 4 AE.EF+AF^{2}=(AE+EF)^{2} $$
+\end{EX}
+\begin{DE}\\ 
+لنمُدَّ القطعة
+$ [AE] $ 
+من
+$ E $
+إلى 
+$ B $   
+بشرط:
+ $ BE=EF $.
+  على القطعة 
+ $ [AB] $
+ نُتمِم المربع
+ 
+  $ ABCD $  
+   ثم نعين النقاط:
+$ G $
+،
+$ H $ 
+،
+$ I $
+،
+$ J $
+،
+$ K $
+،
+$ L $
+،
+$ M $
+،
+$ N $
+،
+$ O $
+،
+$ P $
+\textcolor{blue}{$ ^{(19)} $}
+    كما في الشكل.
+
+لمّا كان:
+ $ EF=BE $
+،
+$ IJ=EF $
+  و
+$ BE=BN $
+ ، فإنّ :
+$ IJ=JN $
+  و
+  $ KL=LP $.
+
+كذلك لكون:
+$ EF=BE $
+و
+$ IJ=JN $
+ فإنّ :
+ $ S_{EFIJ}=S_{BEJN} $.
+ 
+غير أنّ :
+$ S_{JNPL}=S_{EFIJ} $
+لأنّ  قطراهما المتساويان معًا  هما قطرُ  المربع:
+$ BFKP $.
+
+فإذن:
+$ S_{BEJN}=S_{IJLK} $
+ والمستطيلاتُ  الأربع 
+$ JNPL $
+،
+$ BEJN $
+،
+$ EFIJ $
+ و 
+ $ IJLK $
+ 
+لها المساحة نفسها ومجموعها يساوي
+$ 4S_{EFIJ} $.
+\textcolor{blue}{$ ^{(20)} $}
+
+كذا المساوايات:
+$ EF=IJ=IK $
+،
+$ BE=EJ=EI $
+،
+$ EF=BE $
+ تعني:
+ $ FI=IK $.
+ 
+والمساواتان:
+$ FI=LP $
+،
+$ FI=IK $
+ تُفضيان إلى:
+ $ S_{KLGH}=S_{LPCG} $
+ ،
+ $ S_{MIKO}=S_{AFIM} $.
+
+أيضًا لمّا كان:
+$ S_{MIKO}=S_{KLGH} $
+فإنّ :
+$ S_{LPCG}=S_{AFIM} $.
+
+هكذا لنخلُص  إلى أن مساحة المستطيلات
+$ KLGH $
+،
+$ MIKO $
+،
+$ AFIM $
+و 
+ $ LPCG $
+  متساوية
+ومجموعُها هو
+ $ 4S_{AFIM} $.
+ 
+  كذلك الأمر بالنسبة إلى
+$ BEJN $ 
+،
+$ IJLK $
+،
+$ EFIJ $
+ و 
+ $  JNPL $
+ هي مربعاتٌ على القطر
+ $ [BD] $
+ 
+  ولها المساحة نفسها فمجموع مساحاتها
+  $ 4S_{EFIJ} $.
+ \textcolor{blue}{$ ^{(21)} $}  
+  
+لنجد ما يلي:
+$ S_{ABPO}+S_{KPCH}=4S_{AFIM}+4S_{EFIJ}=4S_{AEJM} $.
+
+لكن:
+$ S_{AEJM}=AE.EF $.
+إذن:
+$ S_{ABPO}+S_{KPCH}=4AE.EF $.
+
+بزيادة
+$ S_{DHKO}=AF^{2} $
+ إلى الطرفين ينتج:
+ 
+\hspace{1.5 cm} 
+$ S_{ABPO}+S_{KPCH}+S_{DHKO}=4AE.EF+AF^{2} $.
+
+كما نعلم سابقا:
+$ S_{ABPO}+S_{KPCH}+S_{DHKO}=S_{ABCD}=AB^{2}=(AE+EF)^{2} $.
+\textcolor{blue}{$ ^{(22)} $} 
+
+لنجد أخيرًا:
+
+\hspace{1.5 cm}
+$ 4 AE.EF+AF^{2}=(AE+EF)^{2} $
+\end{DE}
+
+\begin{center}
+\includegraphics[width=8cm, height=8cm]{3.8.jpeg} 
+\begin{center}
+\caption{الشكل 3.8}
+\end{center}
+\end{center}
+
+\begin{CO}
+نأخذ طولي القطعتين
+$ [AE] $
+و
+$ [BE] $ 
+العددين
+$ a $
+و
+$ b $ 
+على الترتيب.
+
+فنحصل ممّا سبق على:
+\vspace{-0.6 cm}
+$$ 4ab+(a-b)^{2}=(a+b)^{2}$$
+\hspace{4.8 cm}
+$ (a+b)^{2}-(a-b)^{2}=4ab \Leftrightarrow $
+
+متطابقة مستخرجةٌ من جمع طرفي المتطابقتين:
+$ (a+b)^{2}= a^{2}+b^{2}+2ab $
+
+\hspace{6.8 cm}
+و
+$ (a-b)^{2}=a^{2}+b^{2}-2ab $.
+\end{CO}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{mythe}{}
+.
+قطعة مستقيمة مُجزّأة إلى قطعتين متساويتي الطول وإلى قطعتين غير متساويتين.
+مجموع مربعي طولي القطعتين غير المتساويتين يساوي مجموع ضعف مربع نصف القطعة
+وضعف مربع القطعة المُشكلّة من نقطتي التجزئة.
+\end{mythe}
+\begin{EX}\\
+تنقسم القطعة 
+$ [AB] $
+ في 
+ $ E $
+  إلى قطعتين متساويتين وفي 
+  $ F $
+ إلى قطعتين غير متساويتين.
+ 
+إذن لدينا: 
+\vspace{-0.6 cm} 
+$$ AF^{2}+BF^{2}=2AE^{2}+2EF^{2} $$
+\end{EX}
+\begin{DE}\\
+نُنشئ
+$ [EC] $
+ عموديةً على القطعة
+$ [AB] $
+ مع:
+$ CE=AE=BE $ .
+
+من F نرسم القطعة
+$ [FG] $
+ حتى يكون:
+ $ (FG)//(CE) $
+  والنقطة G من
+   $ [BC] $.
+
+من G نرسم
+ $ [GH] $
+ موازيةً  للقطعة
+ $ [AB ] $
+ ومساويةً  في طولها  للقطعة
+ $ [EF]$
+ثم القطعة
+$ [AG] $.
+\textcolor{blue}{$ ^{(23)} $}
+
+لدينا:
+$ AE=BE $
+ ومنه:
+ $ \widehat{CAE}=\widehat{ACE} $.
+
+كذلك:
+$ \widehat{ACE}+\widehat{CAE}= \dfrac{\pi}{2} $
+لأن:
+$ \widehat{AEC}=\dfrac{\pi}{2} $.
+\textcolor{blue}{$ ^{(24)} $}
+
+أيضًا:
+$ \widehat{BCE}+\widehat{CBE}=\dfrac{\pi}{2} $
+و
+$ \widehat{BCE}=\widehat{CBE} $
+ لأن:
+$ \widehat{BEC}=\dfrac{\pi}{2} $.
+
+بالتالي:
+$ \widehat{ACE}=\widehat{CAE}=\widehat{BCE}=\widehat{CBE}=\dfrac{\pi}{4} $.
+
+إذن:
+$ \widehat{ACB}=\dfrac{\pi}{2} $
+ وعليه فالمثلث
+$ ABC $
+ قائمٌ  في 
+$ C $.
+
+ثم إنّ :
+$ \widehat{CHG}=\dfrac{\pi}{2} $
+لأن
+$ (AB)//(HG) $
+ مع
+ $ (CE) $
+ قاطعٌ  لهما فهي تساوي
+$ \widehat{BEC} $
+
+  لنجد:
+ $ \widehat{CGH}=\dfrac{\pi}{4} $
+ لأن:
+ $ \widehat{HCG}=\widehat{BCE}=\dfrac{\pi}{4} $.
+ 
+إذن:
+$ \widehat{CGH}=\widehat{HCG} $
+و 
+$ CH=HG $.
+
+أيضًا:
+$ \widehat{GFB}=\dfrac{\pi}{2}  $
+لأن:
+$ (FG)// (CE ) $
+مع
+$ (AB ) $
+قاطعٌ  لهما فهي تساوي 
+ $ \widehat{BEC} $
+ 
+ لنجد:
+ $ \widehat{BGF}=\dfrac{\pi}{4} $
+ لأن:
+ $ \widehat{GBF}=\widehat{CBE} $.
+ 
+
+ إذن:
+$ \widehat{BGF}=\widehat{GBF} $ 
+ و
+  $ FG=BF $.
+ 
+ولمّا كان:
+$ AE = BE $
+فإنّ :
+$ AE^{2}=BE^{2} $
+و 
+$ AE^{2}+CE^{2}=2AE^{2} $.
+
+كما نعلم أنّ:
+$ AE^{2}+CE^{2}=AC^{2} $
+لأن المثلث
+$ ACE $
+قائمٌ في
+$ E $.
+
+ فإذن:
+ $ AC^{2}=2AE^{2} ···\quad(1) $
+ \textcolor{blue}{$ ^{(25)} $}
+ 
+ لدينا كذلك:
+ $ CH=HG $
+و
+ $ CH^{2}= HG^{2} $
+ أي:
+$ CH^{2}+HG^{2}=2CH^{2}=2EF^{2} $. 
+ 
+لكن:
+$ CH^{2}+HG^{2}=CG^{2} $
+لكون المثلث
+$ CGH $
+قائما في
+$ H $.
+
+إذن:
+$ CG^{2}=2CH^{2}=2EF^{2} ···\quad(2) $
+ 
+بجمع المعادلتين
+(1)
+و
+(2)
+طرفًا لطرف نجد:
+\vspace{-0.6 cm}
+$$ AC^{2}+CG^{2}=2AE^{2}+2EF^{2} ···\quad(3) $$
+كذلك لدينا:
+\hspace{1 cm}
+$ AC^{2}+CG^{2}=AG^{2} ···\quad(4)$
+لأن
+$ ACG $
+ مثلث قائمٌ في
+$ C $.
+
+أيضًا:
+\hspace{0.5 cm}
+$ AG^{2}=AF^{2}+FG^{2}=AF^{2}+BF^{2} ···\quad(5)$
+لأن
+$ AGF $
+قائمٌ في
+$ F $.
+
+ وبمطابقة أطراف المعادلات
+(3)
+،
+(4)
+و
+(5)
+  نحصل على:
+  \vspace{-0.4 cm}
+$$ AF^{2}+BF^{2}=2AE^{2}+2EF^{2} $$
+\end{DE}
+
+\begin{center}
+\includegraphics[width=8cm, height=7cm]{3.9.jpeg} 
+\begin{center}
+\caption{الشكل 3.9}
+\end{center}
+\end{center}
+
+\begin{CO}
+نعطي القيمتين 
+$ a $
+،
+$ b $
+لطولي القطعتين:
+$ [AE] $
+،
+$ [EF] $
+على الترتيب.
+
+فينتج عندئذٍ:
+\vspace{-0.6 cm}
+$$ (a+b)^{2}+(a-b)^{2}=2a^{2}+2b^{2} $$
+\end{CO}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{mythe}{}
+.
+إذا تنصّفت قطعة مستقيمة ثم مُدّت إلى نقطة ما، فمجموع مربع طول القطعة ومربع الجزء 
+المُضاف يساوي مجموع ضعف مربع نصف القطعة وضعف مربع نصفها مع الجزء المضاف إليها.
+
+\end{mythe}
+\begin{EX}\\
+
+$ [AB] $
+ قطعة مستقيمةمُنصّفة  في
+ $ E $. 
+  نُضيف  من جهة
+  $ B $ 
+   القطعة
+    $ [BD] $.
+
+فنحصل على:
+\vspace{-0.6 cm}
+$$ AD^{2}+BD^{2}=2AE^{2}+2DE^{2} $$
+\end{EX}
+\begin{DE}\\
+نبدأُ  بتعيين النقطة
+ $ C $
+ بحيث:
+ $ (AB)\bot (CE) $
+     و 
+$ CE=AE $.
+
+نصلُ  بين النقطتين
+$ A $
+  و
+ $ C $.
+   من 
+  $ C $
+   نضع 
+$ F $
+   حتى تكون
+   $ [CF] $
+     توازي
+      $ [DE] $
+       وتساويها طولاً 
+.
+
+بما أنّ  القطعة
+ $ [CF] $
+  تتقاطع مع
+  $ [DF] $
+    التي توازي
+    $ [CE] $
+      فإنّ :
+     $ \widehat{ECF}+\widehat{CFD}= \pi $.
+     
+وعليه:
+$ \widehat{CFD}+\widehat{BCF} < \pi $
+  ما يعني أنّ :
+$ (BC) \cap (DF) \neq \varnothing $
+\textcolor{blue}{$ ^{(26)} $}
+لنسمي  
+$ G $
+نقطة تقاطع
+
+ القطعتين
+$ [BC] $
+ و 
+$ [DF] $
+  إذامُدَّتا أي:
+$ (BC) \cap (DF)= G $
+نصل بين 
+$ A $
+و
+ $ G $.
+ 
+ لدينا:
+$ AE=BE $
+   والزاوية 
+$ \widehat{AEC} $
+   قائمة فمنه:
+$ \widehat{ACE}=\widehat{CAE}=\dfrac{\pi}{4} $.
+
+  
+بالطريقة نفسها نحصل على:
+$ \widehat{BCE}=\widehat{CBE}=\dfrac{\pi}{4} $ 
+ لنجد أنّ  المثلث 
+ $ ABC $
+ قائم في
+$ C $.
+
+ثم إنّ  قيس الزاوية 
+$ \widehat{DBG} $
+ هو 
+ $ \dfrac{\pi}{4} $
+ لأنّها متقابلة بالرأس مع
+ $ \widehat{CBE} $. 
+ 
+  كذلك قيس الزاوية
+  $ \widehat{BDG} $ 
+هو
+$ \dfrac{\pi}{2} $
+ لأنّها متبادلة داخليًا مع
+$ \widehat{CED} $.
+\textcolor{blue}{$ ^{(27)} $} 
+ 
+إذن فقيس الزاوية المتبقية
+$ \widehat{BGD} $
+هو 
+$ \dfrac{\pi}{4} $
+ما يعني أنّ :
+$ BD=DG $.
+
+ولمّا كانت الزاوية عند 
+$ F $
+قائمة فإنّ:
+$ \widehat{CGF}=\widehat{FCG}=\dfrac{\pi}{4} $.
+ وهذا يستلزم:
+ $ CF=FG $.
+\textcolor{blue}{$ ^{(28)} $}
+
+نعلمُ مسبقًا:
+$ CE=AE $
+ومنه:
+ $ CE^{2}=AE^{2} $
+أي: 
+$ AE^{2}+CE^{2}=2AE^{2} $.
+
+كما لدينا:
+$ AE^{2}+CE^{2}=AC^{2} $
+لأنّ  المثلث 
+$ ACE $
+قائمٌ في
+$ E $.
+
+إذن:
+\hspace{1 cm}
+$ AC^{2}=2AE^{2} ···\quad( 1) $
+
+ومرةً أخرى:
+$ CF=FG $
+ومنه:
+ $ CF^{2}=FG^{2} $
+أي: 
+$ CF^{2}+FG^{2}=2CF^{2} $.
+
+كما نعلمُ :
+$ CF^{2}+FG^{2}=CG^{2} $
+لأنّ  المثلث
+$ CFG $
+قائمٌ في
+$ F $.
+
+إذن:
+\hspace{1 cm}
+$ CG^{2}=2CF^{2}=2DE^{2} ···\quad( 2) $ 
+
+فبجمع طرفي المعادلتين
+(1)
+و
+(2)
+:
+$ AC^{2} +CG^{2}=2AE^{2}+2DE^{2} $
+
+لكن:
+$ AG^{2}=AC^{2}+CG^{2}=2AE^{2}+2DE^{2} $
+ لأن المثلث 
+$ ACG $
+قائمٌ في
+$ C $.
+
+أيضا لدينا:
+$ AG^{2}=AD^{2}+DG^{2} $
+لأن
+$ ADG $
+قائمٌ في 
+ $ D $.
+ 
+  لكن:
+$ BD=DG $
+ما يعني أنّ:
+$ AG^{2}=AD^{2}+BD^{2} $.
+   
+لنجد أخيرًا:   
+\vspace{-0.6 cm} 
+$$ AD^{2}+BD^{2}=2AE^{2}+2DE^{2} $$
+\end{DE}
+
+\begin{center}
+\includegraphics[width=8cm, height=7cm]{3.10.jpeg} 
+\begin{center}
+\caption{الشكل 3.10}
+\end{center}
+\end{center}
+
+\begin{CO}
+ نأخذ:
+$ DE=a $ 
+، 
+$ AE=b $
+ فنحصل على:
+ $ AD=a+b $ 
+ ،
+ $ BD=a-b $. 
+
+بالتالي لدينا:
+\vspace{-0.6 cm}
+$$ (a+b)^{2}+(a-b)^{2}=2a^{2}+2b^{2} $$
+\end{CO}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{mythe}{}
+.
+نُعلّم على قطعة مستقيمة نقطة ما أي نُجزّأها إلى قطعتين حتى تكون مساحة المستطيل المُشكّل من القطعة المستقيمة والقطعة الأولى مساويةً لمربع طول القطعة الثانية.
+\end{mythe}
+
+\begin{EX}\\
+لتكن 
+$ [AB] $
+ قطعةً من مستقيم. نريد إنشاء النقطة 
+ $ E $
+  على
+  $ [AB] $
+   التي تحقق  
+ 
+\hspace{1 cm}   
+   العلاقة الآتية:
+\vspace{-0.6 cm}   
+$$ AB.BE = AE^{2} $$
+نتممُ رسم
+ المربع
+$ ABCD $
+على
+ $ [AB] $ 
+  ونُنصِّف 
+[AD]
+      في
+$ I $.
+       نصلُ  بين
+$ B $
+        و
+$ I $.
+
+ثم نقوم بمدِّ القطعة
+ [AD]
+  من
+$ A $ 
+   إلى
+$ H $
+     بحيث:
+$ IH= BI $.
+و على
+$ [AH] $
+  ننشئ المربع
+$ AEFH $.
+
+  فنكون قد عيّنا النقطة
+$ E $
+    المراد إنشاؤها.
+    \textcolor{blue}{$ ^{(29)} $}
+\end{EX}
+
+\begin{DE}\\
+الآن، ، نُثبت فعلاً أن النقطة
+$ E $
+المُعيّنة  وفق طريقة الإنشاءالسابقة 
+
+\hspace{1 cm}
+تحقق
+ ما يلي:
+\textcolor{blue}{$ ^{(30)} $} 
+ 
+\vspace{-0.6 cm}   
+$$ AB.BE = AE^{2} $$ 
+بالاتجاه 
+$ F $
+ نحو 
+$ E $
+ نمُدُّ  القطعة
+$ [EF] $
+ إلى
+$ G $.
+بما أنّ 
+$ I $
+منتصف
+$ [AD] $
+
+ فلدينا حسب (مبرهنة 6.3):
+$ AI^{2}+AH.DH=IH^{2} $.
+
+لكن لدينا:  
+$ IH= BI $
+إذن:
+$ AI^{2}+AH.DH= BI^{2} $.
+
+أيضًا: 
+$ AB^{2}+AI^{2}=BI^{2} $
+لأنّ  المثلث
+$ ABI $
+ قائمٌ   
+ $ A $.
+ 
+ فبالتالي:
+\vspace{-0.6 cm} 
+$$ AI^{2}+AH.DH=AB^{2}+AI^{2} $$
+بطرح
+$ AI^{2} $
+من الطرفين نجد:
+$ AH.DH=AB^{2}$
+
+كما  نعلم أنّ:
+$ S_{ABCD}=AB^{2} $
+و
+$ S_{DGFH}=FG\times DG=DH\times DG $.
+
+فحسب العلاقة السابقة:
+$ S_{DGFH}=S_{ABCD} $.
+
+وبطرح 
+$ S_{ADGE}=AE^{2} $ 
+نحصل على:
+$ S_{AEFH}=S_{BCGE} $.
+
+لكن:
+$ S_{AEFH}=AE^{2} $
+و
+$ S_{BCGE}=BC\times BE=AB\times BE $.
+
+وهذا يعني:
+\vspace{-0.6 cm}
+$$ AE^{2}=AB.BE $$
+\end{DE}
+
+\begin{center}
+\includegraphics[width=7cm, height=9cm]{3.11.jpeg} 
+\begin{center}
+\caption{الشكل 3.11}
+\end{center}
+\end{center}
+
+\begin{CO}\\
+هندسيًا، لإنشاء نقطةٍ 
+$ E $
+على قطعةٍ 
+$ [AB] $
+بحيث يكون:
+$ AB.BE=AE^{2} $.
+
+نتبع باختصار الخطوات الآتية:
+
+نرسمُ على الضلع
+$ AB $
+ المربع
+$ ABCD $
+  وكذلك النقطة
+$ I $
+    منتصف القطعة
+$ [AD] $. 
+   
+ثم النقطة
+$ H $ 
+أعلى النقطة
+$ A $ 
+ بحيث:
+$ IH=IB $. 
+وأخيرًا، الدائرة
+$ C(A,r) $
+التي مركزها
+$ A $
+
+ ونصف قطرها
+$ r= AH $.
+إذن النقطة 
+$ E $
+هي:
+$ E=[AB] \cap C(A,r) $.
+\\
+\\
+ استنتاج آخر، نضع: 
+$ AB=a $
+و
+$ AE=x $
+(
+لاحظ أن
+$ x<a $
+).
+
+لنجد:
+$ BE=a-x $.
+وفق المساواة الأخيرة نحصل على المعادلة:
+$ a(a-x)=x^{2} $.
+\textcolor{blue}{$ ^{(31)} $}
+
+التي تكافئ المعادلة  ذات المجهول
+$ x $
+ من الدرجة الثانية الآتية:
+$ x^{2}+ax-a^{2}=0 $.
+
+حلها الموجب هو:
+$ x_{0}=a\dfrac{\sqrt{5}-1}{2} $
+\textcolor{blue}{$ ^{(32)} $}
+
+فبتعويض قيمة 
+$ x_{0} $
+يصبح لدينا:
+$ AE=a\dfrac{\sqrt{5}-1}{2} $
+و
+$ BE=a\dfrac{3-\sqrt{5}}{2} $
+\\
+\\
+نبسط النسبة:
+$ \dfrac{AE}{BE} $
+فنجدها تساوي
+$ \dfrac{1+\sqrt{5}}{2} $.
+\\
+\\
+إذ هذه قيمة العدد الذهبي 
+$ \varphi $
+ ،
+ واحد من الأعداد المشهورة في علم الجبر. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{mythe}{}
+.
+في مثلث ذي زاوية منفرجة، إذا رُسم مستقيم عمودي في إحدى زاويتيه الحادّتينِ على الضلع المقابل لها، فمربع الضلع الذي يقابل الزاوية المنفرجة أكبر من مجموع مربعي ضلعي المثلث
+بضعف مساحة المستطيل المُشكّل من الضلع الذي يقابل الزاوية الحادة التي رُسم فيها المستقيم
+مع القطعة بين النقطة التي عندها الزاوية المنفرجة ونقطة تقاطع المستقيم مع المستقيم المحمول على الضلع المقابل للزاوية الحادة المرسوم عندها المستقيم.
+
+\end{mythe}
+
+\begin{EX}\\
+$ ABC $
+ مثلث. الزاوية عند النقطة
+ $ C $ 
+ منفرجة أي:
+ $ \widehat{ACB}> \dfrac{\pi}{2} $.
+
+لتكن
+$ D $
+ المسقط العمودي للنقطة 
+$ A $
+  على المستقيم 
+ $ (BC) $.
+ \textcolor{blue}{$ ^{(33)} $}
+ 
+ لدينا إذن:
+\hspace{1 cm}
+$ AB^{2}=AC^{2}+BC^{2} +2 BC.CD $
+  
+ ما يكافئ: 
+\hspace{0.5 cm}  
+$ AB^{2}-(AC^{2}+BC^{2})= 2BC.CD>0 $ 
+
+\end{EX}
+\begin{DE}\\
+لدينا
+$ C \in [BD] $
+ فحسب (مبرهنة 3.4) نجد:
+ 
+ \hspace{0.5 cm}
+$ BD^{2}=BC^{2}+CD^{2}+2BC.CD $
+
+بإضافة
+$ AD^{2} $
+نحصل على:
+
+$ BD^{2}+AD^{2}=BC^{2}+CD^{2}+AD^{2}+2BC.CD ···\quad(1) $.
+
+لكن:
+$ AB^{2}=BD^{2}+AD^{2} ···\quad(2) $
+لأن
+$ ABD $
+ قائمٌ في
+$ D $.
+
+ أيضًا:
+$ AC^{2}=AD^{2}+CD^{2} ···\quad(3) $
+لأن
+$ ACD $
+ قائمٌ في
+ $ D $.
+ 
+ بتعويض 
+ (2)
+ و
+ (3)
+ في
+ (1)
+ نجد:
+\vspace{-0.6 cm}
+$$ AB^{2}=BC^{2}+AC^{2}+2BC.CD $$
+\end{DE}
+
+\begin{center}
+\includegraphics[width=7cm, height=6cm]{3.12.jpeg} 
+\begin{center}
+\caption{الشكل 3.12}
+\end{center}
+\end{center}
+
+\begin{CO}\\
+نعتبر 
+$ ABC $
+مثلثًا فيه: 
+$ BC=a $
+، 
+$ AC=b $
+، 
+$ AB =c $
+و
+$ \widehat{ACD} &= \theta $
+($ \pi > \theta > \dfrac{\pi}{2} $).
+
+نجد وفقًا للمساواة الماضية:
+\vspace{-0.5 cm}
+$$ c^{2} &= a^{2}+b^{2}+2a.CD $$
+لكن في المثلث القائم
+$ ABD $
+\textcolor{blue}{$ ^{(34)} $}
+ لدينا: 
+\vspace{-0.5 cm} 
+$$ CD &= AC. \cos (\pi - \theta) = -b. \cos \theta $$
+ممّا يعني أنّ:
+\vspace{-0.5 cm}
+$$ c^{2} &= a^{2}+b^{2}-2ab. \cos \theta $$
+هذا يكافئ: 
+\vspace{-0.5 cm}
+$$ c^{2}-(a^{2}+b^{2}) &= -2ab . \cos \theta $$ 
+فبملاحظة أن:
+\vspace{-0.5 cm}
+$$ \pi > \theta > \dfrac{\pi}{2} \Rightarrow \cos \theta <0 $$ 
+ينتج ما يلي:
+\vspace{-0.5 cm}
+$$ c^{2} > a^{2}+b^{2} $$
+بصفة عامة، ليكن
+$ ABC $
+ مثلثا كيفيا بحيث:
+ $ BC=a $
+ ،
+ $ AC=b $
+ ،
+$ AB=c $
+،
+$ \widehat{BAC}= \alpha $
+
+$ \widehat{ABC}= \beta $
+و
+$ \widehat{ACB}= \gamma $.
+\textcolor{blue}{$ ^{(35)} $}
+من أجل
+$ \gamma >\dfrac{\pi}{2} $
+نستنتج العلاقة التالية:
+$$ c^{2}=a^{2}+b^{2}-2ab. \cos \gamma $$
+إنّ هذه العلاقة في المثلث هي حالة خاصة من مبرهنةٍ تُنسب إلى الكاشي.
+\textcolor{blue}{$ ^{(36)} $}
+\end{CO}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{mythe}{}
+.
+في مثلث، مربع الضلع المقابل إحدى الزوايا الحادّة هو أصغر من مجموع مربعي الضلعين المحيطين بها بضعف مساحة المستطيل المُنشإ من أحد الضلعين المحيطين بالزاوية الحادّة مع القطعة بين النقطة التي عندها هذه الزاوية ونقطة تقاطع المسقيم العمودي على هذا الضلع المارِّ من النقطة المقابلة له مع هذا الضلع.
+\end{mythe}
+\begin{EX}\\
+$ ABC $
+ مثلث.
+  الزاوية عند
+  $ B $
+  حادّة 
+ أي:
+ $ \widehat{ABC}< \dfrac{\pi}{2} $.
+ 
+  لتكن النقطة
+ $ D $
+  من 
+  [BC]
+   بحيث:
+$ [BC]\perp [AD] $.
+بالتالي يكون:
+\vspace{-0.5 cm}
+$$ AC^{2}= AB^{2}+BC^{2}-2BC.BD $$
+\end{EX}
+\newpage
+\begin{DE}\\
+\textbf{أولاً}،
+لدينا
+$ D \in  [BC] $
+فحسب (مبرهنة 3.7) نحصل على:
+
+\hspace{2.75 cm}
+$ BC^{2}+BD^{2}=2BC.BD+CD^{2} $
+
+بإضافة
+$ AD^{2} $
+نجد:
+$ BC^{2}+BD^{2}+AD^{2}=2BC.BD+CD^{2}+AD^{2} ···\quad(1) $
+
+لكن:
+$ AD^{2}+CD^{2}=AC^{2} ···\quad(2) $
+لأن
+$ \widehat{ADC} $
+ قائمة.
+
+كذلك:
+$ BD^{2}+AD^{2}=AB^{2} ···\quad(3) $
+لأن
+$ \widehat{ADB} $
+ قائمة.
+\textcolor{blue}{$ ^{(37)} $}
+ 
+ بتعويض المعادلتين
+ (2)
+ و
+ (3)
+ في
+(1)
+:
+ 
+\hspace{2.75 cm}
+$ AB^{2}+BC^{2}=2BC.BD+AC^{2} $
+
+إذن
+$ AC^{2} $
+ أصغر من 
+ $ AB^{2}+BC^{2} $
+بالمقدار 
+$ 2BC.BD $.
+\textcolor{blue}{$ ^{(38)} $}
+
+\begin{center}
+\includegraphics[width=8cm, height=7cm]{3.13.1.jpeg} 
+\begin{center}
+\caption{الشكل 3.13.1}
+\end{center}
+\end{center}
+ 
+\textbf{ثانيًا}،
+لتكن النقطة 
+$ D $
+ خارج
+ [BC] 
+  كما في (الشكل 3.12)
+  أي أن
+ $ \widehat{ADB} $
+  قائمة.
+
+ فحسب (مبرهنة 3.7) لدينا:
+$ AB^{2}=AC^{2}+BC^{2}+2BC.CD $.
+
+بإضافة
+$ BC^{2} $
+إلى الطرفين:
+
+\hspace{0.75 cm}
+$ AB^{2}+BC^{2}=AC^{2}+2BC^{2}+2BC.CD ···\quad(4) $.
+
+ مع كون القطعة
+$ [BD] $
+ قد انقسمت في 
+$ C $
+ إلى قطعتين  فوفق (مبرهنة 3.3):
+ 
+ \hspace{3.5 cm}
+$ BC^{2}+BC.CD=BC.BD $
+
+نضرب في 2:
+$ 2BC^{2}+2BC.CD=2BC.BD ···\quad(5) $
+
+بتعويض 
+(5)
+ في
+(4)
+نجد:
+\vspace{-0.6 cm}
+$$ AB^{2}+BC^{2}=AC^{2}+2BC.BD $$
+إذن
+$ AC^{2} $
+أصغر من
+$ AB^{2}+BC^{2} $
+ بالمقدار 
+$ 2BC.BD $.
+ \\
+ \\
+\textbf{ثالثًا}،
+إذا كان
+ $ ABC $
+  قائما في 
+$ C $
+فإنّ:
+\vspace{-0.6 cm}
+$$ AB^{2}+BC^{2}=AC^{2}+2BC^{2}=AC^{2}+2BC.BC $$
+إذن
+$ AC^{2} $
+أصغر من
+$ AB^{2}+BC^{2} $
+ بالمقدار 
+$ 2BC.BD $.
+
+(
+أي يمكن اعتبار
+$ D $
+ منطبقةٌ  على
+ $ C $.
+)
+ 
+\begin{center}
+\includegraphics[width=5cm, height=5cm]{3.13.2.jpeg} 
+\begin{center}
+\caption{الشكل 3.13.2}
+\end{center}
+\end{center} 
+ 
+\end{DE}
+\begin{CO}\\
+ ليكن
+$ ABC $
+ مثلثا كيفيا بحيث:
+ $ BC=a $
+ ،
+ $ AC=b $
+ ،
+$ AB=c $
+
+\hspace{3 cm}
+$ \widehat{BAC}= \alpha $
+،
+$ \widehat{ABC}= \beta $
+و
+$ \widehat{ACB}= \gamma $.
+
+
+لدينا ممّا سبق:
+\hspace{1.5 cm}
+$ b^{2} &= a^{2}+c^{2}-2a.BD $
+
+الطول 
+$ BD $
+هو:
+\hspace{1 cm} 
+$ BD &= AB. \cos \beta = c. \cos \beta $
+
+ما يعني أنّ:
+\hspace{1.5 cm}
+$ b^{2} &= a^{2}+c^{2}-2ac. \cos \beta $
+\\
+\\
+نُميّز ثلاث حالات ممكنة وهي كالآتي:
+ \\
+\textbf{الحالة الأولى:}
+\\
+كل الزوايا
+$ \gamma , \beta , \alpha $
+ أقل من
+$ \dfrac{\pi}{2} $ 
+معناه أن كل من
+$  \cos \gamma , \cos \beta , \cos \alpha  $
+ موجب.
+ 
+فنحصل عندئذٍ على: 
+\vspace{-0.6 cm}
+$$
+\begin{array}{rl}
+b^{2}+c^{2} &= a^{2}+2bc. \cos \alpha \\
+a^{2}+c^{2} &= b^{2}+2ac.\cos \beta \\
+a^{2}+b^{2} &= c^{2}+2ab.\cos \gamma \\
+\end{array}
+$$ 
+من الواضح أن مربع كل ضلع أصغر من مجموع مربعي الضلعين الباقيين.
+\newpage
+
+\textbf{الحالة الثانية:}
+
+$ \gamma > \dfrac{\pi}{2} $ 
+(يمكن أيضًا
+$ \beta $
+أو 
+$ \alpha $)
+
+فنجد عندئذٍ :
+\textcolor{blue}{$ ^{(39)} $}
+ $$
+ \begin{array}{rl}
+ a^{2}+c^{2} &= b^{2}+2ac. \cos \beta \\
+ a^{2}+b^{2} &= a^{2}+2bc. \cos \alpha
+ \end{array}
+ $$
+ 
+\textbf{الحالة الثالثة:}
+$ \gamma=\dfrac{\pi}{2} $
+(يمكن أيضًا
+$ \beta $
+أو 
+$ \alpha $)
+
+العلاقتان الصحيحتان هما:
+\vspace{-0.5 cm}
+$$
+\begin{array}{rl}
+a^{2}+c^{2} &= b^{2}+2ac. \cos \beta \\
+b^{2}+c^{2} &= a^{2}+2bc. \cos \alpha
+\end{array}
+$$
+أمّا الثالثة فهي المساواة:
+$ a^{2}+b^{2}=c^{2} $
+\textcolor{blue}{$ ^{(40)} $}
+
+\end{CO}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{mythe}{}
+.
+إنشاء مربعٍ مساحته تساوي مساحة شكلٍ (رباعي) أضلاعه مستقيمة.
+\end{mythe}
+\begin{EX}\\
+ليكن الشكل
+ (A) 
+ رباعيَّ   أضلاعٍ مستقيمةٍ   (مستطيلاً) مساحته
+ $ S_{A} $
+  معطاة.
+  
+الهدف هو
+إنشاء مربع مساحته تساوي
+$ S_{A} $.
+ 
+ 
+\end{EX}
+\begin{DE}\\
+لأجل ذلك نعتبر
+$ (A) $
+ هو المستطيل 
+$ BCDE $
+الذي
+  بعدداه
+   $ a $ 
+   و
+  $ b $
+ أي:
+ $ S_{A}=ab $.
+  
+ننشئ، حسب البرهان الوارد في الجزء الأول (المبرهنة 45)
+\textcolor{blue}{$ ^{(41)} $}
+ مربعًا يكون طول ضلعه 
+$ \sqrt{ab} $.
+
+
+من جهة النقطة
+$ C $
+، نمُدُّ 
+ُّ القطعة
+$ [BC] $
+ إلى 
+$ F $
+بشرط:
+ $ CF =CD $.
+   
+لنضع النقطة
+   $ O $
+ منتصف
+ $ [BF] $
+أي: 
+$ OF=BO $
+.
+بعدها من المركز 
+$ O $
+وعلى بعدٍ 
+$ r=OB $
+
+نرسم الدائرة 
+$ C(O,r) $
+ التي تشمل
+   $ B $
+     و
+   $ F $.
+   
+   نُعرّف النقطة 
+   $ M=C(O,r)\cap (CD) $
+ونكمل رسم القطعة 
+ $ [CM] $.
+ 
+ بما أنّ:
+ $ [BF] $
+انقسمت في 
+$ O $
+ إلى قطعتين متساويتين
+  وفي 
+  $ C $
+ إلى قطعتين غير متساويتين
+ 
+فحسب (مبرهنة 3.5) لدينا:
+\vspace{-0.5 cm}
+$$ BC.CF+OC^{2}= OF^{2}=OM^{2} $$ 
+ 
+كما لدينا:
+\hspace{0.5 cm}
+$ OM^{2}=OC^{2}+CM^{2} $
+لأن
+$ OCM $
+قائمٌ  في 
+$ C $.
+
+ومنه:
+\hspace{1 cm}
+$ BC.CF+OC^{2} &= OC^{2}+CM^{2} $
+
+بطرح
+$ OC^{2} $
+من الطرفين:
+\hspace{1 cm}
+$ BC.CF &= CM^{2} $ 
+
+ لكن نعلم أنّ:
+ \hspace{0.5 cm}
+$ S_{BCDE} &= BC.CD= BC.CF $.
+
+وأنّ:
+$ CM^{2} $
+مساحة المربع 
+ $ OCMM' $
+الذي طول ضلعه
+$ CM $. 
+\textcolor{blue}{$ ^{(42)} $}
+إذن تحقق هدف 
+
+الإنشاء
+بتحقق المساواة:
+$ ab=CM^{2} $.
+
+إذ أن
+$ CM $
+هو ضلع المربع المراد إنشاؤه.
+
+\end{DE}
+
+\begin{center}
+\includegraphics[width=10cm, height=7cm]{3.14.jpeg} 
+\begin{center}
+\caption{الشكل 3.14}
+\end{center}
+\end{center}
+
+\begin{CO}\\
+لإنشاء مربع مساحته تساوي مساحة مستطيل 
+$ BCDE $
+و لتكن
+$ ab $
+(مع:
+$ a>b $ 
+)
+
+نُعيّن النقطة
+$ F $
+ بحيث:
+$ C \in [BF] $ 
+و
+$ BF=a+b $.
+
+ ثم النقطة 
+  $ O $
+ التي تحقق:
+ 
+\hspace{4 cm} 
+$ BO= \dfrac{BF}{2}=\dfrac{a+b}{2} $.
+
+نرسم  الدائرة
+$ C(O,r) $
+التي مركزها
+$ O $
+ونصف قطرها
+$ r= \dfrac{a+b}{2} $.
+\\
+نسمي
+$ M $ 
+ نقطة التقاطع:
+$ C(O,r)\cap (CD) $.   
+
+نرسم أخيرا مربعا
+على الضلع
+$ CM $
+فتكون مساحته تساوي
+$ ab $.
+
+نحلل النتيجة كما يأتي،
+بحساب
+$ CM^{2} $
+:
+
+نعلم أنّ:
+$ CM^{2}=OM^{2}-OC^{2} $.
+\hspace{0.25 cm}
+لكون الملث
+$ OCM $
+قائما في
+$ C $.
+
+ لكن لدينا:
+ $ OC= \dfrac{a-b}{2} $.
+\hspace{0.25 cm}
+ أيضًا:
+$ OM^{2}= \left( \dfrac{a+b}{2} \right)^{2} $.  
+
+كذلك:
+$ OC^{2} &= \left( \dfrac{a-b}{2} \right)^{2} $. 
+\hspace{0.25 cm}
+بالتالي: 
+$ CM^{2} &= \left( \dfrac{a+b}{2} \right)^{2}-\left( \dfrac{a-b}{2} \right)^{2} $. 
+ 
+ لنجد أخيرًا:
+$ a.b &= \left( \dfrac{a+b}{2} \right)^{2}-\left( \dfrac{a-b}{2} \right)^{2} $. 
+\textcolor{blue}{$ ^{(43)} $}
+\textcolor{blue}{$ ^{(,)} $}
+\textcolor{blue}{$ ^{(44)} $}
+\end{CO}
+
+
+\newpage
+\section*{هوامش ”قراءة جبرية“}
+
+\begin{tabular}{rr}
+$ ^{(1)} $ & لم يُذكر في الكتاب اختلاف النقط لكن يُعدُّ هذا ضمنيًا عند البرهان.
+\\
+$ ^{(2)} $ & توجد نقطتان، ننجز الشكل في حالة النقطة I أسفل القطعة 
+$ [AB] $.  
+\\
+$ ^{(3)} $ &  يدُلُّنا إقليدس على طريقة الإنشاء في براهين الجزء الأول. 
+\\
+$ ^{(4)} $ & الرمز S لمساحةالأشكال، وهي مستطيلات معروفةٌ لدى القارئ. 
+\\
+$ ^{(5)} $ & يُبرر إقليدس في برهانه المساويات ، وهو ما وضّحناه:
+$ AA'=a $.
+\\ 
+$ ^{(6)} $ & الاستنتاج بيّنٌ  من المساواتين السابقتين له بمطابقة الأطراف الثلاثة.
+\\
+$ ^{(7)} $ & لدينا هنا توزيع الضرب على الجمع من اليسار (واليمين). 
+\\
+$ ^{(8)} $ & كلّ الأعداد $ a $
+، 
+$ b_{i} $
+هي ناطقةٌ موجبة تمامًا وسيتمُّ اعتمادُ ذلك لدى الاستنتاج.
+\\
+$ ^{(9)} $ & طبعًا، النقطة E تختلف عن A و .B 
+\\
+$ ^{(10)} $ & الطرف الأيسر ُمربع، وهو ضربٌ أيضًا.
+\\
+$ ^{(11)} $ & يتمّ الاستنتاج انطلاقًا من جمع مساحات الأشكال.
+\\
+$ ^{(12)} $ & لاحظ أنّ طريقة الإنشاء هذه تختلف عن تلك التي لإقليدس.
+\\
+$ ^{(13)} $ & هاتين الزاويتين متقايستان لأنّهما متماثلتان.
+\\
+ $ ^{(14)} $ & القطعتان
+$ [EH] $ 
+و
+$ [FG] $ 
+هما قطرا مربعين.
+\\
+$ ^{(15)} $ &البرهان  بتربيع المجموع
+$ a+b $
+ومن توزيع الضرب على الجمع.
+\\
+$ ^{(16)} $ & إنّ الشرطين يعنيان شيئًا واحدا وهو:
+$ (FG)//(BC) $.
+\\
+$ ^{(17)} $ & مرةً أخرى، التعريفات كافية لإنجاز الشكل كما هو مُوضّح.
+\\
+$ ^{(18)} $ & إنّ :
+ $ S_{BEIH} + S_{IHCG} $
+ هو عَلَمُ المربع 
+ $ S_{BCDE} $.
+\\
+$ ^{(19)} $ & يمكن إتمامُ الرسم فقط بتعليم النقط بالكيفية المشار إليها. 
+\\
+$ ^{(20)} $ & هذه المساحات متساوية، ومجموعها مساوٍ لضعفي الواحدة منهم.
+\\
+$ ^{(21)} $ & هي مستطيلاتٌ خاصة أي مربعاتٌ مثلما سُميّت بقائمات الزوايا بالكتاب.
+\\
+$ ^{(22)} $ & لاحظ أنّ :
+$ AE+EF=AE+BE=AB $
+ثم بتربيع الطرفين. 
+\\
+$ ^{(23)} $ & إنّ النقطة 
+$ H $ 
+من 
+$ [CE] $
+فقط بتحقق الشرط الذي تمّت إضافته.
+\\
+$ ^{(24)} $ &أقياسُ الزوايا بالراديان. نستخدم الترميز
+$ \widehat{ACB} $
+مثلاً للتعبير عن الزاوية التي رأسها
+$ C $
+\\
+ & والمحصورة بين نصفي المستقيمن
+$ [CA) $
+و
+$ [CB) $.
+\\
+$ ^{(25)} $ & تمّ تسمية جميع المعادلات من قبلنا لتسهيل تتبُّعِ خطوات البرهان.
+\end{tabular}
+
+\newpage
+\begin{tabular}{rr}
+$ ^{(26)} $ & لأنّ المستقيمين
+$ (BC) $ 
+و
+$ (DF) $
+ غير متوازيين والزاويتين
+$ \widehat{BCF} $ 
+ و
+$ \widehat{CFD} $   
+ غير متكاملتين.
+\\
+$ ^{(27)} $ & فالتبرير واضحٌ من توازي المستقيمين وقطعهما بمستقيم آخر بالتالي تساوي قيسي الزاويتين
+\\
+& المتماثلتين أو المتبادلتين.
+\\
+$ ^{(28)} $ & هكذا المثلث متساوي الساقين أو بالعكس، الزاويتان اللتان يحصرهما ساقاه متقايستان.
+\\
+$ ^{(29)} $ & هذه المراحل الخمس من الإنشاء كلُّها مبيّنةٌ في الجزء الأول.
+\\
+$ ^{(30)} $ & إنّ هذه المنهجية تُعرف في مراحل الإنشاء الهندسيّ بالتحليل أي الانطلاق  من النقطة 
+$ E $. 
+\\
+ $ ^{(31)} $ & يمكن أخد المسألة على نحو ثانٍ مثل: إيجاد العدد الناطق غير المعدوم الذي من أجله
+\\
+ & تكون المساواة صحيحة.
+\\ 
+$ ^{(32)} $ & يمكننا حلُّ هذه المعادلة بكلّ سهولة وعليه إيجاد طول القطعة 
+$ [AE] $.
+\\
+$ ^{(33)} $ & 
+$ {D}=(d)\cap (BC) $
+مع
+ $ (d) $
+ مستقيمٌ عموديّ على
+ $ (BC) $ 
+  ويشمل النقطة
+   $ A $.
+\\
+$ ^{(34)} $ & إنّ هذه المساواة تعريفًا هي لجيب تمام الزاوية 
+$ \widehat{ACB} $ 
+لمّا كان المثلث
+$ ABD $
+ قائمًا.
+\\
+$ ^{(35)} $ & استعمال بعض رموز الرياضيات اليونانية يظلُّ من القراءة الجبرية.
+\\
+$ ^{(36)} $ & هذا من مبرهنةٍ في حساب المثلثات منسوبة إلى الكاشي (من القرن الرابع عشر ميلادي)
+\\
+& فهل يعتبر إقليدس، من خلال هذه المبرهنة، سبّاقا لها؟ نعتقد أنّ الجواب نعم.
+\\
+$ ^{(37)} $ & نلحظ استخدام مبرهنة فيثاغورس نظرًا للعمل في المثلثات القائمة.
+\\
+$ ^{(38)} $ & تبرير ذلك هو:
+$ AB^{2}+BC^{2}-AC^{2}=2BC.BD $.
+\\
+ $ ^{(39)} $ & لاحظ أن العلاقة الثالثة غير محققة لأنّ الزاوية عند
+$ C $
+  ليست حادّة.
+\\
+$ ^{(40)} $ & تناولت المبرهنة نص نظرية الكاشي كاملاً مهما كانت أقياس الزوايا
+$ \alpha $
+،
+$ \beta $
+و
+$ \gamma $.
+\\
+$ ^{(41)} $  & ذلك من أجل: الرباعي ذي الأضلاع المستقيمة مستطيلٌ، متوازي الأضلاع مربعٌ 
+\\
+ & والزاوية المفروضة قائمة.
+\\
+$ ^{(42)} $ & إنّ
+$ CMM'C' $
+هو المربع الحاصل الذي طول ضلعه
+$ CM $.
+\\
+$ ^{(43)} $ & للمبرهنة نتيجةٌ أخرى غير الإنشاء هي المتطابقة التي اُستخلصت ويمكن إثباتها بالأدوات
+\\
+& الجبرية المعروفة.
+\\
+$ ^{(44)} $ & أيضًا قراءة للمبرهنة، هندسيًا
+ إنّ
+ $ \sqrt{ab} $
+ هو عددٌ  قابلٌ للإنشاء
+ حيث:
+$ a,b\in \mathbb{Q^*_+} $.
+\end{tabular}
+
+\renewcommand{\thepage}{\arabic{page}}
+\adjustmtc[0]
+\chapter*{خاتمة }
+\addcontentsline{toc}{chapter}{خاتمة
+}
+%{ \color{orange}
+%\chapter*{خاتمة }}
+%\addcontentsline{toc}{chapter}{%خاتمة%
+%}
+
+دون تخطي فكرة مفادها أن ما قدمناه ليس بالعمل الكامل التام الذي يستحق الإدراج ضمن تحقيقات في أعمال إقليدس، ودون الجزم بأن ما تم التعرض له في هذه المذكرة كافٍ حتى يقال أنه دراسة في جزء من كتاب عظيم اسمه "الأصول''، نريد أن نُتمم الصفحات بهذا الاعتراف كي لا يظن القارئ لوهلة أنّنا نؤكد على تمامه من حيث الحجم أو خُلوِّه من النقائص والسقطات.
+\\
+\\
+كان ذلك رغبةً منّا في إيضاح كثير من الأسباب التي جعلت من أقسام مذكرتنا ربما لا ترقى لدرجة الامتياز في الكتابة أو الدراسة أو التعبير. فلذا نرجو منه، أي القارئ، أن ينتقل بين هاته الصفحات بتأنٍ كي لا يتسرع في الحكم على أصالة عملنا أو يلومنا على شيء أوردناه فيها، وحتى تتسنى له هو أيضًا الفرصة في تصحيح أو تنقيح البعض من سطورها.
+\\
+\\
+\begin{center}
+أخيرًا، ونحن كلّنا إيمان بانتماء هذا العمل إلى دراسة تاريخ الرياضيات، نختمُه.
+\end{center}
+  
+
+
+
+
+
+
+\newpage
+\addcontentsline{toc}{chapter}{قائمة المراجع}
+\begin{thebibliography}{99}
+\bibitem{1}  
+كرينليوس فانديك، كتابٌ في الأصول الهندسيَّة وهو مشتمل على كتب إقليدس الستَّة  ومضافاتٍ في تربيع الدائرة وهندسة الأجسام وأصول قياس المثلثات المستوية والكروية،
+دولة حيدر  آباد، 1963.
+\bibitem{2} 
+يوسف قرقور، دروس في تاريخ الرياضيات لأساتذة التعليم المتوسط، المدرسة 
+ العليا  للأساتذة بالقبة، الجزائر. 
+\begin{otherlanguage}{french}
+\bibitem{3}
+Thomas Smith, Euclid, His Life and System, Cornell University Library (The World's Epoch-Makers),1902. 
+\bibitem{4} 
+David M.Burton, The History of Mathematics An Introduction, 7th edition, McGraw-Hill, 2011.
+\bibitem{5} 
+John Stillwell, Mathematics and Its History, Spinger 
+(Undergraduate Texts in Mathematics), 3rd edition, 2010
+\bibitem{6} 
+Thomas L.Heath, Euclid The Thirteen Books of The Elements, 
+vol.1 , Cambridge: at  the University Press, 1968.
+\bibitem{7} 
+John Palyfair, Elements of Geometry containing The First Six 
+Books of Euclid, The New York Public Library, 1918.
+\bibitem{8} 
+J.L.Heiberg, Euclid's Elements of Geometry translated to english by Richard Fitzpatrick, 1 st edition, 2007.
+\bibitem{9} 
+John Sturgeon Mackay, The Elements of Euclid Book 1 to 6, 
+The Musson Book, 1887.
+\bibitem{10} 
+John Casey, The First Six Books of The Elements of Euclid, Cornell University Library, 2007.
+\end{otherlanguage}
+\end{thebibliography}
+
+\renewcommand{\thepage}{\arabic{page}}
+\adjustmtc[0]
+\chapter*{ملخص }
+\addcontentsline{toc}{chapter}{ملخص
+}
+\begin{center}
+تضمنت هذه المذكرة على فصول هي كفيلة بالتقديم لقارئها ما يلي:
+\end{center}
+
+يزوّدُه 
+\textbf{الفصل الأول}
+  بمعلومات عن كتاب الأصول ومؤلفه لأنه يبحث في حياة إقليدس، مؤلفاته، كتابه الأصول، أجزاء هذا الكتاب واعتراضات عليه مع الردّ عليها.
+
+يمنحه
+\textbf{الفصل الثاني }
+  الفرصة لدراسة مقالة الثانية من الأصول مثلما اعتاد الباحثون في الرياضيات منذ قرون على قراءتها.
+
+أمّا
+\textbf{الفصل الثالث}
+  فيأخذ به إلى دراسة معمقة في الجزء الثاني للأصول وفقًا للرياضيات الحديثة ويُمكنـه من الإطلاع على النص بلغة يفهما اليوم.
+\\
+\\
+يعتقد العلماء، ونحن نتفق أن  دراسة أصول إقليدس هو مُهم بشكل عام مع كفاية دراساته في الحفاظ على كنوز الحضارة البشرية العلمية.
+\\
+\\
+يندرج هدف المذكرة ضمن محاولات إعادة إنتاج قطعة أثرية تاريخية "الأصول" قصد الحفاظ عليها وإتاحتها للباحثين في الرياضيات. 
+
+\end{document}

@@ -1,0 +1,305 @@
+% !TeX program = xelatex
+% !BIB program = bibtex
+\documentclass[a4paper]{scrreprt}
+\usepackage{scrhack}
+
+%box
+\usepackage{tcolorbox,pgfplots}
+\usetikzlibrary{decorations.pathmorphing}
+\tcbuselibrary{skins}
+\usepackage{varwidth}
+\usepackage{pifont}
+
+%math
+\usepackage{xfp}
+\newcommand\titl{1}
+%Text
+\usepackage{anyfontsize}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amstext}
+\usepackage[fontsize=16pt]{fontsize}
+
+%PageSize
+\usepackage[top=1cm, bottom=1cm, left=1cm, right=1cm]{geometry}
+
+%HyperText
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=red,
+	filecolor=black,      
+	urlcolor=blue,
+	anchorcolor=black,
+	citecolor=blue,
+}
+
+%ParagraphIndent
+\usepackage{indentfirst}
+\usepackage[skip=5pt, indent=0pt]{parskip}
+
+%Graphics
+\usepackage{graphicx}
+\usepackage{float}
+
+%FontSize
+\newcommand{\fs}[1]{\fontsize{#1}{\fpeval{#1*1.2}}\selectfont}
+
+%Other
+\usepackage[format=plain]{caption}
+\usepackage[headsepline=true,automark,autooneside]{scrlayer-scrpage}
+\clearpairofpagestyles
+\usepackage{eso-pic}
+\renewcommand{\chaptermark}[1]{%
+	\markboth{\ifnum\value{chapter}>0 \chaptername\ \thechapter\fi{}}{#1}}
+\ohead{\ifthenelse{\equal{\leftmark}{\rightmark}}{}{\leftmark}}
+\ihead{\raggedleft \rightmark}
+\cfoot*{\pagemark}
+\renewcommand*{\headfont}{\fs{14}\normalfont\bfseries}
+\renewcommand*{\pnumfont}{\fs{14}\normalfont\bfseries}
+
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+{\normalfont\Large\filcenter\sffamily}
+{\vspace*{\fill}
+	\titlerule[1pt]%
+	\vspace{1pt}%
+	\titlerule
+	\vspace{1pc}%
+	\LARGE\MakeUppercase{\chaptertitlename}~\thechapter}
+{1pc}
+{\titlerule\Huge}
+[\vspace*{\fill}\newpage]
+%Language
+\usepackage{fontspec}
+\usepackage{fontspec-xetex}
+\usepackage{polyglossia}
+\setdefaultlanguage[numerals=maghrib]{arabic}
+\setotherlanguage{english}
+\setmainfont[Scale=1]{Times New Roman}
+\setsansfont[Scale=1]{Times New Roman}
+\setmonofont[Scale=1]{Times New Roman}
+\newfontfamily\englishfont[Scale=1]{Times New Roman}
+\newfontfamily\englishfontsf[Scale=1]{Times New Roman}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1]{Simplified Arabic}
+\newfontfamily\arabicfontsf[Script=Arabic,Scale=1]{Simplified Arabic}
+\newfontfamily\arabicfontit[Scale=1]{Times New Roman}
+\newfontfamily\arabicfonttt[Scale=1]{Times New Roman}
+\newfontfamily\arabicfontsl[Scale=1]{Times New Roman}
+\newfontfamily\arabicfontsc[Scale=1]{Times New Roman}
+\newfontfamily\andalus[Script=Arabic,Scale=1]{Andalus}
+\setkomafont{section}{\fs{16}\bfseries}
+\setkomafont{subsection}{\fs{16}\bfseries}
+\makeatletter
+\DeclareOldFontCommand{\rm}{\normalfont\rmfamily}{\mathrm}
+\DeclareOldFontCommand{\sf}{\normalfont\sffamily}{\mathsf}
+\DeclareOldFontCommand{\tt}{\normalfont\ttfamily}{\mathtt}
+\DeclareOldFontCommand{\bf}{\normalfont\bfseries}{\mathbf}
+\DeclareOldFontCommand{\it}{\normalfont\itshape}{\mathit}
+\DeclareOldFontCommand{\sl}{\normalfont\slshape}{\@nomath\sl}
+\DeclareOldFontCommand{\sc}{\normalfont\scshape}{\@nomath\sc}
+\makeatother
+
+%Chapter Space
+\usepackage{etoolbox}
+\usepackage[Conny]{fncychap}
+\ChTitleVar{\fs{20}\bfseries}
+\ChNameAsIs
+\ChTitleAsIs
+\makeatletter
+\patchcmd{\DOTI}{\vskip 80\p@}{\vskip 20\p@}{}{}% change space below chapter
+%\patchcmd{\DOTIS}{\vskip 40\p@}{\vskip 0\p@}{}{}% change space below chapter*
+\patchcmd{\DOTIS}{\mghrulefill{\RW}}{\centering\mghrulefill{\RW}}{}{}% change space below chapter*
+\makeatother
+
+\makeatletter
+\patchcmd{\@makechapterhead}{\vspace*{50\p@}}{}{}{}% Removes space above \chapter head
+\patchcmd{\@makeschapterhead}{\vspace*{50\p@}}{}{}{}% Removes space above \chapter* head
+\makeatother
+
+%Citation
+\usepackage[style=ieee,sorting=nty,backend=bibtex]{biblatex-ms}
+\bibliography{citation}
+\DefineBibliographyStrings{english}{%
+	urlseen = {\foreignlanguage{english}{Retrieved}},
+	url = {\foreignlanguage{english}{url}},
+}
+
+
+\newtcolorbox{BoxRafa}[2][]
+{enhanced,
+	before skip=2mm,after skip=2mm,
+	colback=yellow!20!white,colframe=black!50,boxrule=0.2mm,
+	attach boxed title to top right =
+	{xshift=-0.6cm,yshift*=1mm-\tcboxedtitleheight},
+	varwidth boxed title*=-3cm,
+	boxed title style={frame code={
+			\path[fill=tcbcolback!30!black]
+			([yshift=-1mm,xshift=-1mm]frame.north west)  
+			arc[start angle=0,end angle=180,radius=1mm]
+			([yshift=-1mm,xshift=1mm]frame.north east)
+			arc[start angle=180,end angle=0,radius=1mm];
+			\path[left color=tcbcolback!60!black,right color = tcbcolback!60!black,
+			middle color = tcbcolback!80!black]
+			([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+			[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east) 
+			-- (frame.south east) -- (frame.south west)
+			-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+			[sharp corners]-- cycle;
+		},interior engine=empty,
+	},
+	fonttitle=\bfseries\arabicfont,
+	title={#2},#1}
+\usepackage{clipboard}
+\newclipboard {temp}
+\linespread{1.25}
+\definecolor{bRed}{HTML}{862333}
+\usepackage[perpage]{footmisc}
+\newcommand\titleborder{
+	\begin{tikzpicture}[remember picture, overlay, line/.style={line width=0.7mm,rounded corners=0.7mm,,-,>=stealth, line cap=round, color=bRed}]
+		\coordinate (nw) at ([xshift=4mm,yshift=-4mm]current page.north west);
+		\coordinate (ne) at ([xshift=-4mm,yshift=-4mm]current page.north east);
+		\coordinate (sw) at ([xshift=4mm,yshift=4mm]current page.south west);
+		\coordinate (se) at ([xshift=-4mm,yshift=4mm]current page.south east);
+		\draw [line] ([xshift=15mm,yshift=0mm]nw) -- ([xshift=-5mm,yshift=0mm]ne) -- ([xshift=-5mm,yshift=-5mm]ne) -- ([xshift=0mm,yshift=-5mm]ne) -- ([yshift=5mm,xshift=0mm]se) -- ([yshift=5mm,xshift=-5mm]se) -- ([yshift=0mm,xshift=-5mm]se) -- ([xshift=5mm,yshift=0mm]sw) -- ([xshift=5mm,yshift=5mm]sw) -- ([xshift=0mm,yshift=5mm]sw) -- ([yshift=-5mm,xshift=0mm]nw) -- ([yshift=-5mm,xshift=5mm]nw) -- ([yshift=0mm,xshift=5mm]nw) -- ([yshift=0mm,xshift=15mm]nw);
+		\draw [line] ([xshift=15mm,yshift=-2mm]nw) -- ([xshift=-2mm,yshift=-2mm]ne) -- ([xshift=-2mm,yshift=2mm]se) -- ([xshift=2mm,yshift=2mm]sw) -- ([xshift=2mm,yshift=-2mm]nw) -- ([xshift=15mm,yshift=-2mm]nw);
+	\end{tikzpicture}}
+
+\begin{document}
+	\renewcommand{\chaptername}{الفصل}
+	\begin{titlepage}
+		\noindent
+		\titleborder
+		\begin{tikzpicture}[remember picture, overlay,inner sep=0, outer sep=0,opacity=0.2]
+			\node[anchor=south] at ([shift=({0cm,3cm})]current page.south) {\includegraphics[width=0.5\linewidth,keepaspectratio]{figures/ensl.png}};
+		\end{tikzpicture}%
+		\begin{minipage}{0.15\textwidth}
+			\begin{flushleft}
+				\includegraphics[width=\linewidth,keepaspectratio]{figures/ensl.png}
+			\end{flushleft}
+		\end{minipage}
+		\begin{minipage}{0.7\textwidth}
+			\bfseries
+			\fs{13}
+			\begin{center}
+				{\setLR\text{Democratic People's Republic of Algeria}}\\
+				\text{الجمهورية الجزائرية الديمقراطية الشعبية}\\
+				{\setLR\text{Ministry of Higher Education and Scientific Research}}\\
+				\text{وزارة التعليم العالي والبحث العلمي}
+			\end{center}
+		\end{minipage}
+		\begin{minipage}{0.15\textwidth}
+			\begin{flushright}
+				\includegraphics[width=\linewidth,keepaspectratio]{figures/ensl.png}
+			\end{flushright}
+		\end{minipage}\\[0.5cm]
+		\begin{minipage}{0.5\textwidth}
+			\fs{13}
+			\begin{flushright}
+				\bfseries
+				\text{المدرسة العليا للأساتذة بالأغواط}\\
+				\text{قسم الرياضيات}\\
+			\end{flushright}
+		\end{minipage}
+		\begin{minipage}{0.5\textwidth}
+			\fs{13}
+			\begin{flushleft}
+				\bfseries
+				\setLR
+				\textbf{Teacher' Higher College of Laghouat}\\
+				\text{Math Department}\\
+			\end{flushleft}
+		\end{minipage}\\[2.5cm]
+		\begin{center}
+			\fs{16}
+			\textbf{مذكرة تخرج لنيل شهادة أستاذ التعليم الثانوي}
+		\end{center}%
+		\vspace{0.5cm}
+		{\color{bRed}\hrule width \hsize height 0.7mm \kern 1mm \hrule width \hsize height 0.3mm}%
+		\vspace{5mm}
+		\begin{center}
+			\fs{26}
+			\andalus\selectfont
+			\text{تحليل المقالة الرابعة لكتاب صناعة الجبر لديوفنطس}\\
+		\end{center}%
+		\vspace{1mm}%
+		\vspace{5mm}%
+		{\color{bRed}\hrule width \hsize height 0.3mm \kern 1mm \hrule width \hsize height 0.7mm}%
+		\vspace{2.5cm}
+		\begin{center}
+			\begin{minipage}{0.7\textwidth}
+				\fs{16}
+				\begin{flushright}
+					\textbf{من إعداد الطالبين} \\
+					\text{عامر عبد الكريم} \\
+					\text{بومدين الهواري} \\
+				\end{flushright}
+			\end{minipage}
+			\begin{minipage}{0.2\textwidth}
+				\fs{16}
+				\begin{flushright}
+					\textbf{تحت إشراف}\\
+					\text{ذويب المداني}\\\ \\
+				\end{flushright}
+			\end{minipage}\\[2 cm]
+		\end{center}
+		\begin{center}
+			\begin{minipage}{0.3\textwidth}
+				\centering
+				\fs{16}
+				\textbf{لجنة المناقشة}
+				\begin{flushright}
+					\text{الإسم}\\
+					\text{الإسم}\\
+					\text{الإسم}\\
+				\end{flushright}
+			\end{minipage}
+		\end{center}\vfill
+		\begin{center}
+			\fs{14}
+			\bfseries
+			\text{2023/2024}\\
+			\textarabic{
+			(دفعة جوان)
+		}
+		\end{center}
+	\end{titlepage}
+	\newgeometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=3.5cm}
+	\pagenumbering{alph}
+	\include{Chapters/acknowledgments0}
+	\include{Chapters/acknowledgments}
+	\include{Chapters/acknowledgments2}
+	\include{Chapters/abstract}
+	\tableofcontents
+	%\include{Chapters/acronymes}
+	
+	\cleardoublepage
+	\pagenumbering{arabic}
+	\newcommand\chap[1]{{\let\clearpage\relax
+		\vspace*{\fill}\chapter{#1}\vspace*{\fill}\pagebreak}}
+	\include{Chapters/introduction}
+	\include{Chapters/chapter1}
+	\include{Chapters/chapter2}
+	\include{Chapters/chapter3}
+	\include{Chapters/tableofpeople}
+	\include{Chapters/conclusions}
+	%\include{Chapters/annexe}
+
+
+	\pagestyle{plain}
+	\changefontsize{12}
+	\chapter*{مراجع}
+	\addcontentsline{toc}{chapter}{مراجع}
+	\nocite{*}
+	{
+		\printbibliography[keyword={arabic}, title={مراجع عربية}, heading=subbibliography]
+		\selectlanguage{english}
+		\printbibliography[keyword={english}, title={English References}, heading=subbibliography]
+	}
+	\changefontsize{16}
+	\clearpage
+	\pagenumbering{gobble}
+	\titleborder
+	{\let\clearpage\relax \input{Chapters/abstract}}
+\end{document}
